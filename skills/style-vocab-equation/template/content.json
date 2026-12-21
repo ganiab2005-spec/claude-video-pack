@@ -1,0 +1,23 @@
+{
+  "_doc": "vocab-equation content. items play in order; each: pic (image path), phrase (use \\n for a 2nd line), key (word to underline; default = last word), word (pill text; omit = no pill), eq (false = no '='), note (small line under), len (s), pillAt (s after item start), say (TTS text for the pill; default = word), size/cardY/gap (ref nudges). layout.scale 1 + align left = the reference's exact geometry.",
+  "background": "radial-gradient(ellipse 900px 1100px at 50% 47%, #1d3b1b 0%, #10240f 60%, #0a1709 100%)",
+  "layout": {"scale": 1.6, "originY": 573, "shiftY": 291, "align": "center"},
+  "colors": {"text": "#ffffff", "outline": "#000000", "pill": "#79cb8e", "pillText": "#ffffff"},
+  "item": {"len": 2.4, "pillAt": 1.6},
+  "audio": {"voice": "Daniel", "bed": true, "pop": true},
+  "items": [
+    {"pic": "icons/timer.svg", "phrase": "10 сөз", "word": "10 секунд", "pillAt": 0.8, "note": "Қаншасын білесің?", "say": ""},
+    {"pic": "icons/head.svg",  "phrase": "бас",    "word": "head"},
+    {"pic": "icons/hand.svg",  "phrase": "қол",    "word": "hand"},
+    {"pic": "icons/eye.svg",   "phrase": "көз",    "word": "eye"},
+    {"pic": "icons/face.svg",  "phrase": "бет",    "word": "face"},
+    {"pic": "icons/heart.svg", "phrase": "жүрек",  "word": "heart"},
+    {"pic": "icons/hair.svg",  "phrase": "шаш",    "word": "hair"},
+    {"pic": "icons/ear.svg",   "phrase": "құлақ",  "word": "ear"},
+    {"pic": "icons/nose.svg",  "phrase": "мұрын",  "word": "nose"},
+    {"pic": "icons/mouth.svg", "phrase": "ауыз",   "word": "mouth"},
+    {"pic": "icons/tooth.svg", "phrase": "тіс",    "word": "tooth"},
+    {"pic": "icons/teeth.svg", "phrase": "Бонус: тістер", "key": "тістер", "word": "teeth", "len": 3.0, "note": "tooth → teeth (көпше: тістер)"},
+    {"pic": "icons/comment.svg", "phrase": "Нешеуін таптың?\nКомментке жаз", "eq": false, "key": "", "note": "10 сөздің бәрі тегін\nexample.com", "len": 3.0}
+  ]
+}

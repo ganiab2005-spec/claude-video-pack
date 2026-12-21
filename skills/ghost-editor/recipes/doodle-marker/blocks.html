@@ -1,0 +1,196 @@
+<!doctype html>
+<!-- Doodle Marker: every block on one 12.4 s GSAP timeline (tweens only, so HyperFrames seeks render it).
+     #plate is a placeholder for the footage. #rig follows the face: in a reel, fill FACE from build/face.json
+     ([t, top, bottom, left, right] -> centre x/y) and the rig tweens between the samples.
+     SUBS / KEYS / DOODLES / ARC / CTA hold the words and onsets; re-time them from words.whisper.json. -->
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doodle Marker blocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Pangolin&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+  :root { --cream: #F2EEC8; --yellow: #F6B40E; --mint: #3DF5A8; --shadow: #120C04; }
+  html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden; background: #0d1410; }
+  /* placeholder plate: warm practicals + bokeh on a teal-green room */
+  #plate { position: absolute; inset: 0;
+    background: radial-gradient(circle at 15% 58%, rgba(255,170,70,.55) 0 40px, transparent 90px),
+                radial-gradient(circle at 88% 52%, rgba(255,190,90,.45) 0 30px, transparent 80px),
+                radial-gradient(circle at 70% 70%, rgba(255,160,60,.35) 0 50px, transparent 120px),
+                radial-gradient(ellipse at 50% 45%, #3a2a16 0%, #1b2219 55%, #0b120e 100%); }
+  #body { position: absolute; left: 290px; top: 980px; width: 500px; height: 940px; border-radius: 200px 200px 0 0; background: #1d2a24; }
+  #prop { position: absolute; left: 330px; top: 1180px; width: 420px; height: 150px; border-radius: 40px 40px 14px 14px;
+          background: repeating-linear-gradient(90deg, #e2601e 0 34px, #1b1b1b 34px 68px) 0 40px/100% 34px no-repeat, #e2601e; }
+  #rig { position: absolute; left: 0; top: 0; width: 0; height: 0; }   /* origin = face centre */
+  #head { position: absolute; left: -95px; top: -125px; width: 190px; height: 250px; border-radius: 48%; background: #c99566; }
+  #head::before { content: ""; position: absolute; left: 10px; top: -8px; width: 170px; height: 70px; border-radius: 80px 80px 10px 10px; background: #5a3b20; }
+  .dd { position: absolute; overflow: visible; opacity: 0; }
+  .dd path, .dd ellipse, .dd circle, .dd rect { stroke: #fff; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+  /* small human subtitle */
+  .sub { position: absolute; left: 0; right: 0; top: 1240px; text-align: center; font: 600 36px Inter, sans-serif; color: #fff;
+         text-shadow: 0 2px 8px rgba(0,0,0,.65); opacity: 0; white-space: nowrap; }
+  /* hand-lettered key word */
+  .key { position: absolute; left: 0; right: 0; text-align: center; font: 120px/1 Pangolin, cursive; text-transform: uppercase; opacity: 0;
+         color: var(--cream); white-space: nowrap; letter-spacing: .02em; -webkit-text-stroke: 3px currentColor; paint-order: stroke fill;
+         text-shadow: 5px 7px 0 rgba(18,12,4,.85), -1px -1px 0 rgba(18,12,4,.6), 1px -1px 0 rgba(18,12,4,.6); }
+  .key span { display: inline-block; transform: translate(var(--jx, 0px), calc(var(--y, 0px) + var(--jy, 0px))) rotate(calc(var(--r, 0deg) + var(--jr, 0deg))); }
+  /* stop-motion boil: 4 drawings cycled on twos (12.5 fps); each = a turbulence filter + a per-letter jitter */
+  .b0 { filter: url(#boil0); } .b1 { filter: url(#boil1); } .b2 { filter: url(#boil2); } .b3 { filter: url(#boil3); }
+  .b1 .key span:nth-child(2n) { --jy: -2px; --jr: 1.4deg; } .b1 .key span:nth-child(3n) { --jx: 1.5px; --jr: -1.2deg; }
+  .b2 .key span:nth-child(2n+1) { --jy: 2px; --jr: -1.6deg; } .b2 .key span:nth-child(4n) { --jx: -1.5px; }
+  .b3 .key span:nth-child(3n+1) { --jy: -1.5px; --jx: 1px; --jr: 1.8deg; } .b3 .key span:nth-child(2n) { --jr: -1deg; --jy: 1px; }
+  .key.thin { -webkit-text-stroke: 0; }
+  .key .sl { display: block; font-size: 50px; margin-top: 10px; letter-spacing: .03em; -webkit-text-stroke: 1.5px currentColor; }
+  .key.yellow { color: var(--yellow); } .key.mint { color: var(--mint); }
+  #arc { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+  #arc svg { position: absolute; left: -330px; top: -330px; overflow: visible; }
+  #arc text { font: 92px Pangolin, cursive; fill: var(--cream); paint-order: stroke; stroke: rgba(18,12,4,.85); stroke-width: 10px; }
+  #uline { position: absolute; left: 0; top: 0; overflow: visible; }
+  #replay { position: fixed; right: 16px; bottom: 16px; font: 500 14px Inter, sans-serif; padding: 8px 14px; border-radius: 8px; border: 0; cursor: pointer; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="boil0" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.7 0.03" numOctaves="1" seed="11" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.3" result="tm"/>
+      <feComposite in="d" in2="tm" operator="in"/>
+    </filter>
+    <filter id="boil1" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="2" seed="10" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.7 0.03" numOctaves="1" seed="16" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.3" result="tm"/>
+      <feComposite in="d" in2="tm" operator="in"/>
+    </filter>
+    <filter id="boil2" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="2" seed="17" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.7 0.03" numOctaves="1" seed="21" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.3" result="tm"/>
+      <feComposite in="d" in2="tm" operator="in"/>
+    </filter>
+    <filter id="boil3" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="2" seed="24" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9.5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.7 0.03" numOctaves="1" seed="26" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.3" result="tm"/>
+      <feComposite in="d" in2="tm" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+<div id="stage">
+  <div id="plate"></div>
+  <div id="body"></div>
+  <div id="prop"></div>
+  <div id="rig">
+    <div id="head"></div>
+    <!-- doodles, drawn around the face centre (0,0) -->
+    <svg class="dd" id="d-cap" style="left:-150px;top:-260px" width="300" height="190" viewBox="0 0 300 190">
+      <path d="M40 150 C 30 60, 120 20, 190 40 C 250 55, 270 110, 260 140 C 200 150, 110 158, 40 150 Z" fill="rgba(201,201,201,.75)"/>
+      <path d="M40 150 C 110 175, 210 175, 290 150" fill="none"/><path d="M150 30 L 150 150 M95 45 L 110 150 M205 45 L 195 150" fill="none" stroke-width="3"/></svg>
+    <svg class="dd" id="d-glasses" style="left:-140px;top:-75px" width="280" height="110" viewBox="0 0 280 110">
+      <path d="M10 20 L 270 20" fill="none"/><path d="M20 22 C 20 85, 120 95, 125 30 Z" fill="#141414"/><path d="M155 30 C 160 95, 260 85, 260 22 Z" fill="#141414"/>
+      <path d="M125 30 C 135 22, 145 22, 155 30" fill="none"/></svg>
+    <svg class="dd" id="d-collar" style="left:-150px;top:95px" width="300" height="260" viewBox="0 0 300 260">
+      <path d="M150 40 L 20 10 L 60 120 Z" fill="#fff"/><path d="M150 40 L 280 10 L 240 120 Z" fill="#fff"/>
+      <path d="M150 40 L 125 250 M150 40 L 175 250" fill="none" stroke-width="3"/></svg>
+    <svg class="dd" id="d-chef" style="left:-150px;top:-300px" width="300" height="220" viewBox="0 0 300 220">
+      <path d="M50 170 C 10 150, 20 70, 80 80 C 80 20, 160 10, 175 60 C 220 20, 300 70, 255 120 C 270 150, 250 170, 245 175 Z" fill="rgba(60,60,60,.85)"/>
+      <path d="M45 170 C 120 190, 190 190, 250 172 L 250 205 C 190 222, 110 222, 45 205 Z" fill="#e8d9a8"/></svg>
+    <svg class="dd" id="d-bow" style="left:-80px;top:140px" width="160" height="90" viewBox="0 0 160 90">
+      <path d="M80 45 L 15 10 L 20 80 Z" fill="#2a2a2a"/><path d="M80 45 L 145 10 L 140 80 Z" fill="#2a2a2a"/><circle cx="80" cy="45" r="12" fill="#2a2a2a"/></svg>
+    <svg class="dd" id="d-bubble" style="left:110px;top:-330px" width="300" height="300" viewBox="0 0 300 300">
+      <path d="M60 110 C 20 60, 90 10, 150 35 C 210 0, 290 50, 255 105 C 290 160, 200 195, 150 170 C 90 200, 20 160, 60 110 Z" fill="none"/>
+      <circle cx="80" cy="215" r="20" fill="none"/><circle cx="55" cy="255" r="13" fill="none"/><circle cx="35" cy="285" r="8" fill="none"/></svg>
+    <div id="arc"><svg width="660" height="660" viewBox="-330 -330 660 660">
+      <path id="arcPath" d="M -250 0 A 250 250 0 1 1 250 0 A 250 250 0 1 1 -250 0" fill="none"/>
+      <text><textPath href="#arcPath" startOffset="0" id="arcTP"></textPath></text></svg></div>
+  </div>
+  <svg id="uline" width="1080" height="1920"><path id="ul" d="M 360 482 C 440 474, 520 490, 600 480 C 650 474, 690 486, 720 478" fill="none" stroke="#F2EEC8" stroke-width="8" stroke-linecap="round"/></svg>
+  <div id="subs"></div>
+  <div id="keys"></div>
+</div>
+<button id="replay">Replay</button>
+
+<script>
+// ---- the words (change these; times = word onsets in seconds) ----
+const SUBS = [[0, "таксисттер"], [.5, "эконом"], [1.3, "комфорт"], [2.15, "бизнес"], [3.0, "премиум деп бөлінеді"],
+  [4.1, "клиенттер де әртүрлі"], [5.3, "экономдағы адамның басы"], [6.0, "бір нәрсемен ауырады"], [7.0, "ал маркетингтің"],
+  [7.6, "мақсаты"], [8.3, "клиенттердің қажеттілігін"], [9.4, "әрбір әрекетің"], [9.9, "точный болады"], [11.0, "маркетинг деп жаз"]];
+// [at, to, text, colour, y, subline]
+// y: a pixel top, or "chin" = just under the face at that moment (from FACE)
+const KEYS = [[.5, 1.3, "эконом", "", "chin"], [1.3, 2.15, "комфорт", "", "chin"], [2.15, 3.0, "бизнес", "yellow", "chin"],
+  [3.0, 4.1, "премиум", "mint", "chin"], [4.1, 5.3, "клиенттер|әртүрлі", "", 230], [7.6, 9.4, "*маркетинг", "thin", 200, "клиенттің қажеттілігін|дұрыстап табу"],
+  [11.0, 12.4, "“маркетинг”|деп жаз", "thin", 230]];
+// [id, at, to]
+const DOODLES = [["d-cap", .5, 1.3], ["d-glasses", 1.3, 2.15], ["d-collar", 2.15, 4.1], ["d-chef", 3.0, 4.1], ["d-bow", 3.0, 4.1], ["d-bubble", 6.0, 7.0]];
+const ARC = { at: 9.9, to: 11.0, text: "ТОЧНЫЙ ӘРЕКЕТ!  ·  ТОЧНЫЙ ӘРЕКЕТ!  ·" };
+const UNDERLINE_AT = 11.25;
+const END = 12.4;
+// FACE: [t, cx, cy]. In a reel: from face.json samples [t, top, bottom, left, right] -> [(left+right)/2, (top+bottom)/2].
+const FACE = Array.from({ length: Math.round(END * 5) + 1 }, (_, i) => { const t = i / 5; return [t, 540 + 26 * Math.sin(t * 1.7), 760 + 12 * Math.sin(t * 2.3 + 1)]; });
+
+function fit() { const s = Math.min(innerWidth / 1080, innerHeight / 1920); document.getElementById("stage").style.transform = `scale(${s}) translate(-50%,-50%)`; }
+addEventListener("resize", fit); fit();
+
+const tl = gsap.timeline({ paused: true });
+const on = (el, at, to) => { if (at === 0) gsap.set(el, { opacity: 1 }); else tl.set(el, { opacity: 1 }, at); if (to != null) tl.set(el, { opacity: 0 }, to); };
+
+// face rig follows the samples (linear between 5 fps samples)
+gsap.set("#rig", { x: FACE[0][1], y: FACE[0][2] });
+for (let i = 1; i < FACE.length; i++) tl.to("#rig", { x: FACE[i][1], y: FACE[i][2], duration: FACE[i][0] - FACE[i - 1][0], ease: "none" }, FACE[i - 1][0]);
+
+// small subtitles: cut phrase by phrase
+const subs = document.getElementById("subs");
+SUBS.forEach(([at, text], i) => { const el = document.createElement("div"); el.className = "sub"; el.textContent = text; subs.appendChild(el);
+  on(el, at, i + 1 < SUBS.length ? SUBS[i + 1][0] : END); });
+
+// hand-lettered key words: letters tilted (deterministic), 1-frame pop (sfx: pop)
+const keys = document.getElementById("keys");
+const tilt = (i, k) => ((i * 37 + k * 11) % 7) - 3;
+KEYS.forEach(([at, to, text, colour, y, subline], k) => {
+  const el = document.createElement("div"); el.className = "key " + colour;
+  const f = FACE.reduce((a, b) => Math.abs(b[0] - at) < Math.abs(a[0] - at) ? b : a);
+  el.style.top = (y === "chin" ? Math.round(f[2] + 140) : y) + "px";
+  el.innerHTML = text.split("|").map(line => [...line].map((ch, i) => `<span style="${ch === " " ? "width:.35em;" : ""}--r:${tilt(i, k)}deg;--y:${tilt(i + 2, k)}px">${ch === " " ? "" : ch}</span>`).join("")).join("<br>")
+    + (subline ? `<span class="sl">${subline.split("|").join("<br>")}</span>` : "");
+  keys.appendChild(el);
+  on(el, at, to);
+  tl.fromTo(el, { scale: 1.15 }, { scale: 1, duration: .06, ease: "none", immediateRender: false }, at);
+});
+
+// doodles: cut in on the word (sfx: pop); they boil with the #rig layer
+DOODLES.forEach(([id, at, to]) => on(document.getElementById(id), at, to));
+
+// arc text around the face, slowly turning
+document.getElementById("arcTP").textContent = ARC.text;
+on("#arc", ARC.at, ARC.to);
+tl.fromTo("#arc", { rotate: -20 }, { rotate: 25, duration: ARC.to - ARC.at, ease: "none", immediateRender: false }, ARC.at);
+
+// wobbly hand-drawn underline under the CTA action
+const ul = document.getElementById("ul"), L = ul.getTotalLength();
+gsap.set(ul, { strokeDasharray: L, strokeDashoffset: L });
+tl.to(ul, { strokeDashoffset: 0, duration: .3, ease: "power1.out" }, UNDERLINE_AT);
+// small jump-cut punch-ins (the reference cuts between angles every 1-3 s)
+[[4.1, 1.06], [7.6, 1.0], [9.4, 1.12], [11.0, 1.0]].forEach(([t, s]) => tl.set("#plate, #body, #prop", { scale: s, transformOrigin: "50% 45%" }, t));
+// stop-motion boil on twos (12.5 fps): every key word, doodle and hand mark is redrawn (4 drawings cycled):
+// a turbulence displacement (#boil0-3) + a small per-letter jitter (.b0-.b3). Tweens only, so HyperFrames renders it.
+const BOIL = 1 / 12.5;
+for (let i = 0, t = 0; t < END; i++, t = i * BOIL) {
+  const c = "b" + (i % 4);
+  for (const sel of ["#keys", "#rig", "#uline"]) { if (i === 0) gsap.set(sel, { attr: { class: c } }); else tl.set(sel, { attr: { class: c } }, t); }
+}
+tl.to({}, { duration: .01 }, END - .01);
+
+document.fonts.ready.then(() => tl.play(0));
+document.getElementById("replay").onclick = () => location.reload();
+</script>
+</body>
+</html>

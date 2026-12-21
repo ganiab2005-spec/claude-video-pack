@@ -1,0 +1,204 @@
+# Sources, round 3 (higgs-video-prompts)
+
+Continues `sources.md` (rounds 1–2), split off to keep that file under about 600 lines. One URL per line, grouped by the report that used it; what each gave is in the report's own sources table.
+
+## Vertical 9:16, Reddit, eight transcripts (research/round3-vertical.md; digest vertical.md)
+
+- https://www.youtube.com/shorts/MxK0G_XTNj8
+- https://www.youtube.com/shorts/AH8VaQGbhL4
+- https://www.youtube.com/shorts/DNSjR3Vu-J4
+- https://www.youtube.com/shorts/KhWC3pPfsOU
+- https://www.youtube.com/shorts/Ns7BvJdXpo4
+- https://www.youtube.com/shorts/qUgTOZX3PEs
+- https://www.youtube.com/shorts/XI9ZjX-8DoY
+- https://www.youtube.com/shorts/gLJgqc1dcSA
+- https://www.youtube.com/shorts/lcz8_OkXTBM
+- https://www.youtube.com/shorts/1ifSzTYgISo
+- https://www.youtube.com/shorts/jPcbvUBpfYc
+- https://www.youtube.com/shorts/LOumt-VIq7A
+- https://www.youtube.com/shorts/Tn8tLTqbY9Y
+- https://www.youtube.com/shorts/3fGJ-ZcZ1Fs
+- https://www.youtube.com/shorts/Gyqpk5r55-c
+- https://services.google.com/fh/files/misc/universalsafezones-youtube.pdf
+- https://www.inro.social/tools/instagram-reels-safe-zone-checker
+- https://adaptlypost.com/blog/social-media-safe-zones-2026-complete-guide
+- https://reap.video/blog/short-form-video-safe-zones
+- https://llamagen.ai/comic-to-video/vertical-video
+- https://www.reddit.com/r/HiggsfieldAI/comments/1yk1zx7/
+- https://www.reddit.com/r/KlingAI_Videos/comments/1yk36t5/
+- https://arctic-shift.photon-reddit.com/api/
+- https://www.reddit.com/r/HiggsfieldAI/comments/1ymqrit/
+- https://www.reddit.com/r/HiggsfieldAI/comments/1ym2ih1/
+- https://www.reddit.com/r/KlingAI_Videos/comments/1ym4ebk/
+- https://www.reddit.com/r/HiggsfieldAI/comments/1ymqynu/
+- https://www.reddit.com/r/HiggsfieldAI/comments/1ylkq3h/
+- https://www.reddit.com/r/KlingAI_Videos/comments/1ylh4x6/
+- https://www.reddit.com/r/KlingAI_Videos/comments/1yl6one/
+- https://www.reddit.com/r/HiggsfieldAI/comments/1ydwsy7/
+- https://www.reddit.com/r/HiggsfieldAI/comments/1y7kmu2/
+- https://www.reddit.com/r/HiggsfieldAI/comments/1ycsa4l/
+- https://www.reddit.com/r/HiggsfieldAI/comments/1yi2cor/
+- https://www.reddit.com/r/HiggsfieldAI/comments/1ymlrsb/
+- https://www.reddit.com/r/HiggsfieldAI/comments/1xkpy64/
+- https://www.reddit.com/r/HiggsfieldAI/comments/1y7wojw/
+- https://www.reddit.com/r/HiggsfieldAI/comments/1xw9419/
+- https://www.reddit.com/r/HiggsfieldAI/comments/1y5l97e/
+- https://www.reddit.com/r/HiggsfieldAI/comments/1y676rt/
+- https://www.reddit.com/r/HiggsfieldAI/comments/1yljrp7/
+- https://www.reddit.com/r/HiggsfieldAI/comments/1yjcilh/
+- https://www.reddit.com/r/HiggsfieldAI/comments/1yhptww/
+- https://www.reddit.com/r/KlingAI_Videos/comments/1ykq5r7/
+- https://www.reddit.com/r/KLING/comments/1xmswbk/
+- https://youtu.be/3fFqI2e9mq4
+- https://www.jonloomer.com/tiktok-instagram-reels-safe-zones-templates/
+- https://dev.to/cartney/vertical-video-composition-for-drama-4-rules-they-dont-teach-c0l
+
+## Line boil, twos and threes, impact frames (research/round3-anime-look.md; digest anime-look.md)
+
+- https://scriptlyai.app/blog/fix-flickering-in-ai-video
+- https://wavespeed.ai/blog/posts/blog-fix-flicker-jitter-seedance-2-0
+- https://magiclight.ai/de/academy/kling-ai-negative-prompts/
+- https://www.wan27.org/blog/wan-2-7-negative-prompts
+- https://www.screenweaver.ai/blog/how-to-make-anime-with-ai
+- https://www.screenweaver.ai/blog/ai-anime-production-pipeline
+- https://www.cliprise.app/learn/guides/best-practices/ai-image-to-video-failure-fixes
+- https://hackernoon.com/negative-prompts-dont-fix-ai-video-glitches-heres-the-checklist-that-does
+- https://www.screenweaver.ai/blog/manga-to-anime-ai
+- https://loopsprite.com/extract/guide-fix-ai-video-flicker
+- https://ltbits.github.io/davinci-resolve-manuals/DR18/DR18-RM12-ResolveFXOverview.pdf
+- https://dev.to/renderio/kling-ai-video-post-processing-with-ffmpeg-naf
+- https://docs.comfy.org/built-in-nodes/VideoDeflicker.md
+- https://comfy.icu/extension/karcsiha__comfyUi-deflicker
+- https://magichour.ai/blog/how-to-fix-flicker-in-ai-video
+- https://community.topazlabs.com/t/interpolation-model-and-a-upscaling-model-dedicated-exclusively-to-2d-animation/47692
+- https://svp-team.com/wiki/Watching_anime
+- https://www.avclub.com/ai-brained-sickos-who-upscale-anime-to-60-fps-need-to-be-stopped
+- https://github.com/hzwer/Practical-RIFE/issues/34
+- https://community.adobe.com/questions-529/after-effects-why-set-posterize-time-to-12-fps-in-24fps-comp-54684
+- https://helpx.adobe.com/ca/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/time-effects.html
+- https://www.manualsdir.com/manuals/753888/adobe-premiere-pro-cs4.html?page=397
+- https://www.capeditcut.com/community/capcut-pro/how-do-i-make-clips-look-choppy-by-lowering-the-framerate-capcut-pc-pro/
+- https://animationobsessive.substack.com/p/a-subtle-art-with-visceral-power
+- https://AnimeNewsNetwork.com/encyclopedia/lexicon.php?id=61
+- https://animetudes.com/2020/05/17/animation-and-subjectivity-towards-a-theory-of-framerate-modulation/
+- https://fullfrontal.moe/animation-fundamentals-timing-and-spacing/
+- https://marilajane.substack.com/p/into-the-spider-verse-animation-techniques
+- https://www.claudemarket.ai/skills/calesthio/generative-media-skills/anime-animation-production
+- https://developers.googleblog.com/en/how-to-prompt-gemini-2-5-flash-image-generation-for-the-best-results/
+- https://docs.bfl.ai/guides/usecases_editing_style_transfer.md
+- https://docs.comfy.org/tutorials/flux/flux-1-kontext-dev
+- https://lzyprompt.com/prompts/anime-videos/
+- https://www.atlascloud.ai/blog/tips/seedance-2.5-anime-prompts-style-control
+- https://dev.to/super_lewis/i-audited-1006-kling-45-anime-clips-746-creators-the-empirical-whitepaper-11-style-sakuga-49kd
+- https://animetudes.com/2021/03/06/the-kanada-style-in-context/
+- https://80.lv/articles/learn-how-to-add-accents-to-your-animations-with-impact-frames
+- https://jbsiraudin.github.io/blog/demon-slayer-visual-grammar
+- https://blog.google/products/gemini/image-generation-prompting-tips/
+- https://omniakey.com/blog/nano-banana-product-photography
+- https://news.ycombinator.com/item?id=46058566
+- https://ffmpeg.org/ffmpeg-filters.html
+- https://unifab.ai/resource/upscale-ai-anime-video-to-4k.htm
+- https://gamerant.com/why-anime-doesnt-work-in-60-fps/
+
+## Sound without instruments (research/round3-sound-halal.md; digest sound-halal.md)
+
+- https://islamqa.info/en/answers/229732
+- https://islamqa.info/en/answers/20406
+- https://islamweb.net/en/printfatwa.php?id=212779
+- https://islamqa.org/hanafi/daruliftaa-birmingham/170768/beatboxing-musical-instruments-and-maqaamat/
+- https://seekersguidance.org/answers/hanafi-fiqh/is-it-permissible-to-play-musical-instruments/
+- https://dar-alifta.org/en/fatwa/details/6870/musical-instruments-in-islam
+- https://shamela.ws/book/6910/7506
+- https://shamela.ws/book/6910/7507
+- https://shamela.ws/book/8463/4679
+- https://shamela.ws/book/30065/14032
+- https://shamela.ws/book/30065/14033
+- https://shamela.ws/book/30065/14034
+- https://shamela.ws/book/19228/9863
+- https://shamela.ws/book/19228/9864
+- https://shamela.ws/book/776/4104
+- https://www.soundonsound.com/techniques/inside-track-pentatonix
+- https://www.musicradar.com/tuition/tech/10-creative-ways-to-use-your-voice-641397
+- https://sageaudio.com/articles/top-7-vocal-formant-and-pitch-techniques
+- https://www.melodigging.com/genre/nasheed
+- https://www.attackmagazine.com/technique/tutorials/creative-vocal-pitch-processing/
+- https://www.youtube.com/watch?v=GI7cmax4nmg
+- https://designingsound.org/2007/11/no-country-for-old-men-exclusive-interview-with-sound-designerre-r
+- https://www.asoundeffect.com/a-quiet-place-sound/
+- https://en.wikipedia.org/wiki/Rififi
+- https://nofilmschool.com/once-upon-a-time-west-opening-scene
+- https://www.voanews.com/a/tick-tock-christopher-nolan-rhythm-dunkirk/3944598.html
+- https://www.provideocoalition.com/art-cut-margaret-sixel-editor-mad-max-fury-road/
+- https://www.capcut.com/create/fast-cut-video-audio-editing-tone-and-pacing
+- http://www.theonering.net/torwp/2002/02/16/22715-spy-report-from-tt-sound-test-at-nz-cricket-match-2
+- https://www.redsharknews.com/gladiator-is-20-years-old.-this-is-a-look-back-at-its-exceptional-sound-design
+- https://www.asoundeffect.com/coll-anderson-battle-crowds-sound-effects-library/
+- https://cinemontage.org/11856/
+- https://www.storyblocks.com/resources/blog/foley-sfx-everyday-household-objects/
+- https://designingsound.org/2010/02/charles-deenen-special-100-whooshes-in-2-minutes/
+- https://musicradar.com/news/dune-sound-designer-reveal-how-created-sound-of-sandworms
+- https://designingsound.org/2011/10/sfx-lab-2-wind
+- https://discussions.apple.com/thread/7202972
+- https://freesound.org/people/Niedec/sounds/250846/
+- https://en.wikipedia.org/wiki/We_Will_Rock_You
+- https://www.soundonsound.com/sound-advice/q-how-do-you-record-handclaps
+- https://en.wikipedia.org/wiki/Horse_gait
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC10181099
+- https://pubmed.ncbi.nlm.nih.gov/33993952/
+- https://elevenlabs.io/docs/api-reference/music/compose
+- https://elevenlabs.io/docs/overview/capabilities/music/best-practices
+- https://elevenlabs.io/docs/api-reference/music/separate-stems
+- https://elevenlabs.io/docs/overview/capabilities/voice-isolator
+- https://github.com/mttkllr/suno-field-guide
+- https://jackrighteous.com/blogs/guides-using-suno-ai-music-creation/one-instrument-and-one-singer-in-suno
+- https://www.skool.com/suno-how-to-make-ai-bangers-2596/100-a-capella-prompting-anyone-know-how
+- https://github.com/facebookresearch/demucs
+- https://suno.com/music-library/collections/nasheed
+- https://www.youtube.com/watch?v=YFiAnTsAnmw
+- https://www.youtube.com/watch?v=CzBWpSgYWRk
+- https://www.youtube.com/watch?v=5yf7K8bmGh4
+- https://www.youtube.com/watch?v=0Kim77YDaCY
+- https://www.youtube.com/watch?v=3UcyR34P6m0
+- https://www.youtube.com/watch?v=PE_LwDx5s-M
+- https://www.youtube.com/watch?v=ZHPYI4CGLig
+- https://www.youtube.com/watch?v=tVLUFCtCJxA
+- https://www.youtube.com/watch?v=qB79JqGlu10
+- https://www.youtube.com/watch?v=sY2m3pLHbb4
+- https://www.youtube.com/watch?v=2GWbavxTBFk
+- https://www.youtube.com/watch?v=qQGleXWxVyU
+- https://www.youtube.com/watch?v=Jy5RKLwlzds
+- https://www.youtube.com/watch?v=2otR6pf4V5w
+- https://www.youtube.com/watch?v=YuMDHhKOgPQ
+- https://www.youtube.com/watch?v=P--dj8ri4S4
+- https://elevenlabs.io/docs/overview/capabilities/music
+
+## Hadith verification and the nine-swords plan (research/round3-plan-notes.md; plans/nine-swords-34s.md)
+
+- https://sunnah.com/bukhari:4265
+- https://sunnah.com/bukhari:4266
+- https://shamela.ws/book/1681/6277
+- https://shamela.ws/book/1681/6283
+- https://shamela.ws/book/1681/6284
+- https://shamela.ws/book/735/6319
+- https://shamela.ws/book/735/6326
+- https://shamela.ws/book/1284/2651
+- https://shamela.ws/book/16953/7964
+- https://shamela.ws/book/11385/4873
+- https://shamela.ws/book/1160/3972
+- https://shamela.ws/book/1673/4344
+- https://shamela.ws/book/21701/7858
+- https://shamela.ws/book/13605/3457
+- https://shamela.ws/book/16584/3278
+- https://shamela.ws/book/18106/4207
+- https://shamela.ws/book/23358/3613
+- https://shamela.ws/book/1673/4343
+- https://shamela.ws/book/13252/12764
+
+## Local, not URLs (round 3)
+- Reddit was read through the public archive API at arctic-shift.photon-reddit.com (36 posts; reddit.com itself redirects to login). Post URLs are listed above in their reddit.com form.
+- YouTube transcripts for the eight round 2 leftovers were read from the watch page's transcript panel in the browser pane (yt-dlp subtitles returned HTTP 429).
+- 15 vertical or square pieces measured with the scratchpad `tools/analyze.py` and round 2's `framelog.py`; sheets in `round3-sheets/`.
+- ffmpeg 9.0.2 tests on the user's drafts `kliptar/07_break1_v1.mp4`, `10_swing_v1.mp4`, `11_nine_v1.mp4`; sheets `round3-sheets/animelook__*.jpg`.
+- Six audio tracks measured with ffmpeg `ebur128` and `showspectrumpic` (wav files deleted afterwards).
+- `higgsfield model list --audio`, `model get` (audio models, `video_deflicker`, `fps_boost`), `generate cost` (Kling 4.5 at 9:16, nano_banana_3, Muse, mirelo). No job was created.
+- sunnah.com read in the browser pane (plain fetch returns 403); Shamela through the `shamela` connector.

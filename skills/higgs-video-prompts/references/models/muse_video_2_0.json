@@ -1,0 +1,72 @@
+{
+  "display_name": "Muse Video 2.0",
+  "job_type": "muse_video_2_0",
+  "params": [
+    {
+      "name": "aspect_ratio",
+      "type": "string",
+      "default": "16:9",
+      "required": false,
+      "enum": [
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4",
+        "1:1",
+        "21:9"
+      ]
+    },
+    {
+      "name": "audio_references",
+      "type": "array",
+      "default": null,
+      "required": false
+    },
+    {
+      "name": "duration",
+      "type": "integer",
+      "default": 5,
+      "required": false
+    },
+    {
+      "name": "image_references",
+      "type": "array",
+      "default": null,
+      "required": false
+    },
+    {
+      "name": "mode",
+      "type": "string",
+      "default": "generate",
+      "required": false,
+      "enum": [
+        "generate",
+        "video_edit",
+        "video_extend"
+      ]
+    },
+    {
+      "name": "prompt",
+      "type": "string",
+      "default": null,
+      "required": true
+    },
+    {
+      "name": "video_references",
+      "type": "array",
+      "default": null,
+      "required": false
+    }
+  ],
+  "rules": [
+    {
+      "cel": "params.mode != \"video_edit\" || (size(params.video_references) == 1 && size(params.audio_references) == 0)",
+      "message": "video editing requires exactly one video and no audio"
+    },
+    {
+      "cel": "params.mode != \"video_extend\" || (size(params.video_references) == 1 && size(params.image_references) == 0 && size(params.audio_references) == 0)",
+      "message": "video extension requires exactly one video and nothing else"
+    }
+  ],
+  "type": "video"
+}

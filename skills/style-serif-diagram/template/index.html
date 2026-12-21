@@ -1,0 +1,333 @@
+<!doctype html>
+<!-- serif-diagram template (ref @eigenquest Dfnr84ERjTo). Everything comes from content.json; see README.
+     Pure black, one serif family, karaoke captions, Manim-style Write titles, line diagrams that draw on / fade / move / morph. -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>serif-diagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+  html, body { margin:0; width:1080px; height:1920px; background:#000; overflow:hidden; }
+  #stage { position:absolute; left:0; top:0; width:1080px; height:1920px; background:#000; overflow:hidden;
+    font-family:"Source Serif 4", serif; font-variation-settings:"opsz" 24; color:#fdfdfd; }
+  #stage text { font-family:"Source Serif 4", serif; font-variation-settings:"opsz" 24; }
+  svg#dia { position:absolute; left:0; top:0; }
+  #all { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+  .title { position:absolute; left:0; width:1080px; text-align:center; white-space:nowrap; line-height:1; }
+  .title .tag { font-size:57px; }
+  .title .ph { font-style:italic; font-size:57px; margin-left:46px; }
+  .title .l1 { font-size:68px; display:block; }
+  .title .l2 { font-style:italic; font-size:52px; display:block; margin-top:33px; }
+  .g { position:relative; display:inline-block; }
+  .g .o { color:transparent; -webkit-text-stroke:1.6px var(--sc, #fdfdfd); }
+  .g .f { position:absolute; left:0; top:0; }
+  .cap { position:absolute; left:92px; width:896px; text-align:center; font-size:50px; line-height:66px; text-wrap:balance; }
+  .cap .i { font-style:italic; }
+  .ar { font-family:"Amiri Quran", "Amiri", serif; font-variation-settings:normal; direction:rtl; unicode-bidi:isolate; }
+  .cap .ar { font-size:46px; }
+  .cite { position:absolute; left:60px; width:960px; text-align:center; font-style:italic; font-size:26px; white-space:nowrap; }
+  .tx { position:absolute; white-space:nowrap; line-height:1.15; }
+  .tx.ar { line-height:1.9; }
+  .part { position:absolute; white-space:nowrap; line-height:1.9; }
+  #measure { position:absolute; left:0; top:-3000px; white-space:nowrap; visibility:hidden; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="9" data-fps="30">
+  <div id="all">
+    <svg id="dia" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <defs>
+        <pattern id="hatch" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="22" height="22" fill="#040000"/><line x1="0" y1="0" x2="0" y2="22" stroke="#3e2d2f" stroke-width="3"/>
+        </pattern>
+        <radialGradient id="haloG"><stop offset="0.55" stop-color="#f4d668" stop-opacity="0"/><stop offset="0.8" stop-color="#f4d668" stop-opacity=".55"/><stop offset="1" stop-color="#f4d668" stop-opacity="0"/></radialGradient>
+      </defs>
+    </svg>
+    <div id="html"></div>
+  </div>
+  <div id="end"></div>
+  <div id="measure"></div>
+</div>
+<script>
+// ------------------------------------------------------------------ load content (sync, so the timeline exists at load)
+const C = (() => { const x = new XMLHttpRequest(); x.open("GET", "content.json", false); x.send(null); return JSON.parse(x.responseText); })();
+const COL = Object.assign({ white:"#fdfdfd", line:"#f0f0f0", unlit:"#6d6d6d", y:"#efdeaf", yd:"#5d5a4b", t:"#90c1c5", r:"#ec6460",
+  tl:"#6cbbc2", rl:"#d8625f", cite:"#8a8a8a", gold:"#e2d381", grey:"#6c6c6c", shade:"#4a4a4a", td:"#3c5254", rd:"#5a3432" }, C.colors || {});
+const col = c => (c && COL[c]) || c || COL.white;
+const stage = document.getElementById("stage");
+stage.dataset.duration = C.duration;
+const NS = "http://www.w3.org/2000/svg", svg = document.getElementById("dia"), html = document.getElementById("html");
+const tl = gsap.timeline({ paused: true });
+const AR = /[؀-ۿ]/, NONAR = /[A-Za-zЀ-ӿ]/;
+const arOnly = t => AR.test(t) && !NONAR.test(t);
+function setText(d, t) {   // wraps Arabic runs of mixed lines in isolated RTL spans so the bidi order stays right
+  if (!AR.test(t) || arOnly(t)) { d.textContent = t; return d; }
+  d.innerHTML = ""; t.split(/([؀-ۿ‍][؀-ۿ‍\- ]*[؀-ۿ‍]|[؀-ۿ])/).forEach(part => {
+    if (!part) return; if (AR.test(part)) { const s = document.createElement("span"); s.className = "ar"; s.textContent = part; d.appendChild(s); }
+    else d.appendChild(document.createTextNode(part)); });
+  return d;
+}
+let uid = 0;
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; };
+const div = (cls, txt, parent) => { const d = document.createElement("div"); d.className = cls; if (txt != null) setText(d, txt); (parent || html).appendChild(d);
+  if (/\b(tx|part)\b/.test(cls)) gsap.set(d, { xPercent: -50, yPercent: -50 }); return d; };
+
+// ------------------------------------------------------------------ Manim-like Write: outline glyph, then fill
+function glyphs(parent, text, strokeColor) {
+  const out = [];
+  if (AR.test(text)) {                    // Arabic must keep its joining: write word by word
+    text.split(" ").forEach((w, i) => { if (i) parent.appendChild(document.createTextNode(" "));
+      const s = document.createElement("span"); s.className = "ar"; s.textContent = w; parent.appendChild(s); out.push({ whole: s }); });
+    return out;
+  }
+  for (const ch of text) {
+    if (ch === " ") { parent.appendChild(document.createTextNode(" ")); continue; }
+    const g = document.createElement("span"); g.className = "g"; g.style.setProperty("--sc", strokeColor);
+    g.innerHTML = `<span class="o">${ch}</span><span class="f">${ch}</span>`; parent.appendChild(g); out.push(g);
+  }
+  return out;
+}
+function write(gs, t, rate) {
+  gs.forEach((g, i) => {
+    const ti = t + i / rate;
+    if (g.whole) { gsap.set(g.whole, { opacity: 0 }); tl.to(g.whole, { opacity: 1, duration: 0.25, ease: "sine.inOut" }, ti); return; }
+    const o = g.querySelector(".o"), f = g.querySelector(".f");
+    gsap.set([o, f], { opacity: 0 });
+    tl.to(o, { opacity: 1, duration: 0.05, ease: "none" }, ti);
+    tl.to(f, { opacity: 1, duration: 0.12, ease: "sine.inOut" }, ti + 0.06);
+    tl.to(o, { opacity: 0, duration: 0.12, ease: "none" }, ti + 0.1);
+  });
+  return t + gs.length / rate;
+}
+
+// ------------------------------------------------------------------ titles (Write in, 0.2 s fade out)
+(C.titles || []).forEach(T => {
+  const d = div("title");
+  let gs = [];
+  if (T.line1 != null) {                  // 2-line opener: upright white + italic yellow
+    d.style.top = "152px";
+    const a = document.createElement("span"); a.className = "l1"; d.appendChild(a);
+    const b = document.createElement("span"); b.className = "l2"; b.style.color = col(T.color2 || "y"); d.appendChild(b);
+    const ga = glyphs(a, T.line1, COL.white), gb = glyphs(b, T.line2 || "", col(T.color2 || "y"));
+    const e = write(ga, T.t, T.rate || 25); write(gb, T.t2 != null ? T.t2 : e + 0.35, T.rate2 || 19);
+  } else {                                // 1-line: yellow tag + italic phrase
+    d.style.top = "184px";
+    if (T.tag) { const a = document.createElement("span"); a.className = "tag"; a.style.color = col(T.tagColor || "y"); d.appendChild(a); gs = gs.concat(glyphs(a, T.tag, col(T.tagColor || "y"))); }
+    const b = document.createElement("span"); b.className = "ph"; if (!T.tag) b.style.marginLeft = 0; d.appendChild(b);
+    const ga = gs, gb = glyphs(b, T.phrase || "", COL.white);
+    write(ga, T.t, 15); write(gb, T.t + (ga.length ? 0.1 : 0), T.rate || 32);
+  }
+  if (T.out != null) tl.to(d, { opacity: 0, duration: 0.2, ease: "none" }, T.out);
+});
+
+// ------------------------------------------------------------------ captions (karaoke)
+// token markup: *word* = italic, word{y|t|r} = accent colour; Arabic tokens use Amiri Quran automatically.
+const capEls = [];
+(C.captions || []).forEach((c, i, all) => {
+  const d = div("cap"); d.style.color = COL.unlit;
+  const toks = c.text.split(" "), spans = [];
+  toks.forEach((tok, j) => {
+    let m = tok.match(/^(.*?)\{(\w+)\}([.,!?:;»”)]*)$/), acc = null;
+    if (m) { acc = m[2]; tok = m[1] + m[3]; }
+    let it = false; const mi = tok.match(/^([«“(]*)\*(.+)\*([.,!?:;»”)]*)$/); if (mi) { it = true; tok = mi[1] + mi[2] + mi[3]; }
+    const s = document.createElement("span"); s.textContent = tok;  // one token = one script
+    if (it) s.classList.add("i"); if (AR.test(tok)) s.classList.add("ar");
+    s.style.color = acc ? col(acc + "d") !== acc + "d" ? col(acc + "d") : COL.unlit : COL.unlit;
+    s._lit = acc ? col(acc) : COL.white;
+    if (j) d.appendChild(document.createTextNode(" ")); d.appendChild(s); spans.push(s);
+  });
+  capEls.push(d);
+  const tin = c.t, tout = c.out != null ? c.out : (all[i + 1] ? all[i + 1].t - 0.17 : C.duration - 0.1);
+  let on = c.on;
+  if (!on) { const end = c.end != null ? c.end : tout - 0.35, n = spans.length;
+    const w = toks.map(x => x.replace(/[*{}]/g, "").length + 2), tot = w.reduce((a, b) => a + b, 0); let acc = 0;
+    on = w.map(x => { const v = tin + (end - tin) * acc / tot; acc += x; return v; }); on[0] = tin; }
+  gsap.set(d, { opacity: 0 });
+  tl.fromTo(d, { opacity: 0 }, { opacity: 1, duration: 0.10, ease: "none", immediateRender: false }, tin);
+  tl.fromTo(d, { y: 13 }, { y: 0, duration: 0.20, ease: "power2.out", immediateRender: false }, tin);
+  spans.forEach((s, j) => tl.to(s, { color: s._lit, duration: 0.12, ease: "sine.inOut" }, Math.max(tin, on[j])));
+  tl.to(d, { opacity: 0, duration: 0.07, ease: "none" }, tout);
+});
+function placeCaps() { capEls.forEach(d => { const n = Math.max(1, Math.round(d.offsetHeight / 66)); d.style.top = (1350 - 30 * (n - 1)) + "px"; }); }
+
+// ------------------------------------------------------------------ citation line swaps
+(C.cites || []).forEach((c, i, all) => {
+  const d = div("cite", c.text); d.style.top = "1502px"; d.style.color = col(c.color || "cite"); gsap.set(d, { opacity: 0 });
+  tl.to(d, { opacity: 1, duration: 0.13, ease: "none" }, c.t);
+  const out = c.out != null ? c.out : (all[i + 1] ? all[i + 1].t - 0.24 : null);
+  if (out != null) tl.to(d, { opacity: 0, duration: 0.14, ease: "none" }, out);
+});
+
+// ------------------------------------------------------------------ diagram items
+function lifecycle(node, it, drawable) {
+  const sh = it.show || { t: 0, how: "fade" }, how = sh.how || "fade", dur = sh.dur != null ? sh.dur : (how === "draw" ? 0.65 : 0.2);
+  if (how === "draw" && drawable) {
+    drawable.forEach(p => { p.setAttribute("pathLength", 1); gsap.set(p, { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } });
+      tl.to(p, { attr: { "stroke-dashoffset": 0 }, duration: dur, ease: sh.ease || "power2.out" }, sh.t); });
+  } else if (how === "rise") {
+    gsap.set(node, { opacity: 0 });
+    tl.fromTo(node, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none", immediateRender: false }, sh.t);
+    tl.fromTo(node, { y: 12 }, { y: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, sh.t);
+  } else if (how !== "none") {
+    gsap.set(node, { opacity: 0 }); tl.to(node, { opacity: 1, duration: dur, ease: sh.ease || "none" }, sh.t);
+  }
+  (it.moves || []).forEach(m => { const v = {}; ["x", "y", "scale", "opacity", "rotation"].forEach(k => { if (m[k] != null) v[k] = m[k]; });
+    if (node instanceof SVGElement) v.transformOrigin = "50% 50%";
+    tl.to(node, Object.assign(v, { duration: m.dur != null ? m.dur : 0.6, ease: m.ease || "power2.inOut" }), m.t); });
+  (it.tints || []).forEach(m => { const tgt = it._tintTargets || [node];
+    tgt.forEach(x => tl.to(x, x instanceof SVGElement && x.tagName !== "g" ? { attr: { [x._paint || "fill"]: col(m.color) }, duration: m.dur || 0.2, ease: "none" }
+      : { color: col(m.color), duration: m.dur || 0.2, ease: "none" }, m.t)); });
+  (it.morphs || []).forEach(m => { tl.to(it._path || node, { attr: { d: m.d }, duration: m.dur || 0.8, ease: m.ease || "power2.inOut" }, m.t); });
+  if (it.hide) tl.to(node, { opacity: 0, duration: it.hide.dur || 0.2, ease: "none" }, it.hide.t);
+}
+const makers = {
+  path(it) { const g = el("g", {}); const p = el("path", { d: it.d, fill: it.fill ? col(it.fill) : "none", stroke: col(it.stroke || "line"),
+      "stroke-width": it.width || 8, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+    if (it.dash) p.setAttribute("stroke-dasharray", it.dash); p._paint = "stroke"; it._path = p; it._tintTargets = [p]; lifecycle(g, it, it.dash ? null : [p]); },
+  line(it) { it.d = `M${it.x1} ${it.y1} L${it.x2} ${it.y2}`; it.width = it.width || 5; makers.path(it); },
+  arrow(it) { const g = el("g", {}); const a = Math.atan2(it.y2 - it.y1, it.x2 - it.x1), h = it.head || 16, c = col(it.stroke || "line");
+    const ex = it.x2 - Math.cos(a) * h * 0.7, ey = it.y2 - Math.sin(a) * h * 0.7;
+    const p = el("path", { d: `M${it.x1} ${it.y1} L${ex} ${ey}`, stroke: c, "stroke-width": it.width || 5, "stroke-linecap": "round", fill: "none" }, g);
+    const hd = el("path", { d: `M${it.x2} ${it.y2} L${it.x2 - Math.cos(a - .5) * h} ${it.y2 - Math.sin(a - .5) * h} L${it.x2 - Math.cos(a + .5) * h} ${it.y2 - Math.sin(a + .5) * h} Z`, fill: c }, g);
+    p._paint = "stroke"; it._tintTargets = [p, hd]; lifecycle(g, it, null); },
+  dot(it) { const c = el("circle", { cx: it.x, cy: it.y, r: it.r || 10, fill: col(it.color || "line") }); it._tintTargets = [c]; lifecycle(c, it); },
+  ring(it) { const c = el("circle", { cx: it.x, cy: it.y, r: it.r || 13, fill: "none", stroke: col(it.color || "y"), "stroke-width": it.width || 3, "stroke-dasharray": it.dash || "7 5" });
+    c._paint = "stroke"; it._tintTargets = [c]; lifecycle(c, it); },
+  rect(it) { const r = el("rect", { x: it.x, y: it.y, width: it.w, height: it.h, rx: it.rx || 0, fill: it.fill ? col(it.fill) : "none",
+      stroke: it.stroke ? col(it.stroke) : "none", "stroke-width": it.width || 3 }); if (it.dash) r.setAttribute("stroke-dasharray", it.dash);
+    r._paint = "stroke"; lifecycle(r, it, it.stroke && !it.dash ? [r] : null); },
+  hatch(it) { const r = el("rect", { x: it.x, y: it.y, width: it.w, height: it.h, fill: "url(#hatch)" }); lifecycle(r, it); },
+  halo(it) { const c = el("circle", { cx: it.x, cy: it.y, r: it.r || 40, fill: "url(#haloG)", opacity: 0 });
+    tl.fromTo(c, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, it.show.t);
+    tl.to(c, { opacity: it.keep ? 0.6 : 0, duration: 0.6, ease: "sine.inOut" }, it.show.t + 0.25); },
+  ruler(it) {  // axis with border draw-on (clockwise from top-left), ticks + numerals fade in behind it
+    const x0 = it.x0 ?? 125.5, x1 = it.x1 ?? 953.5, y = it.y ?? 1009.5, h = it.h ?? 54, n = it.units ?? 10, a = it.a ?? 150, b = it.b ?? 930;
+    const g = el("g", {}), inner = el("g", { opacity: 0 }, g);
+    el("rect", { x: x0, y, width: x1 - x0, height: h, fill: "#131618" }, inner);
+    for (let i = 0; i <= 2 * n; i++) { const x = a + (b - a) * i / (2 * n);
+      el("line", { x1: x, x2: x, y1: y + 0.5, y2: y + (i % 2 ? 12.5 : 22.5), stroke: "#b5b5b5", "stroke-width": 3 }, inner);
+      if (i % 2 === 0 && it.labels !== false) { const t = el("text", { x, y: y + 46.5, "font-size": 20, fill: "#8a8c8e", "text-anchor": "middle" }, inner);
+        t.textContent = it.labelText ? it.labelText[i / 2] : i / 2; } }
+    const per = 2 * (x1 - x0 + h), br = el("path", { d: `M${x0} ${y} H${x1} V${y + h} H${x0} Z`, fill: "none", stroke: "#bababa", "stroke-width": 3 }, g);
+    const t0 = it.show ? it.show.t : 0, d = it.show && it.show.dur || 1.4;
+    gsap.set(br, { attr: { "stroke-dasharray": per + " " + per, "stroke-dashoffset": per } });
+    tl.to(br, { attr: { "stroke-dashoffset": 0 }, duration: d, ease: "power3.inOut" }, t0);
+    tl.to(inner, { opacity: 1, duration: 0.5, ease: "power1.in" }, t0 + d * 0.25);
+    lifecycle(g, Object.assign({}, it, { show: { t: 0, how: "none" } }));
+  },
+  text(it) {
+    const d = div("tx" + (it.italic ? " it" : "") + (arOnly(it.text) ? " ar" : ""), null);
+    d.style.left = it.x + "px"; d.style.top = it.y + "px"; d.style.fontSize = (it.size || 36) + "px"; d.style.color = col(it.color);
+    if (it.italic) d.style.fontStyle = "italic";
+    if ((it.show || {}).how === "write" && !AR.test(it.text)) { const gs = glyphs(d, it.text, col(it.color)); write(gs, it.show.t, it.show.rate || 19);
+      lifecycle(d, Object.assign({}, it, { show: { t: 0, how: "none" } })); }
+    else { setText(d, it.text); lifecycle(d, it); }
+  },
+  split(it) { buildSplit(it); },
+  row(it) {   // a phrase laid out word by word (RTL for Arabic), centred on x; words can be tinted one by one
+    const ar = AR.test(it.words.map(w => w.text).join("")), size = it.size || 84, gap = it.gap ?? size * 0.35, fam = ar ? '"Amiri Quran", serif' : '"Source Serif 4", serif';
+    const m = document.getElementById("measure"); m.style.font = `${size}px ${fam}`; m.innerHTML = "";
+    const ws = it.words.map(w => { const sp = document.createElement("span"); sp.textContent = w.text; m.appendChild(sp); const r = sp.getBoundingClientRect().width; m.removeChild(sp); return r; });
+    const total = ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1); let c = ar ? (it.x || 540) + total / 2 : (it.x || 540) - total / 2;
+    const g = div("", null); g.style.cssText = "position:absolute;left:0;top:0;width:1080px;height:1920px;";
+    const nodes = it.words.map((w, i) => { const s = ar ? -1 : 1, cx = c + s * ws[i] / 2; c += s * (ws[i] + gap);
+      const d = div("tx" + (ar ? " ar" : ""), w.text, g); d.style.cssText += `left:${cx}px;top:${it.y}px;font-size:${size}px;color:${col(w.color || it.color)};`;
+      if (!ar) d.style.fontFamily = fam; if (w.italic) d.style.fontStyle = "italic";
+      if (w.label) { const l = div("tx", w.label, g); l.style.cssText += `left:${cx}px;top:${it.y + size * (ar ? 1.25 : 0.8)}px;font-size:${it.labelSize || 32}px;font-style:italic;color:${col(w.labelColor || w.color)};`; }
+      d._cx = cx; d._w = ws[i]; return d; });
+    lifecycle(g, it);
+    (it.wordTints || []).forEach(m => tl.to(nodes[m.i], { color: col(m.color), duration: m.dur || 0.25, ease: "sine.inOut" }, m.t));
+    (it.underlines || []).forEach(u => { const d = nodes[u.i], yy = it.y + size * (u.dy ?? (ar ? 0.98 : 0.55)), w = d._w * 0.9;
+      const p = el("path", { d: `M${d._cx + w / 2} ${yy} H${d._cx - w / 2}`, stroke: col(u.color || "y"), "stroke-width": u.width || 4, "stroke-linecap": "round", fill: "none", pathLength: 1 });
+      gsap.set(p, { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } }); tl.to(p, { attr: { "stroke-dashoffset": 0 }, duration: u.dur || 0.4, ease: "power2.out" }, u.t);
+      if (it.hide) tl.to(p, { opacity: 0, duration: it.hide.dur || 0.2 }, it.hide.t);
+      if (u.halo) makers.halo({ x: d._cx, y: it.y, r: Math.max(d._w * 0.75, 60), show: { t: u.t }, keep: u.keep }); });
+    (it.wordShows || []).forEach(m => { gsap.set(nodes[m.i], { opacity: 0 }); tl.to(nodes[m.i], { opacity: 1, duration: m.dur || 0.2, ease: "none" }, m.t); });
+  },
+};
+
+// word anatomy: a word (Arabic or Latin/Cyrillic) splits into coloured parts with brackets + labels, then rejoins.
+const RJ = "اأإآٱدذرزوؤة";  // right-joining only
+const base = s => [...s].filter(c => /[ء-يٱ]/.test(c));
+function buildSplit(it) {
+  const ar = AR.test(it.full), size = it.size || 130, x = it.x || 540, y = it.y || 820, gap = it.gap ?? 60, P = it.parts;
+  const fam = ar ? '"Amiri Quran", serif' : '"Source Serif 4", serif';
+  // measure the parts as they sit joined
+  const m = document.getElementById("measure"); m.style.font = `${size}px ${fam}`; m.style.direction = ar ? "rtl" : "ltr"; m.innerHTML = "";
+  const disp = P.map((p, i) => {
+    if (!ar || p.display) return p.display || p.text;
+    let s = p.text; const prev = P[i - 1], b = base(s);
+    if (prev) { const pb = base(prev.text); if (pb.length && !RJ.includes(pb[pb.length - 1])) s = "‍" + s; }
+    if (P[i + 1] && b.length && !RJ.includes(b[b.length - 1])) s = s + "‍";
+    return s;
+  });
+  const ws = disp.map(s => { const sp = document.createElement("span"); sp.textContent = s; m.appendChild(sp); const w = sp.getBoundingClientRect().width; m.removeChild(sp); return w; });
+  const total = ws.reduce((a, b) => a + b, 0), slot = ws.map(w => Math.max(w + gap, it.slot || 0)), spread = slot.reduce((a, b) => a + b, 0);
+  const joinedX = [], openX = []; let cj = ar ? x + total / 2 : x - total / 2, co = ar ? x + spread / 2 : x - spread / 2;
+  ws.forEach((w, i) => { const s = ar ? -1 : 1; joinedX.push(cj + s * w / 2); openX.push(co + s * slot[i] / 2); cj += s * w; co += s * slot[i]; });
+  // nodes
+  const full = div("tx" + (ar ? " ar" : ""), it.full); full.style.cssText += `left:${x}px;top:${y}px;font-size:${size}px;color:${col(it.color)};`;
+  if (!ar) full.style.fontFamily = fam;
+  lifecycle(full, { show: it.show || { t: 0 }, moves: it.fullMoves, tints: it.fullTints, hide: it.hide });
+  const parts = P.map((p, i) => { const d = div("part" + (ar ? " ar" : ""), disp[i]);
+    d.style.cssText += `left:${joinedX[i]}px;top:${y}px;font-size:${size}px;color:${col(it.color)};opacity:0;`; if (!ar) d.style.fontFamily = fam; return d; });
+  const ts = it.split, td = it.splitDur || 0.8;
+  tl.to(full, { opacity: 0, duration: 0.15, ease: "none" }, ts);
+  parts.forEach((d, i) => {
+    tl.to(d, { opacity: 1, duration: 0.15, ease: "none" }, ts);
+    tl.to(d, { x: openX[i] - joinedX[i], duration: td, ease: "power2.inOut" }, ts + 0.05);
+    tl.to(d, { color: col(P[i].color), duration: 0.3, ease: "sine.inOut" }, ts + 0.2);
+  });
+  // brackets + labels
+  const by = y + (it.bracketDy ?? size * (ar ? 1.0 : 0.62)), lab = [];
+  P.forEach((p, i) => {
+    const w = ws[i] * 0.92, cx = openX[i], c = col(p.color === "white" ? "line" : p.lineColor || p.color);
+    const br = el("path", { d: `M${cx - w / 2} ${by - 12} V${by} H${cx + w / 2} V${by - 12}`, fill: "none", stroke: c, "stroke-width": 4, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    br.setAttribute("pathLength", 1); gsap.set(br, { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } });
+    const tb = ts + td + 0.1 + i * (it.labelStep ?? 0.5);
+    tl.to(br, { attr: { "stroke-dashoffset": 0 }, duration: 0.35, ease: "power2.out" }, tb);
+    (p.label ? [p.label].concat(p.label2 ? [p.label2] : []) : []).forEach((L, k) => {
+      const d = div("tx" + (arOnly(L) ? " ar" : ""), L); d.style.cssText += `left:${cx}px;top:${by + 44 + k * 44}px;font-size:${it.labelSize || 32}px;font-style:italic;color:${col(p.labelColor || p.color)};opacity:0;`;
+      tl.to(d, { opacity: 1, duration: 0.2, ease: "none" }, tb + 0.15 + k * 0.12); lab.push(d); });
+    lab.push(br);
+  });
+  if (it.join != null) {
+    const tj = it.join;
+    tl.to(lab, { opacity: 0, duration: 0.2, ease: "none" }, tj);
+    parts.forEach((d, i) => { tl.to(d, { x: 0, duration: td, ease: "power2.inOut" }, tj + 0.1); tl.to(d, { color: col(it.color), duration: 0.3, ease: "sine.inOut" }, tj + 0.1);
+      tl.to(d, { opacity: 0, duration: 0.15, ease: "none" }, tj + 0.15 + td); });
+    tl.to(full, { opacity: 1, duration: 0.15, ease: "none" }, tj + 0.15 + td);
+  }
+}
+(C.items || []).forEach(it => (makers[it.type] || (() => console.warn("unknown item", it.type)))(it));
+
+// ------------------------------------------------------------------ end card (optional): everything drifts up 7 px and fades, gold wordmark in a drawn box
+if (C.endcard) {
+  const E = C.endcard, end = document.getElementById("end");
+  tl.to("#all", { opacity: 0, y: -7, duration: 0.3, ease: "power1.in" }, E.t - 0.35);
+  capEls.forEach(d => tl.to(d, { opacity: 0, duration: 0.2 }, E.t - 0.35));
+  const w = div("title", null, end); w.style.top = "790px"; w.style.fontSize = "88px"; w.style.color = col("gold");
+  write(glyphs(w, E.word, col("gold")), E.t, 25);
+  const bs = el("svg", { width: 1080, height: 1920, style: "position:absolute;left:0;top:0" }, end);
+  const bw = E.boxW || 473, bx = 540 - bw / 2, bp = el("path", { d: `M${bx} 778 H${bx + bw} V891 H${bx} Z`, fill: "none", stroke: col("gold"), "stroke-width": 4 }, bs);
+  bp.setAttribute("pathLength", 1); gsap.set(bp, { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } });
+  tl.to(bp, { attr: { "stroke-dashoffset": 0 }, duration: 0.3, ease: "power1.inOut" }, E.t + 0.05);
+  let t = E.t + 0.95; (E.lines || []).forEach((L, i) => { const d = div("title", null, end); d.style.top = (950 + i * 65) + "px"; d.style.fontSize = "48px";
+    t = write(glyphs(d, L, COL.white), t, 38); });
+  if (E.small) { const d = div("title", E.small, end); d.style.top = "1132px"; d.style.fontSize = "28px"; d.style.fontStyle = "italic"; d.style.color = col("cite");
+    gsap.set(d, { opacity: 0 }); tl.to(d, { opacity: 1, duration: 0.3 }, t + 0.3); }
+}
+
+// ------------------------------------------------------------------ audio
+(C.audio || []).forEach((a, i) => { const au = document.createElement("audio"); au.id = "au" + i; au.src = a.src;
+  au.dataset.start = a.t || 0; if (a.dur) au.dataset.duration = a.dur; au.dataset.volume = a.vol ?? 1; stage.appendChild(au); });
+
+tl.to({}, { duration: 0.01 }, C.duration - 0.01);
+window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+placeCaps(); document.fonts.ready.then(placeCaps);
+</script>
+</body>
+</html>

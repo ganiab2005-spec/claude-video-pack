@@ -1,0 +1,139 @@
+{
+  "display_name": "Happy Wan Prime",
+  "job_type": "happy_wan_prime",
+  "params": [
+    {
+      "name": "aspect_ratio",
+      "type": "string",
+      "default": "auto",
+      "required": false,
+      "enum": [
+        "auto",
+        "21:9",
+        "16:9",
+        "4:3",
+        "1:1",
+        "3:4",
+        "9:16",
+        "UHD",
+        "DCI"
+      ]
+    },
+    {
+      "name": "audio_references",
+      "type": "array",
+      "default": null,
+      "required": false
+    },
+    {
+      "name": "duration",
+      "type": "integer",
+      "default": 5,
+      "required": false
+    },
+    {
+      "name": "dynamic_range",
+      "type": "string|null",
+      "default": null,
+      "required": false,
+      "enum": [
+        "sdr",
+        "hdr"
+      ]
+    },
+    {
+      "name": "end_image",
+      "type": "object|null",
+      "default": null,
+      "required": false
+    },
+    {
+      "name": "generate_audio",
+      "type": "boolean",
+      "default": true,
+      "required": false
+    },
+    {
+      "name": "image_references",
+      "type": "array",
+      "default": null,
+      "required": false
+    },
+    {
+      "name": "mode",
+      "type": "string",
+      "default": "generate",
+      "required": false,
+      "enum": [
+        "generate",
+        "video_edit",
+        "video_extend"
+      ]
+    },
+    {
+      "name": "prompt",
+      "type": "string",
+      "default": null,
+      "required": true
+    },
+    {
+      "name": "resolution",
+      "type": "string",
+      "default": "720p",
+      "required": false,
+      "enum": [
+        "480p",
+        "720p",
+        "1080p",
+        "4k"
+      ]
+    },
+    {
+      "name": "start_image",
+      "type": "object|null",
+      "default": null,
+      "required": false
+    },
+    {
+      "name": "video_references",
+      "type": "array",
+      "default": null,
+      "required": false
+    }
+  ],
+  "rules": [
+    {
+      "cel": "(params.start_image == null && params.end_image == null) || (size(params.image_references) + size(params.video_references) + size(params.audio_references) == 0)",
+      "message": "start_image/end_image cannot be combined with reference media"
+    },
+    {
+      "cel": "params.mode != \"video_edit\" || (size(params.video_references) == 1 && params.start_image == null && params.end_image == null)",
+      "message": "video editing requires exactly one video and no frames"
+    },
+    {
+      "cel": "params.mode != \"video_extend\" || (size(params.video_references) >= 1 && params.start_image == null && params.end_image == null)",
+      "message": "video extension requires a source video and no frames"
+    },
+    {
+      "cel": "params.mode != \"video_extend\" || (size(params.image_references) == 0 && size(params.audio_references) == 0)",
+      "message": "video extension does not accept image or audio references"
+    },
+    {
+      "cel": "params.dynamic_range == null || params.resolution == \"4k\"",
+      "message": "dynamic_range requires 4k resolution"
+    },
+    {
+      "cel": "!(params.aspect_ratio in [\"UHD\", \"DCI\"]) || params.resolution == \"4k\"",
+      "message": "UHD and DCI aspect ratios require 4k resolution"
+    },
+    {
+      "cel": "params.resolution != \"4k\" || params.mode == \"generate\" || params.aspect_ratio == \"auto\"",
+      "message": "4k video editing and extension require auto aspect ratio"
+    },
+    {
+      "cel": "params.resolution != \"4k\" || size(params.prompt) <= 20000",
+      "message": "a 4k prompt takes up to 20000 characters"
+    }
+  ],
+  "type": "video"
+}

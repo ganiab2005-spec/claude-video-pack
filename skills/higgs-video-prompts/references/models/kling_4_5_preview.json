@@ -1,0 +1,109 @@
+{
+  "display_name": "Kling 4.5 Preview",
+  "job_type": "kling_4_5_preview",
+  "params": [
+    {
+      "name": "aspect_ratio",
+      "type": "string",
+      "default": "16:9",
+      "required": false,
+      "enum": [
+        "21:9",
+        "16:9",
+        "4:3",
+        "1:1",
+        "3:4",
+        "9:16",
+        "auto"
+      ]
+    },
+    {
+      "name": "batch_size",
+      "type": "integer",
+      "default": 1,
+      "required": false,
+      "enum": [
+        "1"
+      ]
+    },
+    {
+      "name": "draft",
+      "type": "boolean",
+      "default": false,
+      "required": false
+    },
+    {
+      "name": "draft_job_id",
+      "type": "string|null",
+      "default": null,
+      "required": false
+    },
+    {
+      "name": "draft_upscale_model",
+      "type": "string|null",
+      "default": null,
+      "required": false,
+      "enum": [
+        "kling_4_5_preview"
+      ]
+    },
+    {
+      "name": "duration",
+      "type": "integer",
+      "default": 10,
+      "required": false
+    },
+    {
+      "name": "end_image",
+      "type": "object|null",
+      "default": null,
+      "required": false
+    },
+    {
+      "name": "folder_id",
+      "type": "string|null",
+      "default": null,
+      "required": false
+    },
+    {
+      "name": "image_references",
+      "type": "array",
+      "default": null,
+      "required": false
+    },
+    {
+      "name": "prompt",
+      "type": "string",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "prompt_mode",
+      "type": "string|null",
+      "default": null,
+      "required": false,
+      "enum": [
+        "director",
+        "precision"
+      ]
+    },
+    {
+      "name": "resolution",
+      "type": "string",
+      "default": "1080p",
+      "required": false,
+      "enum": [
+        "480p",
+        "1080p"
+      ]
+    },
+    {
+      "name": "start_image",
+      "type": "object|null",
+      "default": null,
+      "required": false
+    }
+  ],
+  "rules": [],
+  "type": "video"
+}

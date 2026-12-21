@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- Block D (Sky Cloud clone): footage treatments. 1) full-bleed footage + small centred word,
+     2) huge bold word behind the subject (footage -> text -> alpha matte), 3) split speaker/footage with the word on the seam.
+     Numbers: spec.md. Tweens only. -->
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>Footage blocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&subset=cyrillic,cyrillic-ext&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000;
+           font-family: Inter, sans-serif; color: #fff; }
+  .page { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+  .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  /* 1. small caption: Inter 400 56px, baseline 951 */
+  .cap { position: absolute; left: 0; right: 0; top: 903px; text-align: center; font: 400 56px/1 Inter, sans-serif; letter-spacing: -.02em;
+         text-shadow: 0 2px 12px rgba(0,0,0,.35); white-space: nowrap; opacity: 0; }
+  /* 2. huge word behind the subject: Inter 700 202px, line pitch 144, baselines 657 / 801 */
+  #huge { position: absolute; left: 0; right: 0; top: 512px; text-align: center; font: 700 202px/144px Inter, sans-serif;
+          letter-spacing: -.03em; text-shadow: 0 6px 30px rgba(0,0,0,.35); white-space: nowrap; opacity: 0; }
+  #huge span { display: block; }
+  #matteB { z-index: 2; }
+  /* 3. split: seam at 715 */
+  #top { position: absolute; left: 0; top: 0; width: 1080px; height: 715px; overflow: hidden; }
+  #talk { position: absolute; left: -322px; top: -821px; width: 1717px; height: 3053px; }
+  #bot { position: absolute; left: 0; top: 715px; width: 1080px; height: 1205px; overflow: hidden; }
+  #footC { position: absolute; left: 0; top: -357px; width: 1080px; height: 1920px; object-fit: cover; }
+  .seam { position: absolute; left: 0; right: 0; top: 664px; text-align: center; font: 700 91px/1 Inter, sans-serif;
+          letter-spacing: -.02em; text-shadow: 0 6px 24px rgba(0,0,0,.45); white-space: nowrap; opacity: 0; z-index: 3; }
+  /* handle pill (shared on footage pages) */
+  #handle { position: absolute; left: 50%; top: 1567px; height: 96px; transform: translateX(-50%); box-sizing: border-box;
+            padding: 0 34px 0 30px; display: flex; align-items: center; gap: 18px; border-radius: 48px; z-index: 5;
+            background: linear-gradient(180deg, rgba(235,235,235,.68) 0%, rgba(200,200,200,.55) 45%, rgba(170,170,170,.5) 100%);
+            border: 2px solid rgba(255,255,255,.55);
+            box-shadow: inset 0 5px 4px -2px rgba(255,255,255,.7), inset 0 -6px 10px rgba(0,0,0,.12), 0 6px 20px rgba(0,0,0,.25);
+            -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+            font: 700 57px/1 Inter, sans-serif; letter-spacing: -.02em; white-space: nowrap; text-shadow: 0 1px 6px rgba(0,0,0,.25); }
+  #handle svg { width: 45px; height: 45px; flex: none; filter: drop-shadow(0 1px 4px rgba(0,0,0,.25)); }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="6" data-fps="30">
+
+  <!-- 1. full-bleed footage + one small word -->
+  <div class="page" id="p1">
+    <video id="footA" class="full" src="assets/foot_a.mp4" data-start="0" data-duration="1.8" data-media-start="3.0" data-track-index="0" muted playsinline></video>
+    <div class="cap" id="c1">хайп</div>
+  </div>
+
+  <!-- 2. huge word behind the subject -->
+  <div class="page" id="p2">
+    <video id="footB" class="full" src="assets/foot_b.mp4" data-start="1.8" data-duration="2" data-media-start="0" data-track-index="1" muted playsinline></video>
+    <div id="huge"><span>бірінші</span><span>көзқарас</span></div>
+    <video id="matteB" class="full" src="assets/matte_b.webm" data-start="1.8" data-duration="2" data-media-start="0" data-track-index="2" muted playsinline></video>
+  </div>
+
+  <!-- 3. split: speaker top, footage bottom, word on the seam -->
+  <div class="page" id="p3">
+    <div id="top"><video id="talk" src="assets/talk.mp4" data-start="3.8" data-duration="2.2" data-media-start="1.0" data-track-index="3" muted playsinline></video></div>
+    <div id="bot"><video id="footC" src="assets/foot_c.mp4" data-start="3.8" data-duration="2.2" data-media-start="2.3" data-track-index="4" muted playsinline></video></div>
+    <div class="seam" id="s1">хайп</div>
+    <div class="seam" id="s2">бірінші</div>
+    <div class="seam" id="s3">көзқарас</div>
+  </div>
+
+  <div id="handle">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="5"><rect x="3.5" y="3.5" width="41" height="41" rx="12"/><circle cx="24" cy="24" r="9.5"/><circle cx="36" cy="12" r="1.2" fill="#fff" stroke-width="2.5"/></svg>
+    <span>@сенің_ник</span>
+  </div>
+</div>
+
+<script>
+const tl = gsap.timeline({ paused: true });
+const P = { p1: [0, 1.8], p2: [1.8, 3.8], p3: [3.8, 6] };
+// pages: hard cuts
+Object.entries(P).forEach(([id, [a, b]]) => {
+  tl.set("#" + id, { opacity: 1 }, a);
+  if (b < 6) tl.set("#" + id, { opacity: 0 }, b);
+});
+// 1. small word: hard cut in
+tl.set("#c1", { opacity: 1 }, 0.10);
+// 2. huge word: 0.30 s after the cut; blur+fade 0.37 s, rise with a long tail
+const h0 = P.p2[0] + 0.27;
+tl.fromTo("#huge", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, h0);
+tl.fromTo("#huge", { filter: "blur(24px)" }, { filter: "blur(0px)", duration: 0.45, ease: "power2.out", immediateRender: false }, h0);
+tl.fromTo("#huge", { y: 36 }, { y: 0, duration: 1.3, ease: "power3.out", immediateRender: false }, h0);
+// 3. seam words: hard cuts
+tl.set("#s1", { opacity: 1 }, 3.8);
+tl.set("#s1", { opacity: 0 }, 4.9);
+tl.set("#s2", { opacity: 1 }, 4.9);
+tl.set("#s2", { opacity: 0 }, 5.45);
+tl.set("#s3", { opacity: 1 }, 5.45);
+tl.set({}, {}, 6);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+ "about": "Sky Cloud house look (Alex Tsoi, reel Df6dUECoUxY, measured Nov 2026).",
+ "type": {
+  "hook": "Inter ExtraBold ~110 px white + small ~60 px white + ONE word #3D7BFF with glow, stacked, mixed sizes",
+  "caption": "Inter SemiBold ~44 px white, 1-2 words, centred",
+  "page_lead": "Inter SemiBold ~44 px white + optional bold second tier ~70 px",
+  "handle": "glass pill, Inter SemiBold ~34 px, y ~1700"
+ },
+ "accent_palette": { "sky_top": "#3B66D6", "sky_bottom": "#9DB8F0", "accent": "#3D7BFF", "light_page": "#EEF1F6", "select": "#FF7A2F", "plate": "#0B0B0D" },
+ "motion": { "enter": "float in from below 0.5 s back.out(1.2); fades; zoom-blur page change 0.25 s", "cuts": "page changes on the word onsets, smooth" },
+ "vary_per_reel": ["S1 hook", "S2 sky devices", "S3 designer devices", "S4 footage treatments", "S5 outro", "the words"],
+ "grade_rule": "the face as shot; pages are designed",
+ "components_rule": "the house look is the sky, clouds, glass, type and handle pill; the devices on the pages are NEW every reel"
+}

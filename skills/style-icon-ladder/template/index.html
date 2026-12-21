@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- icon-ladder template: everything comes from content.json (read synchronously so the timeline exists at load). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Pangolin&family=Amiri:wght@700&subset=cyrillic,cyrillic-ext,latin,arabic&display=block" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+  html,body{margin:0;padding:0;background:#181A1E}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .icon{position:absolute}
+  .icon svg,.icon img{width:100%;height:100%;display:block}
+  .mask{position:absolute;overflow:hidden;padding:20px 40px 24px 0}
+  .lbl{white-space:nowrap;will-change:transform}
+  .lbl .w,.lbl .g{display:table;transform-origin:0 50%}
+  .q{position:absolute;text-align:center;transform-origin:50% 50%}
+  .q span{display:inline-block}
+  .logo{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center}
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="10.5" data-fps="30"></div>
+<script>
+(function(){
+  function load(url){ const x=new XMLHttpRequest(); x.open('GET',url,false); x.send(); return x.responseText; }
+  const C = JSON.parse(load('content.json'));
+  const S = C.style, L = C.layout, T = C.timing;
+  const stage = document.getElementById('stage');
+  stage.style.background = S.bg;
+  const n = C.rows.length;
+  const qAt = T.first + T.step*(n-1);
+  const total = +(qAt + T.qDur + T.hold).toFixed(3);
+  stage.setAttribute('data-duration', total);
+
+  // logo / account mark (top right, ref bbox x 875-1034, y 51-197)
+  if (C.logo && C.logo.text) {
+    const lg = document.createElement('div'); lg.className='logo';
+    Object.assign(lg.style,{left:L.logo.x+'px',top:L.logo.y+'px',width:L.logo.w+'px',height:L.logo.h+'px',
+      fontFamily:C.logo.font,fontSize:C.logo.size+'px',lineHeight:C.logo.lineHeight,color:C.logo.color,
+      transform:'rotate('+C.logo.rotate+'deg)'});
+    lg.innerHTML = C.logo.text.split('\n').join('<br>');
+    stage.appendChild(lg);
+  }
+
+  const tl = gsap.timeline({paused:true});
+  const fitList = [];
+  C.rows.forEach((r,i)=>{
+    const cy = L.top + L.pitch*i;
+    const t0 = T.first + T.step*i;
+    // icon (static from frame 0, like the reference)
+    const ic = document.createElement('div'); ic.className='icon';
+    Object.assign(ic.style,{left:(L.iconCx-L.iconW/2)+'px',top:(cy-L.iconH/2)+'px',width:L.iconW+'px',height:L.iconH+'px'});
+    ic.innerHTML = load(r.icon);
+    stage.appendChild(ic);
+
+    const isQ = !!r.question;
+    if (isQ) {
+      const q = document.createElement('div'); q.className='q';
+      Object.assign(q.style,{left:(L.qCx-100)+'px',width:'200px',top:(cy+3.5-S.qSize*0.507)+'px',
+        fontFamily:S.font,fontWeight:S.weight,fontSize:S.qSize+'px',lineHeight:1,color:S.color});
+      q.innerHTML = '<span style="transform:scaleX('+S.qScaleX+')">'+(r.word||'?')+'</span>';
+      stage.appendChild(q);
+      tl.fromTo(q,{scale:0},{scale:1,duration:T.qDur,ease:T.qEase}, t0);
+    }
+    if (!isQ || r.gloss) {
+      // label (+ optional small gloss under it) slides out from behind a mask at its own left edge
+      const m = document.createElement('div'); m.className='mask';
+      const hasWord = !isQ;
+      // question row: gloss only, to the right of the "?", centred on the row
+      const top = hasWord ? cy - 58 : cy - S.qGlossSize*0.65;
+      const left = hasWord ? L.labelX : L.qCx + L.qGlossDx;
+      Object.assign(m.style,{left:left+'px',top:(top-20)+'px'});   // -20 = mask top padding (room for diacritics)
+      const l = document.createElement('div'); l.className='lbl';
+      let html = '';
+      if (hasWord) html += '<span class="w" style="padding-top:14px;font-family:'+S.font+';font-weight:'+S.weight+
+        ';font-size:'+(r.size||S.size)+'px;line-height:'+S.size+'px;color:'+S.color+'">'+r.word+'</span>';
+      if (r.gloss) html += '<span class="g" style="margin-top:'+(hasWord?S.glossGap:0)+'px;font-family:'+S.glossFont+';font-weight:'+S.glossWeight+
+        ';font-size:'+(hasWord?S.glossSize:S.qGlossSize)+'px;line-height:1.25;color:'+(hasWord?S.glossColor:S.qGlossColor)+'">'+r.gloss+'</span>';
+      l.innerHTML = html; m.appendChild(l); stage.appendChild(m);
+      fitList.push(l);
+      // the whole label (word + gloss) is compressed scaleX (Montserrat -> the narrower original); -93% of the
+      // unscaled width = its visible width, so it starts exactly behind the mask edge
+      gsap.set(l,{scaleX:S.scaleX, transformOrigin:'0% 50%'});
+      tl.fromTo(l,{xPercent:T.fromXPercent},{xPercent:0,duration:T.revealDur,ease:T.revealEase}, t0);
+    }
+  });
+  tl.set({}, {}, total);
+  window.__timelines = window.__timelines || {};
+  window.__timelines.main = tl;
+
+  // keep long words inside the frame (right margin L.rightMargin): shrink the font, never wrap
+  document.fonts.ready.then(()=>{
+    const maxW = 1080 - L.labelX - L.rightMargin;  // (question-row gloss starts further right: checked below)
+    fitList.forEach(l=>{
+      l.querySelectorAll('.w,.g').forEach(s=>{
+        const sx = S.scaleX;
+        let fs = parseFloat(s.style.fontSize);
+        const room = 1080 - L.rightMargin - parseFloat(l.parentNode.style.left);
+        while (s.scrollWidth*sx > Math.min(maxW, room) && fs > 20) { fs -= 2; s.style.fontSize = fs+'px'; }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

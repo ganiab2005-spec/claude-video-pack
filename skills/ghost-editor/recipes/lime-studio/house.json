@@ -1,0 +1,15 @@
+{
+ "about": "Lime Studio house look (from @eightsenses.media Dft6AK0N68F, variant A, measured Nov 2026). No grade stored yet: the first approved reel sets it (house_look.py measure).",
+ "type": {
+  "small": "Inter Bold ~40 px #B8D432",
+  "big": "Playfair Display Bold Italic ~190 px #B8D432, behind the head",
+  "name_card": "Inter Bold ~44 px #1c1c1c + Inter ~22 px #6b6b6b on frosted white"
+ },
+ "accent_palette": { "accent": "#B8D432", "wall": "#E8EDE0", "highlight": "#F2FAEE", "ink": "#1C1C1C" },
+ "motion": { "enter": "blur 14 px -> 0 + y 30 -> 0, 0.2 s, power3.out", "cuts": "horizontal smear / whip; shakes on big words" },
+ "insert_frame": ["B-roll tiles: radius 22, dark, fade to white at the bottom", "film strip with sprockets"],
+ "vary_per_reel": ["S1 hook", "S2 behind-head frame", "S3 props", "S4 designed page", "S5 transition", "the words"],
+ "tolerance": { "L": 8.0, "wb_b": 5.0, "wb_a": 4.0, "sat": [0.85, 1.15], "contrast": [0.85, 1.15] },
+ "grade_rule": "none on the face: the plate keeps its as-shot colour",
+ "components_rule": "the house look is the type, lime, ribbon and behind-the-head rule; the frames, props, page and transitions are NEW every reel (scripts/components.py)"
+}

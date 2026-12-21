@@ -1,0 +1,87 @@
+{
+  "_about": "style-chalkboard content. This file = the clone of DXzsl6yumSq 0-11 s with our content. Times in seconds. See README.",
+  "duration": 11,
+  "logo": {
+    "top": "сөз",
+    "main": "5000"
+  },
+  "colors": {},
+  "timing": {},
+  "sfx": "auto",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 11,
+      "cardAt": 0,
+      "card": {
+        "lines": [
+          "عَلِمَ · عِلْم · عَالِم · مُعَلِّم · مَعْلُوم",
+          "إِنَّهُ هُوَ [السَّمِيعُ الْعَلِيمُ]"
+        ],
+        "size": 78,
+        "lineH": 114,
+        "grow": 5.75,
+        "highlights": [
+          {
+            "line": 0,
+            "color": "yellow",
+            "at": 6.63,
+            "dur": 1.65
+          },
+          {
+            "line": 1,
+            "phrase": 0,
+            "color": "blue",
+            "at": 8.53,
+            "dur": 0.92
+          }
+        ],
+        "padBottom": 0
+      },
+      "arrows": [
+        {
+          "x": 533,
+          "y": 586,
+          "len": 82,
+          "at": 0,
+          "out": 5.3
+        }
+      ],
+      "notes": [
+        {
+          "text": "Құпия түбір",
+          "x": 560,
+          "y": 402,
+          "size": 136,
+          "at": 1.0,
+          "out": 5.3,
+          "underline": 2,
+          "ulAt": 3.62
+        }
+      ],
+      "texts": [
+        {
+          "text": "«білді, білім, ғалым,\nмұғалім, белгілі»",
+          "style": "yellow",
+          "at": 6.55,
+          "dur": 1.3
+        },
+        {
+          "text": "«бәрін Естуші, бәрін Білуші»",
+          "style": "blue",
+          "at": 8.9,
+          "dur": 1.4
+        }
+      ],
+      "emoji": [
+        {
+          "file": "assets/mind-blown.webm",
+          "at": 3.883,
+          "dur": 1.017,
+          "x": 404,
+          "y": 1120
+        }
+      ]
+    }
+  ]
+}

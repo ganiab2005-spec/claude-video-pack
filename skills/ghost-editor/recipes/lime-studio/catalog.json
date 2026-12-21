@@ -1,0 +1,19 @@
+{
+ "_about": "Registry of this style's components (SYSTEM.md). scripts/components.py plan / check / add / record read and write it. Empty history = nothing used yet.",
+ "reels": {},
+ "history": [],
+ "projects": {},
+ "_about_components": "kind = hook / scene / prop / frame / transition / outro (new every reel) or emphasis / signature / house (may stay).",
+ "elements": [
+  { "id": "hook-arc-text-ribbon-draw", "slot": "S1", "kind": "hook", "reels": [] },
+  { "id": "frame-three-broll-tiles", "slot": "S2", "kind": "frame", "reels": [] },
+  { "id": "frame-film-strip", "slot": "S2", "kind": "frame", "reels": [] },
+  { "id": "prop-name-card-on-ribbon", "slot": "S3", "kind": "prop", "reels": [] },
+  { "id": "prop-3d-social-icons", "slot": "S3", "kind": "prop", "reels": [] },
+  { "id": "prop-editor-timeline", "slot": "S3", "kind": "prop", "reels": [] },
+  { "id": "prop-app-icon-row", "slot": "S3", "kind": "prop", "reels": [] },
+  { "id": "scene-circle-portrait-search-cards", "slot": "S4", "kind": "scene", "reels": [] },
+  { "id": "transition-horizontal-smear", "slot": "S5", "kind": "transition", "reels": [] },
+  { "id": "behind-head-big-word", "slot": "house", "kind": "signature", "reels": [] }
+ ]
+}

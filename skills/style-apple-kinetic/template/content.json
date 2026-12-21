@@ -1,0 +1,871 @@
+{
+ "duration": 26.993,
+ "bandTop": 285,
+ "tracking": -0.047,
+ "light": "#FFFFFF",
+ "dark": {
+  "stops": [
+   [
+    0,
+    "#2A1745"
+   ],
+   [
+    200,
+    "#251440"
+   ],
+   [
+    400,
+    "#1F103B"
+   ],
+   [
+    600,
+    "#1A0B34"
+   ],
+   [
+    800,
+    "#15092F"
+   ],
+   [
+    1000,
+    "#0D0328"
+   ],
+   [
+    1200,
+    "#070021"
+   ],
+   [
+    1350,
+    "#04001E"
+   ]
+  ]
+ },
+ "starFill": "#A07CDC",
+ "fontLoads": [
+  "500 100px Inter",
+  "400 100px Inter",
+  "400 italic 40px Inter",
+  "300 italic 40px Inter"
+ ],
+ "scenes": [
+  {
+   "type": "build",
+   "start": 0,
+   "end": 1.8,
+   "words": "LOOK = қарау. Ал мыналар?",
+   "firstAt": 0,
+   "size": 84,
+   "cx": 540,
+   "baseline": 690,
+   "color": "#08051A",
+   "shadow": "0 7px 14px rgba(110,60,210,.16)",
+   "interval": 0.1333,
+   "zoomFrom": 3.0,
+   "zoomDur": 1.05,
+   "flicker": [
+    [
+     "#646EE0",
+     "#3D1A55",
+     "#45290E",
+     "#08703F"
+    ],
+    [
+     "#8CE6D2",
+     "#101560",
+     "#3A20C8",
+     "#3828B0"
+    ],
+    [
+     "#9A80E8",
+     "#3418E0",
+     "#2848D8",
+     "#3A2AA0"
+    ],
+    [
+     "#9A60E8",
+     "#A0F080",
+     "#F0E840",
+     "#6A2010"
+    ],
+    [
+     "#F06078",
+     "#F048E0",
+     "#C8C8D8",
+     "#707088"
+    ],
+    [
+     "#8A68E0",
+     "#3090D0",
+     "#2A7AE0",
+     "#121060"
+    ]
+   ],
+   "exit": {
+    "at": 1.4,
+    "dx": -114,
+    "scale": 0.97,
+    "blur": 6,
+    "fade": 0.12
+   }
+  },
+  {
+   "type": "follow",
+   "start": 1.8,
+   "end": 2.987,
+   "words": "*Look at* me.",
+   "firstDelay": 0,
+   "interval": 0.167,
+   "size": 200,
+   "baseline": 755,
+   "startX": 290,
+   "leftX": 430,
+   "rightX": 960,
+   "settleDur": 0.45,
+   "enterFrom": "#D9C8F0",
+   "mid": "#6626A4",
+   "settle": "#1C003B",
+   "accentSettle": "#5A12B0",
+   "shadow": "0 10px 16px rgba(40,20,60,.20)",
+   "blurDiv": 220,
+   "maxBlur": 28,
+   "exit": {
+    "type": "glitch",
+    "at": 2.754,
+    "frames": [
+     {
+      "c": "#E81010"
+     },
+     {
+      "c": "#EE00F8"
+     },
+     {
+      "c": "#D0D0D0",
+      "o": 0.25,
+      "b": 4
+     },
+     {
+      "c": "#D0D0D0",
+      "o": 0.12,
+      "b": 6
+     },
+     {
+      "c": "#8CFFF0",
+      "o": 0.8,
+      "b": 3,
+      "s": 0.9
+     },
+     {
+      "o": 0
+     },
+     {
+      "o": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "small",
+   "start": 2.987,
+   "end": 5.287,
+   "words": "*Look at* me.",
+   "size": 92,
+   "cx": 540,
+   "maxWidth": 960,
+   "lineHeight": 1.1,
+   "centerY": 700,
+   "baseline": 690,
+   "color": "#000000",
+   "accent": "#4E0096",
+   "shadow": "0 6px 12px rgba(40,20,60,.18)",
+   "zoomFrom": 2.3,
+   "zoomDur": 1.3,
+   "zoomEase": "expo.out",
+   "flicker": [
+    {
+     "c": "#F09090",
+     "o": 0.75,
+     "b": 1
+    },
+    {
+     "c": "#B8A0E8",
+     "o": 0.55,
+     "b": 1.5
+    },
+    {
+     "c": "#F4B0E0",
+     "o": 0.3,
+     "b": 2
+    },
+    {
+     "o": 0.1,
+     "b": 2
+    }
+   ],
+   "sub": [
+    {
+     "words": "look at = қарау",
+     "size": 60,
+     "gap": 120.0,
+     "start": 3.287,
+     "step": 0.06,
+     "weight": 500,
+     "italic": false,
+     "tracking": -0.02,
+     "maxWidth": 1000,
+     "gradient": [
+      "#3A2A5E",
+      "#5A2FA0"
+     ]
+    },
+    {
+     "words": "Маған қара.",
+     "size": 56,
+     "gap": 84.0,
+     "start": 3.587,
+     "step": 0.06,
+     "weight": 400,
+     "italic": true,
+     "tracking": -0.01,
+     "maxWidth": 1000,
+     "gradient": [
+      "#5A2FA0",
+      "#7A4CC0"
+     ]
+    }
+   ],
+   "exit": {
+    "at": 4.937,
+    "dx": -114,
+    "scale": 0.97,
+    "blur": 6,
+    "fade": 0.12
+   }
+  },
+  {
+   "type": "follow",
+   "start": 5.287,
+   "end": 6.809,
+   "words": "I'm *looking for* my key.",
+   "firstDelay": 0,
+   "interval": 0.167,
+   "size": 200,
+   "baseline": 755,
+   "startX": 290,
+   "leftX": 430,
+   "rightX": 960,
+   "settleDur": 0.45,
+   "enterFrom": "#D9C8F0",
+   "mid": "#6626A4",
+   "settle": "#1C003B",
+   "accentSettle": "#5A12B0",
+   "shadow": "0 10px 16px rgba(40,20,60,.20)",
+   "blurDiv": 220,
+   "maxBlur": 28,
+   "exit": {
+    "type": "glitch",
+    "at": 6.575,
+    "frames": [
+     {
+      "c": "#E81010"
+     },
+     {
+      "c": "#EE00F8"
+     },
+     {
+      "c": "#D0D0D0",
+      "o": 0.25,
+      "b": 4
+     },
+     {
+      "c": "#D0D0D0",
+      "o": 0.12,
+      "b": 6
+     },
+     {
+      "c": "#8CFFF0",
+      "o": 0.8,
+      "b": 3,
+      "s": 0.9
+     },
+     {
+      "o": 0
+     },
+     {
+      "o": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "small",
+   "start": 6.809,
+   "end": 9.109,
+   "words": "I'm *looking for* my key.",
+   "size": 92,
+   "cx": 540,
+   "maxWidth": 960,
+   "lineHeight": 1.1,
+   "centerY": 700,
+   "baseline": 690,
+   "color": "#000000",
+   "accent": "#4E0096",
+   "shadow": "0 6px 12px rgba(40,20,60,.18)",
+   "zoomFrom": 2.3,
+   "zoomDur": 1.3,
+   "zoomEase": "expo.out",
+   "flicker": [
+    {
+     "c": "#F09090",
+     "o": 0.75,
+     "b": 1
+    },
+    {
+     "c": "#B8A0E8",
+     "o": 0.55,
+     "b": 1.5
+    },
+    {
+     "c": "#F4B0E0",
+     "o": 0.3,
+     "b": 2
+    },
+    {
+     "o": 0.1,
+     "b": 2
+    }
+   ],
+   "sub": [
+    {
+     "words": "look for = іздеу",
+     "size": 60,
+     "gap": 120.0,
+     "start": 7.109,
+     "step": 0.06,
+     "weight": 500,
+     "italic": false,
+     "tracking": -0.02,
+     "maxWidth": 1000,
+     "gradient": [
+      "#3A2A5E",
+      "#5A2FA0"
+     ]
+    },
+    {
+     "words": "Кілтімді іздеп жүрмін.",
+     "size": 56,
+     "gap": 84.0,
+     "start": 7.409,
+     "step": 0.06,
+     "weight": 400,
+     "italic": true,
+     "tracking": -0.01,
+     "maxWidth": 1000,
+     "gradient": [
+      "#5A2FA0",
+      "#7A4CC0"
+     ]
+    }
+   ],
+   "exit": {
+    "at": 8.759,
+    "dx": -114,
+    "scale": 0.97,
+    "blur": 6,
+    "fade": 0.12
+   }
+  },
+  {
+   "type": "follow",
+   "start": 9.109,
+   "end": 10.63,
+   "words": "She *looks after* the baby.",
+   "firstDelay": 0,
+   "interval": 0.167,
+   "size": 200,
+   "baseline": 755,
+   "startX": 290,
+   "leftX": 430,
+   "rightX": 960,
+   "settleDur": 0.45,
+   "enterFrom": "#D9C8F0",
+   "mid": "#6626A4",
+   "settle": "#1C003B",
+   "accentSettle": "#5A12B0",
+   "shadow": "0 10px 16px rgba(40,20,60,.20)",
+   "blurDiv": 220,
+   "maxBlur": 28,
+   "exit": {
+    "type": "glitch",
+    "at": 10.397,
+    "frames": [
+     {
+      "c": "#E81010"
+     },
+     {
+      "c": "#EE00F8"
+     },
+     {
+      "c": "#D0D0D0",
+      "o": 0.25,
+      "b": 4
+     },
+     {
+      "c": "#D0D0D0",
+      "o": 0.12,
+      "b": 6
+     },
+     {
+      "c": "#8CFFF0",
+      "o": 0.8,
+      "b": 3,
+      "s": 0.9
+     },
+     {
+      "o": 0
+     },
+     {
+      "o": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "small",
+   "start": 10.63,
+   "end": 12.93,
+   "words": "She *looks after* the baby.",
+   "size": 92,
+   "cx": 540,
+   "maxWidth": 960,
+   "lineHeight": 1.1,
+   "centerY": 700,
+   "baseline": 690,
+   "color": "#000000",
+   "accent": "#4E0096",
+   "shadow": "0 6px 12px rgba(40,20,60,.18)",
+   "zoomFrom": 2.3,
+   "zoomDur": 1.3,
+   "zoomEase": "expo.out",
+   "flicker": [
+    {
+     "c": "#F09090",
+     "o": 0.75,
+     "b": 1
+    },
+    {
+     "c": "#B8A0E8",
+     "o": 0.55,
+     "b": 1.5
+    },
+    {
+     "c": "#F4B0E0",
+     "o": 0.3,
+     "b": 2
+    },
+    {
+     "o": 0.1,
+     "b": 2
+    }
+   ],
+   "sub": [
+    {
+     "words": "look after = қамқор болу, бағу",
+     "size": 60,
+     "gap": 120.0,
+     "start": 10.93,
+     "step": 0.06,
+     "weight": 500,
+     "italic": false,
+     "tracking": -0.02,
+     "maxWidth": 1000,
+     "gradient": [
+      "#3A2A5E",
+      "#5A2FA0"
+     ]
+    },
+    {
+     "words": "Ол сәбиге қарайды.",
+     "size": 56,
+     "gap": 84.0,
+     "start": 11.23,
+     "step": 0.06,
+     "weight": 400,
+     "italic": true,
+     "tracking": -0.01,
+     "maxWidth": 1000,
+     "gradient": [
+      "#5A2FA0",
+      "#7A4CC0"
+     ]
+    }
+   ],
+   "exit": {
+    "at": 12.58,
+    "dx": -114,
+    "scale": 0.97,
+    "blur": 6,
+    "fade": 0.12
+   }
+  },
+  {
+   "type": "follow",
+   "start": 12.93,
+   "end": 14.284,
+   "words": "*Look up* this word.",
+   "firstDelay": 0,
+   "interval": 0.167,
+   "size": 200,
+   "baseline": 755,
+   "startX": 290,
+   "leftX": 430,
+   "rightX": 960,
+   "settleDur": 0.45,
+   "enterFrom": "#D9C8F0",
+   "mid": "#6626A4",
+   "settle": "#1C003B",
+   "accentSettle": "#5A12B0",
+   "shadow": "0 10px 16px rgba(40,20,60,.20)",
+   "blurDiv": 220,
+   "maxBlur": 28,
+   "exit": {
+    "type": "glitch",
+    "at": 14.051,
+    "frames": [
+     {
+      "c": "#E81010"
+     },
+     {
+      "c": "#EE00F8"
+     },
+     {
+      "c": "#D0D0D0",
+      "o": 0.25,
+      "b": 4
+     },
+     {
+      "c": "#D0D0D0",
+      "o": 0.12,
+      "b": 6
+     },
+     {
+      "c": "#8CFFF0",
+      "o": 0.8,
+      "b": 3,
+      "s": 0.9
+     },
+     {
+      "o": 0
+     },
+     {
+      "o": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "small",
+   "start": 14.284,
+   "end": 16.584,
+   "words": "*Look up* this word.",
+   "size": 92,
+   "cx": 540,
+   "maxWidth": 960,
+   "lineHeight": 1.1,
+   "centerY": 700,
+   "baseline": 690,
+   "color": "#000000",
+   "accent": "#4E0096",
+   "shadow": "0 6px 12px rgba(40,20,60,.18)",
+   "zoomFrom": 2.3,
+   "zoomDur": 1.3,
+   "zoomEase": "expo.out",
+   "flicker": [
+    {
+     "c": "#F09090",
+     "o": 0.75,
+     "b": 1
+    },
+    {
+     "c": "#B8A0E8",
+     "o": 0.55,
+     "b": 1.5
+    },
+    {
+     "c": "#F4B0E0",
+     "o": 0.3,
+     "b": 2
+    },
+    {
+     "o": 0.1,
+     "b": 2
+    }
+   ],
+   "sub": [
+    {
+     "words": "look up = (сөздіктен) іздеп табу",
+     "size": 60,
+     "gap": 120.0,
+     "start": 14.584,
+     "step": 0.06,
+     "weight": 500,
+     "italic": false,
+     "tracking": -0.02,
+     "maxWidth": 1000,
+     "gradient": [
+      "#3A2A5E",
+      "#5A2FA0"
+     ]
+    },
+    {
+     "words": "Бұл сөзді сөздіктен қара.",
+     "size": 56,
+     "gap": 84.0,
+     "start": 14.884,
+     "step": 0.06,
+     "weight": 400,
+     "italic": true,
+     "tracking": -0.01,
+     "maxWidth": 1000,
+     "gradient": [
+      "#5A2FA0",
+      "#7A4CC0"
+     ]
+    }
+   ],
+   "exit": {
+    "at": 16.234,
+    "dx": -114,
+    "scale": 0.97,
+    "blur": 6,
+    "fade": 0.12
+   }
+  },
+  {
+   "type": "follow",
+   "start": 16.584,
+   "end": 18.273,
+   "words": "I *look forward to* your message.",
+   "firstDelay": 0,
+   "interval": 0.167,
+   "size": 200,
+   "baseline": 755,
+   "startX": 290,
+   "leftX": 430,
+   "rightX": 960,
+   "settleDur": 0.45,
+   "enterFrom": "#D9C8F0",
+   "mid": "#6626A4",
+   "settle": "#1C003B",
+   "accentSettle": "#5A12B0",
+   "shadow": "0 10px 16px rgba(40,20,60,.20)",
+   "blurDiv": 220,
+   "maxBlur": 28,
+   "exit": {
+    "type": "glitch",
+    "at": 18.039,
+    "frames": [
+     {
+      "c": "#E81010"
+     },
+     {
+      "c": "#EE00F8"
+     },
+     {
+      "c": "#D0D0D0",
+      "o": 0.25,
+      "b": 4
+     },
+     {
+      "c": "#D0D0D0",
+      "o": 0.12,
+      "b": 6
+     },
+     {
+      "c": "#8CFFF0",
+      "o": 0.8,
+      "b": 3,
+      "s": 0.9
+     },
+     {
+      "o": 0
+     },
+     {
+      "o": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "small",
+   "start": 18.273,
+   "end": 21.073,
+   "words": "I *look forward to* your message.",
+   "size": 92,
+   "cx": 540,
+   "maxWidth": 960,
+   "lineHeight": 1.1,
+   "centerY": 700,
+   "baseline": 690,
+   "color": "#000000",
+   "accent": "#4E0096",
+   "shadow": "0 6px 12px rgba(40,20,60,.18)",
+   "zoomFrom": 2.3,
+   "zoomDur": 1.3,
+   "zoomEase": "expo.out",
+   "flicker": [
+    {
+     "c": "#F09090",
+     "o": 0.75,
+     "b": 1
+    },
+    {
+     "c": "#B8A0E8",
+     "o": 0.55,
+     "b": 1.5
+    },
+    {
+     "c": "#F4B0E0",
+     "o": 0.3,
+     "b": 2
+    },
+    {
+     "o": 0.1,
+     "b": 2
+    }
+   ],
+   "sub": [
+    {
+     "words": "look forward to = асыға күту",
+     "size": 60,
+     "gap": 120.0,
+     "start": 18.573,
+     "step": 0.06,
+     "weight": 500,
+     "italic": false,
+     "tracking": -0.02,
+     "maxWidth": 1000,
+     "gradient": [
+      "#3A2A5E",
+      "#5A2FA0"
+     ]
+    },
+    {
+     "words": "Хабарыңды асыға күтемін.",
+     "size": 56,
+     "gap": 84.0,
+     "start": 18.873,
+     "step": 0.06,
+     "weight": 400,
+     "italic": true,
+     "tracking": -0.01,
+     "maxWidth": 1000,
+     "gradient": [
+      "#5A2FA0",
+      "#7A4CC0"
+     ]
+    }
+   ],
+   "star": {
+    "size": 130,
+    "gap": 92,
+    "dy": -30
+   },
+   "wobbleUntil": 19.373
+  },
+  {
+   "type": "starwipe",
+   "start": 20.123,
+   "flash": 20.893,
+   "scaleTo": 8.5,
+   "rotate": 10,
+   "rotFrom": -6,
+   "blur": 16,
+   "flashColor": "#B08ADC",
+   "flashFade": 0.07
+  },
+  {
+   "type": "line",
+   "start": 20.993,
+   "end": 22.543,
+   "words": "LOOK тегін *3-сабақта*",
+   "interval": 0.23,
+   "size": 92,
+   "cx": 540,
+   "baseline": 702,
+   "gradient": [
+    "#7227C3",
+    "#B363E9"
+   ],
+   "drift": {
+    "at": 21.843,
+    "until": 22.493,
+    "dx": -90
+   }
+  },
+  {
+   "type": "follow",
+   "start": 22.643,
+   "end": 23.993,
+   "words": "Тіркестерін *сақтап* қой!",
+   "firstDelay": 0,
+   "interval": 0.2,
+   "size": 170,
+   "baseline": 725,
+   "startX": 420,
+   "leftX": 300,
+   "rightX": 1000,
+   "settleDur": 0.5,
+   "gradient": [
+    "#8532CF",
+    "#9042D4",
+    "#A858E2",
+    "#BE71F0",
+    "#DA8BFA"
+   ],
+   "blurDiv": 220,
+   "maxBlur": 28,
+   "exit": {
+    "type": "cut",
+    "at": 23.753,
+    "dy": -44
+   }
+  },
+  {
+   "type": "ctasmall",
+   "start": 23.993,
+   "end": 26.993,
+   "words": "Тіркестерін *сақтап* қой!",
+   "size": 80,
+   "cx": 540,
+   "baseline": 645,
+   "rise": 68,
+   "riseDur": 0.5,
+   "gradient": [
+    "#8532CF",
+    "#9042D4",
+    "#A858E2",
+    "#BE71F0",
+    "#DA8BFA"
+   ],
+   "sweep": {
+    "at": 24.743,
+    "dur": 0.65,
+    "width": 260,
+    "color": "#F780FF"
+   },
+   "sub": {
+    "words": "5 тіркес · 500 сөз тегін · example.com",
+    "size": 44,
+    "baseline": 735,
+    "start": 24.493,
+    "step": 0.07,
+    "weight": 300,
+    "tracking": 0.02,
+    "gradient": [
+     "#DCD3EC",
+     "#C9B8E6",
+     "#A98AE0"
+    ]
+   }
+  }
+ ]
+}

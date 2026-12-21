@@ -1,0 +1,107 @@
+{
+  "_doc": "icon-ladder content. One row = one icon + one word, revealed every timing.step s; the last row is the '?' (question:true). New video = edit this file + put SVG icons in icons/. See README.md.",
+  "rows": [
+    {
+      "icon": "icons/brain.svg",
+      "word": "Brain"
+    },
+    {
+      "icon": "icons/heart.svg",
+      "word": "Heart"
+    },
+    {
+      "icon": "icons/lungs.svg",
+      "word": "Lungs"
+    },
+    {
+      "icon": "icons/liver.svg",
+      "word": "Liver"
+    },
+    {
+      "icon": "icons/kidneys.svg",
+      "word": "Kidneys"
+    },
+    {
+      "icon": "icons/stomach.svg",
+      "word": "Stomach"
+    },
+    {
+      "icon": "icons/intestine.svg",
+      "question": true,
+      "word": "?",
+      "answer": "Intestine"
+    }
+  ],
+  "logo": {
+    "text": "5000\nсөз",
+    "font": "'Pangolin', cursive",
+    "size": 76,
+    "lineHeight": 0.86,
+    "color": "#FFFFFF",
+    "rotate": -12
+  },
+  "style": {
+    "bg": "#181A1E",
+    "font": "'Montserrat','Amiri',sans-serif",
+    "weight": 700,
+    "size": 77,
+    "scaleX": 0.925,
+    "color": "#FBFDFF",
+    "qSize": 140,
+    "qScaleX": 0.85,
+    "glossFont": "'Montserrat','Amiri',sans-serif",
+    "glossWeight": 600,
+    "glossSize": 42,
+    "glossColor": "#A9AFB8",
+    "glossGap": 6,
+    "qGlossSize": 44,
+    "qGlossColor": "#FBFDFF"
+  },
+  "layout": {
+    "top": 360,
+    "pitch": 200,
+    "iconCx": 218,
+    "iconW": 200,
+    "iconH": 190,
+    "labelX": 418,
+    "qCx": 455.5,
+    "qGlossDx": 60,
+    "rightMargin": 50,
+    "logo": {
+      "x": 872,
+      "y": 48,
+      "w": 166,
+      "h": 152
+    }
+  },
+  "timing": {
+    "first": 0.0,
+    "step": 1.5,
+    "revealDur": 0.5,
+    "revealEase": "expo.out",
+    "fromXPercent": -93,
+    "qDur": 0.5,
+    "qEase": "elastic.out(1,0.4)",
+    "hold": 1.0
+  },
+  "audio": {
+    "voice": "Daniel",
+    "voiceRate": 150,
+    "voiceOffset": 0.05,
+    "voiceGainDb": 0,
+    "sayQuestion": false,
+    "sfx": [
+      {
+        "file": "sfx/tick.wav",
+        "at": "start",
+        "gainDb": -14
+      },
+      {
+        "file": "sfx/pop.wav",
+        "at": "question",
+        "gainDb": -4
+      }
+    ],
+    "lufs": -14
+  }
+}

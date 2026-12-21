@@ -1,0 +1,738 @@
+{
+ "fps": 24,
+ "size": [
+  1440,
+  1080
+ ],
+ "frames": 523,
+ "tempo": {
+  "beat_s": 0.63,
+  "bpm": 95,
+  "subdivision_s": 0.21,
+  "feel": "6/8 (3 x 0.21 s per beat)",
+  "phase_s": 0.15,
+  "note": "transitions are locked to lyric-line starts, not to the beat grid"
+ },
+ "shots": [
+  {
+   "id": "A",
+   "frames": [
+    0,
+    106
+   ],
+   "plate": "sky collage: sky bg + clouds, sun (enters f6-16 from top-left, spins ~+0.9 deg/frame), mountain (rises from bottom f18-30), character (slides in from right f54-63 with motion blur, in front of text T5)",
+   "camera": {
+    "type": "pull-out with parallax",
+    "character_scale": [
+     2.2,
+     1.0
+    ],
+    "character_frames": [
+     64,
+     102
+    ],
+    "mountain_scale_pct": -42,
+    "sun_scale_pct": -48,
+    "ease": "power3.out (character), sine.out (mountain)"
+   }
+  },
+  {
+   "id": "B",
+   "frames": [
+    107,
+    160
+   ],
+   "plate": "orange canvas texture, two figures (dark teal, white)",
+   "camera": {
+    "type": "pull-out + pan left",
+    "scale_pct": -22,
+    "pan_px_s": -300,
+    "frames": [
+     116,
+     156
+    ],
+    "ease": "expo.out scale; pan accelerates"
+   }
+  },
+  {
+   "id": "C",
+   "frames": [
+    162,
+    239
+   ],
+   "plate": "white bg, laundry line with figures behind sheets",
+   "camera": {
+    "type": "pull-out",
+    "scale_pct": -47,
+    "frames": [
+     170,
+     236
+    ],
+    "rot_deg": -4.8,
+    "ease": "power2.out"
+   }
+  },
+  {
+   "id": "D",
+   "frames": [
+    240,
+    308
+   ],
+   "plate": "man on chair on hill, sky, foreground flowers (blurred, fly out faster)",
+   "camera": {
+    "type": "push-in",
+    "subject_scale": [
+     1.0,
+     1.99
+    ],
+    "frames": [
+     255,
+     305
+    ],
+    "subject_dy_px": 106,
+    "ease": "power2.inOut (sine.inOut equal)",
+    "foreground": "flowers + front words scale ~1.5-2x faster and leave frame bottom"
+   }
+  },
+  {
+   "id": "E",
+   "frames": [
+    309,
+    343
+   ],
+   "plate": "backlit standing figure, sunset sky, lens flare",
+   "camera": {
+    "type": "push-in then zoom-blur out",
+    "subject_scale_pct": 39,
+    "frames": [
+     310,
+     335
+    ],
+    "pan_px_s": 180,
+    "rot_deg": -4.4,
+    "ease": "sine.out; then f336-343 accelerating zoom + radial/motion blur into white"
+   }
+  },
+  {
+   "id": "F",
+   "frames": [
+    344,
+    392
+   ],
+   "plate": "couple in yellow field, blurred autumn tree foreground",
+   "camera": {
+    "type": "push-in, rotate-settle after hard cut",
+    "subject_scale": [
+     1.0,
+     1.48
+    ],
+    "frames": [
+     355,
+     386
+    ],
+    "ease": "sine.out",
+    "deblur_frames": [
+     344,
+     352
+    ]
+   }
+  },
+  {
+   "id": "G",
+   "frames": [
+    393,
+    462
+   ],
+   "plate": "man on fence, golden field, blurred foreground grass",
+   "camera": {
+    "type": "slow push-in",
+    "subject_scale": [
+     1.0,
+     1.39,
+     1.6
+    ],
+    "at_frames": [
+     395,
+     419,
+     454
+    ],
+    "ease": "power2.out"
+   }
+  },
+  {
+   "id": "END",
+   "frames": [
+    462,
+    522
+   ],
+   "plate": "black",
+   "camera": null
+  }
+ ],
+ "transitions": [
+  {
+   "at": [
+    103,
+    114
+   ],
+   "type": "foreground-object wipe (moon)",
+   "detail": "blurred moon enters bottom-centre, scales up and rises, full cover f106-108, plate swap under cover at f107, exits top by f114",
+   "frames": 12,
+   "line_start_s": 4.32
+  },
+  {
+   "at": [
+    157,
+    165
+   ],
+   "type": "foreground-object wipe (white cloth)",
+   "detail": "cloth sweeps from top-right to bottom-left, full cover f162, new plate visible f163",
+   "frames": 9,
+   "line_start_s": 6.4
+  },
+  {
+   "at": [
+    224,
+    248
+   ],
+   "type": "dip to white",
+   "detail": "out f224-239 (16 f, text and plate fade to white together), in f240-248 (9 f)",
+   "frames": 25,
+   "note": "sits in the 1.5 s vocal rest"
+  },
+  {
+   "at": [
+    306,
+    309
+   ],
+   "type": "light-leak crossfade",
+   "frames": 4,
+   "line_start_s": 12.64
+  },
+  {
+   "at": [
+    336,
+    352
+   ],
+   "type": "zoom-blur out + hard cut + deblur in",
+   "detail": "f336-343 push + blur into white; cut at f344 (mean abs diff 77.6); new plate starts blurred, sharp by f352",
+   "frames": 17
+  },
+  {
+   "at": [
+    387,
+    393
+   ],
+   "type": "foreground-object wipe (maple leaf)",
+   "detail": "leaf enters top-left, full cover f389-391, new plate f392",
+   "frames": 7,
+   "line_start_s": 16.46
+  },
+  {
+   "at": [
+    455,
+    462
+   ],
+   "type": "fade to black under text",
+   "detail": "plate luma 110->16 in 7 f; text stays at full and its glow grows",
+   "frames": 8
+  },
+  {
+   "at": [
+    491,
+    521
+   ],
+   "type": "text fade-out",
+   "frames": 30,
+   "ease": "linear"
+  }
+ ],
+ "text_entrances": {
+  "gather_rise": {
+   "frames": 7,
+   "ease": "power3.out",
+   "rise_px": 540,
+   "tracking_start_em": 0.6,
+   "tracking_end_em": 0,
+   "motion_blur": "vertical, strong first 3 f",
+   "per_letter_y_jitter_px": 30
+  },
+  "random_letter_fade": {
+   "frames": 8,
+   "order": "random",
+   "blur_px_start": 12
+  },
+  "random_letter_dissolve_out": {
+   "frames": 8,
+   "order": "random"
+  },
+  "fly_in_large_then_shrink": {
+   "frames": 12,
+   "start_scale": 2.0,
+   "ease": "power3.out",
+   "blur_px_start": 20
+  },
+  "typing_lr": {
+   "letters_per_frame": 1,
+   "placeholder": "dots before letters"
+  },
+  "script_write_lr": {
+   "frames_per_letter": 2
+  },
+  "spaced_gather_script": {
+   "frames": 6,
+   "tracking_start_em": 1.2
+  }
+ },
+ "text_blocks": [
+  {
+   "id": "T1",
+   "first": "күнмен",
+   "font": "F1",
+   "color": "#ffffff",
+   "w_pct": 40,
+   "enter": "gather_rise",
+   "vis": 1,
+   "settle": 7,
+   "exit": "random_letter_dissolve_out",
+   "exit_frames": [
+    33,
+    41
+   ],
+   "pos_pct_xy": [
+    58,
+    44
+   ],
+   "exit_start": 33,
+   "hold_f": 26,
+   "lag_f_vs_sung": -3
+  },
+  {
+   "id": "T2",
+   "first": "күндей",
+   "font": "F1",
+   "color": "#ffffff",
+   "enter": "gather_rise",
+   "vis": 4,
+   "settle": 11,
+   "exit_start": 33,
+   "hold_f": 22,
+   "lag_f_vs_sung": -9
+  },
+  {
+   "id": "T3",
+   "first": "таумен",
+   "font": "F1",
+   "color": "#ffffff",
+   "enter": "gather_rise",
+   "vis": 24,
+   "settle": 29,
+   "pos_pct_xy": [
+    58,
+    56
+   ],
+   "exit_start": 33,
+   "hold_f": 4,
+   "lag_f_vs_sung": 1
+  },
+  {
+   "id": "T4",
+   "first": "таудай",
+   "font": "F1",
+   "color": "#ffffff",
+   "enter": "gather_rise",
+   "vis": 25,
+   "settle": 31,
+   "exit_start": 33,
+   "hold_f": 2,
+   "lag_f_vs_sung": -8
+  },
+  {
+   "id": "T5",
+   "first": "теңдесе",
+   "font": "F1",
+   "color": "#ffffff",
+   "w_pct": 65,
+   "enter": "random_letter_fade",
+   "vis": 42,
+   "settle": 50,
+   "depth": "behind character",
+   "pos_pct_xy": [
+    59,
+    49
+   ],
+   "exit_start": 103,
+   "hold_f": 53,
+   "lag_f_vs_sung": 0
+  },
+  {
+   "id": "T6",
+   "first": "талап",
+   "font": "F1",
+   "color": "#5fe6e6",
+   "glow": "cyan 25px",
+   "w_pct": 54,
+   "enter": "fly_in_large_then_shrink",
+   "vis": 62,
+   "settle": 75,
+   "depth": "in front of character",
+   "pos_pct_xy": [
+    37,
+    57
+   ],
+   "exit_start": 104,
+   "hold_f": 29,
+   "lag_f_vs_sung": 7
+  },
+  {
+   "id": "T7",
+   "first": "белдесуге",
+   "font": "F1",
+   "color": "#5fe6e6",
+   "enter": "gather_rise",
+   "vis": 73,
+   "settle": 80,
+   "exit_start": 104,
+   "hold_f": 24,
+   "lag_f_vs_sung": 0
+  },
+  {
+   "id": "T8",
+   "first": "мен",
+   "font": "F1",
+   "color": "#e8ffff",
+   "enter": "gather_rise",
+   "vis": 88,
+   "settle": 96,
+   "exit_start": 104,
+   "hold_f": 8,
+   "lag_f_vs_sung": 0
+  },
+  {
+   "id": "T9",
+   "first": "51",
+   "font": "F3",
+   "color": "#f5e66a",
+   "w_pct": 54,
+   "enter": "spaced_gather_script",
+   "vis": 115,
+   "settle": 121,
+   "pos_pct_xy": [
+    27,
+    26
+   ],
+   "exit_start": 157,
+   "hold_f": 36,
+   "lag_f_vs_sung": 11
+  },
+  {
+   "id": "T10",
+   "first": "ғашық",
+   "font": "F1",
+   "color": "#f5e66a",
+   "w_pct": 30,
+   "enter": "typing_lr",
+   "vis": 127,
+   "settle": 138,
+   "pos_pct_xy": [
+    16,
+    39
+   ],
+   "exit_start": 157,
+   "hold_f": 19,
+   "lag_f_vs_sung": 2
+  },
+  {
+   "id": "T11",
+   "first": "Қорланға",
+   "font": "F3",
+   "color": "#f5e66a",
+   "w_pct": 76,
+   "enter": "spaced_gather_script",
+   "vis": 146,
+   "settle": 152,
+   "depth": "in front of dark figure (screen/add blend), behind white figure",
+   "pos_pct_xy": [
+    48,
+    64
+   ],
+   "exit_start": 157,
+   "hold_f": 5,
+   "lag_f_vs_sung": 4
+  },
+  {
+   "id": "T12",
+   "first": "51",
+   "font": "F2",
+   "color": "#ffffff",
+   "w_pct": 88,
+   "enter": "slide from right + blur",
+   "vis": 165,
+   "settle": 169,
+   "depth": "behind laundry",
+   "pos_pct_xy": [
+    50,
+    47
+   ],
+   "exit_start": 224,
+   "hold_f": 55,
+   "lag_f_vs_sung": 11
+  },
+  {
+   "id": "T13",
+   "first": "өмір",
+   "font": "F1",
+   "color": "#fff06a",
+   "w_pct": 95,
+   "enter": "rise from bottom, defocused",
+   "vis": 186,
+   "settle": 198,
+   "pos_pct_xy": [
+    51,
+    22
+   ],
+   "exit_start": 224,
+   "hold_f": 26,
+   "lag_f_vs_sung": 16
+  },
+  {
+   "id": "T14",
+   "first": "ендеше",
+   "font": "F1",
+   "color": "#fff06a",
+   "w_pct": 88,
+   "enter": "rise from bottom, defocused",
+   "vis": 208,
+   "settle": 216,
+   "pos_pct_xy": [
+    50,
+    75
+   ],
+   "exit_start": 224,
+   "hold_f": 8,
+   "lag_f_vs_sung": 9
+  },
+  {
+   "id": "T15",
+   "first": "Қорланды",
+   "font": "F3",
+   "color": "#e85cf0",
+   "glow": "magenta 20px",
+   "w_pct": [
+    56,
+    92
+   ],
+   "enter": "script_write_lr",
+   "vis": 250,
+   "settle": 257,
+   "exit": "scales up with foreground, leaves bottom",
+   "exit_frames": [
+    272,
+    300
+   ],
+   "pos_pct_xy": [
+    47,
+    67
+   ],
+   "exit_start": 272,
+   "hold_f": 15,
+   "lag_f_vs_sung": 7
+  },
+  {
+   "id": "T16",
+   "first": "ойлап",
+   "font": "F1",
+   "color": "#ffffff",
+   "w_pct": 29,
+   "enter": "random_letter_fade",
+   "vis": 258,
+   "settle": 265,
+   "exit": "foreground fly-out",
+   "exit_frames": [
+    275,
+    306
+   ],
+   "pos_pct_xy": [
+    70,
+    56
+   ],
+   "exit_start": 275,
+   "hold_f": 10,
+   "lag_f_vs_sung": 4
+  },
+  {
+   "id": "T17",
+   "first": "шықтым",
+   "font": "F1",
+   "color": "#f2f24a",
+   "glow": "dark-green/yellow halo",
+   "w_pct": 35,
+   "enter": "typing_lr",
+   "vis": 267,
+   "settle": 282,
+   "depth": "tied to plate, above subject",
+   "pos_pct_xy": [
+    57,
+    33
+   ],
+   "exit_start": 306,
+   "hold_f": 24,
+   "lag_f_vs_sung": 3
+  },
+  {
+   "id": "T18",
+   "first": "Қорланды",
+   "font": "F3",
+   "color": "#f0f040",
+   "glow": "yellow 30px",
+   "w_pct": 66,
+   "enter": "script_write_lr",
+   "vis": 311,
+   "settle": 321,
+   "pos_pct_xy": [
+    33,
+    61
+   ],
+   "exit_start": 336,
+   "hold_f": 15,
+   "lag_f_vs_sung": 8
+  },
+  {
+   "id": "T19",
+   "first": "ойлап",
+   "font": "F1",
+   "color": "#ffffff",
+   "glow": "white 10px",
+   "enter": "random_letter_fade",
+   "vis": 316,
+   "settle": 324,
+   "exit_start": 336,
+   "hold_f": 12
+  },
+  {
+   "id": "T20",
+   "first": "қостым",
+   "font": "F1",
+   "color": "#ffffff",
+   "enter": "typing_lr",
+   "vis": 326,
+   "settle": 334,
+   "exit_start": 336,
+   "hold_f": 2,
+   "lag_f_vs_sung": 1
+  },
+  {
+   "id": "T21",
+   "first": "сірә",
+   "font": "F4",
+   "color": "orange bevel",
+   "w_pct": 31,
+   "enter": "spaced gather",
+   "vis": 349,
+   "settle": 353,
+   "exit": "foreground fly-out bottom-left",
+   "exit_frames": [
+    356,
+    375
+   ],
+   "pos_pct_xy": [
+    18,
+    61
+   ],
+   "exit_start": 356,
+   "hold_f": 3,
+   "lag_f_vs_sung": -1
+  },
+  {
+   "id": "T22",
+   "first": "мендей",
+   "font": "F4",
+   "color": "orange bevel",
+   "enter": "spaced gather",
+   "vis": 351,
+   "settle": 356,
+   "pos_pct_xy": [
+    20,
+    76
+   ],
+   "exit_start": 356,
+   "hold_f": 0
+  },
+  {
+   "id": "T23",
+   "first": "махаббаттан",
+   "font": "F1",
+   "color": "#ffffff",
+   "w_pct": 52,
+   "enter": "random_letter_fade",
+   "vis": 363,
+   "settle": 372,
+   "pos_pct_xy": [
+    61,
+    41
+   ],
+   "exit_start": 387,
+   "hold_f": 15,
+   "lag_f_vs_sung": 0
+  },
+  {
+   "id": "T24",
+   "first": "Сірә,",
+   "font": "F3",
+   "color": "#f0e040",
+   "w_pct": 50,
+   "enter": "script_write_lr",
+   "vis": 395,
+   "settle": 415,
+   "depth": "in front of subject",
+   "pos_pct_xy": [
+    51,
+    46
+   ],
+   "exit_start": 491,
+   "hold_f": 76,
+   "lag_f_vs_sung": 0
+  },
+  {
+   "id": "T25",
+   "first": "мұңға",
+   "font": "F1",
+   "color": "#ffffff",
+   "w_pct": 69,
+   "enter": "typing_lr",
+   "vis": 413,
+   "settle": 430,
+   "exit": "hold through fade-to-black, glow grows, fade f491-521",
+   "pos_pct_xy": [
+    50,
+    54
+   ],
+   "exit_start": 491,
+   "hold_f": 61,
+   "lag_f_vs_sung": 6
+  }
+ ],
+ "fonts": {
+  "F1": "heavy geometric grotesque lowercase, Bulgarian-locale Cyrillic forms (т=m, д=g, и=u, п=n), soft drop shadow",
+  "F2": "same family UPPERCASE",
+  "F3": "italic brush/pen Cyrillic script, swash capitals",
+  "F4": "heavy grotesque with orange gradient + bevel/extrude",
+  "must_cover": "ә і ң ғ ү ұ қ ө"
+ },
+ "finishing": {
+  "grain": "none measurable (high-pass std <0.35)",
+  "chromatic_aberration": "none global (R-B shift <0.05 px)",
+  "border_blur": "edge sharpness 0.2-0.4x centre (lens/edge blur)",
+  "end_glow_px": 60,
+  "foreground_dof": "foreground objects and fly-out words heavily defocused"
+ },
+ "transitions_beat_offset_f": {
+  "moon": -2,
+  "cloth": 7,
+  "white": -7,
+  "leak": 1,
+  "cut": "mid (+-7.5)",
+  "leaf": -7,
+  "black": -2
+ }
+}

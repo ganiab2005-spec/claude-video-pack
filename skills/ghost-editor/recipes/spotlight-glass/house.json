@@ -1,0 +1,39 @@
+{
+ "about": "Spotlight Glass house look (from @aslaniedits Dfp71y-s_R-, measured Nov 2026). No grade is stored yet: the first reel the user approves sets it (house_look.py measure).",
+ "type": {
+  "small": "Inter Medium 56-76 px white, tracking -3 %",
+  "script": "Great Vibes ~112 px #FCFC3B (Cyrillic: Caveat or Playfair Display Italic, yellow)",
+  "big": "Inter Tight ExtraBold 200-240 px, tracking -6 %, white with a silver vertical gradient, yellow full stop",
+  "cta": "Inter Tight ExtraBold ~200 px #FCFC3B"
+ },
+ "accent_palette": {
+  "accent": "#FCFC3B",
+  "ink": "#FFFFFF",
+  "plate": "#020202"
+ },
+ "motion": {
+  "enter": "blur 18 px -> 0 + scale 1.15 -> 1, 0.22 s, power3.out",
+  "cuts": "whip / smear / focus pull; no dissolves"
+ },
+ "insert_frame": [
+  "glass UI (white 4-7 % fill, 2 px white 10 % border, radius 38-70)"
+ ],
+ "vary_per_reel": [
+  "S1 frame UI",
+  "S2 morph",
+  "S3 props",
+  "S4 emphasis mark",
+  "S5 black-card device",
+  "S6 outro prop",
+  "the words"
+ ],
+ "tolerance": {
+  "L": 8.0,
+  "wb_b": 5.0,
+  "wb_a": 4.0,
+  "sat": [0.85, 1.15],
+  "contrast": [0.85, 1.15]
+ },
+ "grade_rule": "none on the face: the plate keeps its as-shot colour; only the surroundings may be darkened",
+ "components_rule": "the house look is the type, accent, plate and motion; the UI frame, morph, props, emphasis mark, black-card device and outro prop are NEW every reel (scripts/components.py plan / check / record, catalog.json)"
+}

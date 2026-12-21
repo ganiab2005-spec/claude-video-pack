@@ -1,0 +1,16 @@
+{
+ "about": "Violet Funnel house look (from @eightsenses.media Dft6AK0N68F, variant C, measured Nov 2026). No grade stored yet: the first approved reel sets it (house_look.py measure).",
+ "type": {
+  "card_title": "Inter Regular ~44 px #2A2340 + one Playfair Display Italic word",
+  "pill": "Inter Medium ~32 px #2A2340 on #F4EFE6, radius 30, tilt -3 deg",
+  "caption": "Inter Regular ~80 px #FFFFFF + key word Playfair Display Bold Italic ~100 px #FFFFFF, a 2 px white line under it",
+  "step_card": "Inter Medium ~44 px «01» on lavender glass, icon chip top right"
+ },
+ "accent_palette": { "ground": "#160D2C", "ground2": "#1E113B", "ring_hi": "#C090F0", "ring": "#6E4BD8", "glass": "#EEE9F6", "pill": "#F4EFE6", "node": "#1F2A5A" },
+ "motion": { "enter": "blur 12 px -> 0 + y 24 -> 0, 0.2 s, power3.out", "cuts": "violet light-leak blur, focus pull" },
+ "insert_frame": ["glass topic card behind the head", "numbered step cards on a glowing line"],
+ "vary_per_reel": ["S1 card content", "S2 side device", "S3 steps page", "S4 caption emphasis", "S5 action outro", "S6 transition", "the words"],
+ "tolerance": { "L": 8.0, "wb_b": 5.0, "wb_a": 4.0, "sat": [0.85, 1.15], "contrast": [0.85, 1.15] },
+ "grade_rule": "none on the face: only the background is darkened and tinted violet",
+ "components_rule": "the house look is the ground, ring, glass, type and pills; card contents, devices, pages and the outro are NEW every reel (scripts/components.py)"
+}

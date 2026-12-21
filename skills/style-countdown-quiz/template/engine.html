@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>Countdown quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&family=Noto+Serif:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; background: #d4efe6; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    font-family: 'Source Serif 4', 'Noto Serif', 'Noto Naskh Arabic', serif; font-optical-sizing: none; font-variation-settings: 'opsz' 12; }
+  #bg { position: absolute; inset: 0; }
+  #flag { position: absolute; left: 444px; top: 210px; width: 192px; height: 128px; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 10px 22px rgba(40, 95, 75, .30), 0 2px 5px rgba(40, 95, 75, .18); }
+  #flag svg { display: block; width: 100%; height: 100%; }
+  #flag::after { content: ''; position: absolute; inset: 0; border-radius: 10px;
+    background: linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 45%, rgba(0,0,0,.08) 100%); }
+  .ghost { position: absolute; border-radius: 47px; box-sizing: border-box; }
+  .card { position: absolute; left: 74px; top: 432px; width: 932px; height: 1176px; border-radius: 50px; box-sizing: border-box;
+    transform-origin: 50% 50%; }
+  .line { position: absolute; left: 40px; width: 852px; text-align: center; white-space: nowrap; }
+  .q { top: 126px; font-size: 63px; line-height: 63px; font-weight: 700; }
+  .qsub { top: 220px; font-size: 44px; line-height: 44px; font-weight: 400; }
+  .pic { position: absolute; left: 141px; top: 238px; width: 650px; height: 540px; display: flex; align-items: center; justify-content: center; }
+  .pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .pic .feather { -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
+  .panel { flex: none; width: 852px; text-align: center; font-weight: 700; font-size: 50px; line-height: 66px; white-space: normal; }
+  .panel > div + div { margin-top: 40px; }
+  .pill { display: inline-block; margin: 0 14px; padding: 18px 44px 22px; border-radius: 999px; font-size: 64px; line-height: 64px; font-weight: 700; }
+  .ptext { margin-top: 14px; font-size: 42px; line-height: 54px; font-weight: 400; }
+  .ring { position: absolute; left: 350px; top: 875.5px; width: 232px; height: 232px; }
+  .ring svg { position: absolute; inset: 0; overflow: visible; }
+  .digit { position: absolute; left: 0; top: 74.5px; width: 232px; text-align: center; font-size: 82px; line-height: 82px; font-weight: 700;
+    font-variant-numeric: lining-nums; }
+  .ans { top: 891px; font-size: 75px; line-height: 75px; font-weight: 700; }
+  .sub { top: 998px; font-size: 44px; line-height: 44px; font-weight: 400; }
+  .cta { top: 866px; font-size: 52px; line-height: 72px; font-weight: 700; white-space: normal; }
+  .ch { display: none; }
+  .ar { font-family: 'Noto Naskh Arabic', serif; }
+  #handle { position: absolute; left: 0; top: 1698px; width: 1080px; text-align: center; font-size: 40px; line-height: 40px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="__DURATION__" data-fps="30">
+  <div id="bg"></div>
+  <div id="flag"></div>
+  <div id="g3" class="ghost"></div>
+  <div id="g2" class="ghost"></div>
+  <div id="cards"></div>
+  <div id="handle"></div>
+</div>
+<script id="content" type="application/json">/*CONTENT*/</script>
+<script>
+(function () {
+  var C = JSON.parse(document.getElementById('content').textContent);
+  var K = C.colors, SH = 20; // SH: inner timeline is shifted by SH s so items may start before 0 (clone segments)
+  var stage = document.getElementById('stage');
+  var AR = /[؀-ۿ]/;
+
+  // ---------- static frame ----------
+  document.getElementById('bg').style.background = 'linear-gradient(180deg,' + K.bg.join(',') + ')';
+  var FLAGS = {
+    us: (function () {
+      var s = '<svg viewBox="0 0 190 128" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><rect width="190" height="128" fill="#fff"/>';
+      for (var i = 0; i < 13; i += 2) s += '<rect y="' + (i * 128 / 13) + '" width="190" height="' + (128 / 13) + '" fill="#b22234"/>';
+      s += '<rect width="76" height="' + (7 * 128 / 13) + '" fill="#3c3b6e"/>';
+      for (var r = 0; r < 9; r++) for (var c = 0; c < (r % 2 ? 5 : 6); c++)
+        s += '<circle cx="' + (6.3 + c * 12.6 + (r % 2 ? 6.3 : 0)) + '" cy="' + (5.5 + r * 7.5) + '" r="2.1" fill="#fff"/>';
+      return s + '</svg>';
+    })(),
+    uk: '<svg viewBox="0 0 60 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><clipPath id="uks"><path d="M30,20 h30 v20 z v20 h-30 z h-30 v-20 z v-20 h30 z"/></clipPath>' +
+        '<rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8"/>' +
+        '<path d="M0,0 L60,40 M60,0 L0,40" clip-path="url(#uks)" stroke="#C8102E" stroke-width="4"/>' +
+        '<path d="M30,0 v40 M0,20 h60" stroke="#fff" stroke-width="12"/><path d="M30,0 v40 M0,20 h60" stroke="#C8102E" stroke-width="7"/></svg>',
+    kz: '<svg viewBox="0 0 60 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#00afca"/>' +
+        '<circle cx="30" cy="18" r="6" fill="#fec50c"/><path d="M20,30 q10,-6 20,0" stroke="#fec50c" stroke-width="2" fill="none"/></svg>'
+  };
+  var flag = document.getElementById('flag');
+  if (!C.flag || C.flag === 'none') flag.style.display = 'none';
+  else if (FLAGS[C.flag]) flag.innerHTML = FLAGS[C.flag];
+  else flag.innerHTML = '<img src="' + C.flag + '" style="width:100%;height:100%;object-fit:cover;display:block">';
+
+  [['g2', 100, 452, 880], ['g3', 120, 472, 840]].forEach(function (g) {
+    var e = document.getElementById(g[0]);
+    e.style.cssText += ';left:' + g[1] + 'px;top:' + g[2] + 'px;width:' + g[3] + 'px;height:1176px;background:' + K.stack +
+      ';border:1.5px solid ' + K.stackEdge + '';
+  });
+  var handle = document.getElementById('handle');
+  handle.textContent = C.handle || '';
+  handle.style.color = K.handle;
+
+  // ---------- cards ----------
+  function el(tag, cls, parent, txt) {
+    var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; parent.appendChild(e); return e;
+  }
+  function typed(parent, cls, text, color) {
+    var d = el('div', 'line ' + cls, parent);
+    d.style.color = color;
+    if (AR.test(text)) { d.classList.add('ar'); d.textContent = text; d.style.clipPath = 'inset(0 0 0 100%)'; d._ar = true; return d; }
+    var lines = String(text).split('\n');
+    d._chars = [];
+    lines.forEach(function (ln, li) {
+      if (li) d.appendChild(document.createElement('br'));
+      Array.from(ln).forEach(function (ch) { d._chars.push(el('span', 'ch', d, ch)); });
+    });
+    return d;
+  }
+  var cardsHost = document.getElementById('cards');
+  var N = C.items.length;
+  var circ = 2 * Math.PI * 106;
+  var cards = C.items.map(function (it, i) {
+    var c = el('div', 'card', cardsHost);
+    c.id = 'card' + i;
+    c.style.zIndex = N - i;
+    c.style.background = K.card;
+    c.style.border = '1.5px solid ' + K.cardEdge;
+    c.style.boxShadow = '0 12px 40px rgba(30,80,65,.07)';
+    c._q = typed(c, 'q', it.question || '', K.ink);
+    if (it.qsub) { c._qs = el('div', 'line qsub', c, it.qsub); c._qs.style.color = K.sub; c._qs.style.opacity = 0; if (AR.test(it.qsub)) c._qs.classList.add('ar'); }
+    var pic = el('div', 'pic', c); c._pic = pic; pic.style.opacity = 0;
+    if (it.qsub) { pic.style.top = '290px'; pic.style.height = '480px'; } // keep the picture clear of the gloss line
+    if (it.panel) {
+      var p = el('div', 'panel', pic); p.style.color = K.ink;
+      [].concat(it.panel).forEach(function (t) {
+        var d = el('div', null, p);
+        if (typeof t === 'string') { d.textContent = t; if (AR.test(t)) d.classList.add('ar'); return; }
+        (t.pills || (t.pill ? [t.pill] : [])).forEach(function (q) {
+          var b = el('span', 'pill', d, q.text); b.style.background = q.bg || K.arc; b.style.color = q.fg || '#fff';
+          if (q.border) b.style.boxShadow = 'inset 0 0 0 5px ' + q.border;
+        });
+        if (t.text) { var tx = el('div', 'ptext', d, t.text); tx.style.color = K.ink; if (AR.test(t.text)) tx.classList.add('ar');
+          if (t.size) { tx.style.fontSize = t.size + 'px'; tx.style.lineHeight = Math.round(t.size * 1.6) + 'px'; tx.style.fontWeight = 700; } }
+      });
+    } else if (it.image === 'placeholder') {
+      var ph = el('div', null, pic);
+      ph.style.cssText = 'width:650px;height:540px;background:radial-gradient(closest-side at 50% 52%, #e9c7ab 0%, #e6c0a2 62%, rgba(240,222,208,.6) 78%, rgba(250,252,251,0) 100%)';
+    } else if (it.image) {
+      var im = el('img', it.feather ? 'feather' : null, pic); im.src = it.image;
+      if (it.imageScale) im.style.transform = 'scale(' + it.imageScale + ')';
+    }
+    if (it.ring !== false) {
+      var r = el('div', 'ring', c); c._ring = r; r.style.opacity = 0;
+      r.innerHTML = '<svg viewBox="0 0 232 232"><circle cx="116" cy="116" r="99.5" fill="none" stroke="' + K.track + '" stroke-width="33"/>' +
+        '<circle cx="116" cy="116" r="83" fill="' + K.disc + '"/>' +
+        '<circle class="arc" cx="116" cy="116" r="106" fill="none" stroke="' + K.arc + '" stroke-width="10" stroke-linecap="round" ' +
+        'transform="rotate(-90 116 116)" stroke-dasharray="' + circ + '" stroke-dashoffset="' + circ + '"/></svg>';
+      c._arc = r.querySelector('.arc');
+      c._digits = [];
+      for (var k = C.timing.digits; k >= 1; k--) { var dg = el('div', 'digit', r, String(k)); dg.style.color = K.digit; dg.style.opacity = 0; c._digits.push(dg); }
+    }
+    if (it.answer) c._a = typed(c, 'ans', it.answer, K.ink);
+    if (it.sub) { c._s = el('div', 'line sub', c, it.sub); c._s.style.color = K.sub; c._s.style.opacity = 0; if (AR.test(it.sub)) c._s.classList.add('ar'); }
+    if (it.cta) c._c = typed(c, 'cta', it.cta, K.ink);
+    if (i > 0) c.style.opacity = 0;
+    return c;
+  });
+
+  // ---------- timeline ----------
+  var inner = gsap.timeline({ paused: true });
+  function typeOn(line, t, dur) {
+    if (!line) return;
+    if (line._ar) { inner.to(line, { clipPath: 'inset(0 0 0 0%)', duration: dur, ease: 'steps(6)' }, t); return; }
+    var n = line._chars.length;
+    line._chars.forEach(function (s, j) { inner.set(s, { display: 'inline' }, t + (n > 1 ? dur * j / (n - 1) : 0)); });
+  }
+  function instant(line, t) {
+    if (!line) return;
+    if (line._ar) inner.set(line, { clipPath: 'inset(0 0 0 0%)' }, t); else inner.set(line._chars, { display: 'inline' }, t);
+  }
+  C.schedule.forEach(function (s, i) {
+    var c = cards[i], T = C.timing;
+    var at = function (x) { return x + SH; };
+    if (i > 0) inner.set(c, { opacity: 1 }, at(C.schedule[i - 1].exit != null ? C.schedule[i - 1].exit : s.S));
+    // picture
+    if (s.instant) { inner.set(c._pic, { opacity: 1 }, at(s.S)); instant(c._q, at(s.S)); instant(c._a, at(s.S)); [c._qs, c._s].forEach(function (e) { if (e) inner.set(e, { opacity: 1 }, at(s.S)); }); }
+    else {
+      inner.fromTo(c._pic, { opacity: 0 }, { opacity: 1, duration: T.imgFade, ease: 'none', immediateRender: false }, at(s.img));
+      inner.fromTo(c._pic, { scale: .85, filter: 'blur(10px)' }, { scale: 1, filter: 'blur(0px)', duration: T.imgDur, ease: 'back.out(1.4)', immediateRender: false }, at(s.img));
+      typeOn(c._q, at(s.q), T.qDur);
+      if (c._qs) inner.fromTo(c._qs, { opacity: 0 }, { opacity: 1, duration: .2, ease: 'none', immediateRender: false }, at(s.q + T.qDur));
+    }
+    // ring
+    if (c._ring) {
+      inner.to(c._ring, { opacity: 1, duration: T.ringFadeIn, ease: 'none' }, at(s.ringIn));
+      s.digits.forEach(function (d, k) {
+        inner.set(c._digits[k], { opacity: 1 }, at(k === 0 ? s.ringIn : d));
+        if (k > 0) inner.set(c._digits[k - 1], { opacity: 0 }, at(d));
+        inner.fromTo(c._arc, { strokeDashoffset: circ }, { strokeDashoffset: 0, duration: T.digit, ease: 'none', immediateRender: false }, at(d));
+      });
+      inner.to(c._ring, { opacity: 0, duration: T.ringFadeOut, ease: 'none' }, at(s.ringOut));
+    }
+    if (c._a && !s.instant) typeOn(c._a, at(s.ans), T.ansDur);
+    if (c._s && !s.instant) inner.to(c._s, { opacity: 1, duration: T.subFade, ease: 'none' }, at(s.sub));
+    if (c._c) typeOn(c._c, at(s.cta), T.ctaDur);
+    if (s.exit != null) inner.to(c, { x: -1100, rotation: -5, duration: T.exitDur, ease: 'power3.in' }, at(s.exit));
+  });
+  var D = C.duration;
+  inner.set({}, {}, SH + D + 1);
+  var tl = gsap.timeline({ paused: true });
+  tl.add(inner.tweenFromTo(SH + C.offset, SH + C.offset + D, { ease: 'none' }), 0);
+  window.__timelines = window.__timelines || {};
+  window.__timelines.main = tl;
+})();
+</script>
+</body>
+</html>

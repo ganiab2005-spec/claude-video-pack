@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&subset=cyrillic,cyrillic-ext,latin&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; background: #071a30; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0a2f5c;
+           font-family: 'Inter', sans-serif; }
+  .abs { position: absolute; }
+
+  /* ---------- background ---------- */
+  #bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 0; }
+
+  /* ---------- windows ---------- */
+  .win { position: absolute; overflow: hidden; background: #1c1c1e; }
+  .win .bar { position: absolute; left: 0; top: 0; width: 100%; }
+  .win .light { position: absolute; border-radius: 50%; }
+  .win .rim { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 5; }
+  .win .title { position: absolute; white-space: nowrap; color: #b3b3b3; font-weight: 600; line-height: 1; }
+  .win video { position: absolute; left: 0; object-fit: cover; }
+
+  #winB { z-index: 2; left: 62px; top: 676px; width: 458px; height: 815px; border-radius: 55px;
+          box-shadow: 0 12px 34px rgba(0,0,0,.55); }
+  #winB .bar { height: 32px; background: #373737; z-index: 2; }
+  #winB .light { width: 16px; height: 16px; top: 9px; }
+  #winB .rim { box-shadow: inset 0 0 0 1px rgba(255,255,255,.42); }
+  #winB .title { left: 146px; top: 11.6px; font-size: 12.6px; letter-spacing: -0.1px; font-weight: 700; }
+  #winB .doc { position: absolute; left: 122px; top: 9px; width: 14px; height: 15px; }
+  #winB video { top: 32px; width: 458px; height: 783px; }
+
+  #winA { z-index: 3; left: 371px; top: 194px; width: 654px; height: 1164px; border-radius: 78px;
+          box-shadow: 0 14px 40px rgba(0,0,0,.6), 0 2px 8px rgba(0,0,0,.35); }
+  #winA .bar { height: 46px; background: linear-gradient(#2e2f2f 0, #2e2f2f 7px, #585858 8px, #585858 100%); z-index: 2; }
+  #winA .light { width: 23px; height: 23px; top: 14.5px; }
+  #winA .rim { box-shadow: inset 0 0 0 1px rgba(235,240,250,.6); }
+  #winA .title { left: 209px; top: 17.6px; font-size: 18.6px; letter-spacing: -0.1px; font-weight: 700; }
+  #winA .doc { position: absolute; left: 174px; top: 14px; width: 22px; height: 23px; }
+  #winA video { top: 46px; width: 654px; height: 1118px; }
+  .red { background: #fc4a46; } .yel { background: #fdd649; } .grn { background: #00ae33; }
+
+  /* QuickTime HUD */
+  #hud { position: absolute; left: 82px; top: 913px; width: 494px; height: 123px; border-radius: 14px;
+         background: rgba(24,24,26,.55); -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2);
+         z-index: 3; overflow: hidden; }
+  #hud svg { position: absolute; left: 0; top: 0; }
+
+  /* ---------- glossy labels ---------- */
+  .label { position: absolute; font-weight: 700; line-height: 1; white-space: nowrap;
+           -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+           filter: drop-shadow(0 1.5px 0 rgba(96,48,22,.55)) drop-shadow(0 4px 7px rgba(0,0,0,.4)); }
+  #lblBefore { z-index: 1; left: 108px; top: 617.5px; font-size: 60.5px; letter-spacing: -1.4px;
+    background-image:
+      linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 30%, rgba(120,50,10,.12) 48%, rgba(255,255,255,0) 62%, rgba(255,240,225,.22) 100%),
+      linear-gradient(98deg, #e4bb93 0%, #f3dcc4 9%, #e8c39f 16%, #f0d3b6 24%, #dc9256 33%, #c96a2f 40%, #e89a58 47%,
+                             #d27434 54%, #c4652b 61%, #e7a066 68%, #cf7638 76%, #df9358 86%, #eab07c 100%); }
+  #lblAfter { z-index: 4; left: 539px; top: 1361px; font-size: 92px; letter-spacing: -2.2px;
+    background-image:
+      linear-gradient(180deg, rgba(255,250,240,.28) 0%, rgba(255,255,255,0) 28%, rgba(110,50,20,.10) 55%, rgba(255,255,255,0) 70%, rgba(130,70,40,.10) 100%),
+      linear-gradient(96deg, #e3bc9c 0%, #edcdb1 9%, #f5dcc7 17%, #e2b794 25%, #ecccae 33%, #dcb08f 42%, #e9c7a9 50%,
+                             #cf9877 60%, #c98e6d 66%, #d9aa8a 74%, #f4d6c2 86%, #e7c3a6 100%); }
+
+  /* ---------- dock ---------- */
+  #dock { z-index: 5; position: absolute; left: 221px; top: 1587px; width: 636px; height: 134px; border-radius: 67px;
+          background: linear-gradient(180deg, #2c4352 0%, #283e4c 50%, #2b4558 100%);
+          box-shadow:
+            inset 0 0 0 1.5px rgba(150,178,205,.55),
+            inset 18px 0 20px -8px rgba(120,150,180,.55),
+            inset -18px 0 20px -8px rgba(120,150,180,.55),
+            inset 0 9px 10px -4px rgba(120,140,160,.45),
+            inset 0 -16px 18px -6px rgba(110,150,200,.7),
+            0 8px 18px rgba(0,0,0,.55); }
+  .icon { position: absolute; top: 24px; width: 85px; height: 85px; border-radius: 20px; overflow: hidden; }
+  .icon svg { position: absolute; left: 0; top: 0; }
+  .adobe { background: #000062; color: #9999ff; font-weight: 800; font-size: 55px; letter-spacing: -2px;
+           display: flex; align-items: center; justify-content: center; line-height: 1; }
+  #icIG { background: radial-gradient(circle at 28% 106%, #fdd76b 0%, #fdcb6b 8%, #fb763c 38%, #d33a8a 62%, #9b44b8 80%, #6b46ba 100%); }
+  #icYT { background: #ffffff; }
+  #icTT { background: #000000; }
+  #divider { position: absolute; left: 267px; top: 19px; width: 3px; height: 99px; background: #a8b6c2; border-radius: 1px; }
+  .dot { position: absolute; top: 118.5px; width: 7px; height: 7px; border-radius: 50%; background: #c4d1e2; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="6" data-fps="30">
+
+  <!-- procedural night street -->
+  <svg id="bg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#11335c"/>
+        <stop offset="0.06" stop-color="#123b6c"/>
+        <stop offset="0.17" stop-color="#123f73"/>
+        <stop offset="0.25" stop-color="#114b85"/>
+        <stop offset="0.32" stop-color="#14558f"/>
+        <stop offset="0.45" stop-color="#123f6c"/>
+        <stop offset="0.6" stop-color="#0b2540"/>
+        <stop offset="1" stop-color="#081a2c"/>
+      </linearGradient>
+      <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#123756"/>
+        <stop offset="0.45" stop-color="#08243d"/>
+        <stop offset="1" stop-color="#0c2134"/>
+      </linearGradient>
+      <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#1d4363"/>
+        <stop offset="1" stop-color="#14304a"/>
+      </linearGradient>
+      <linearGradient id="pole" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#0d2443"/>
+        <stop offset="0.65" stop-color="#16365f"/>
+        <stop offset="0.85" stop-color="#2a5d93"/>
+        <stop offset="1" stop-color="#0f2848"/>
+      </linearGradient>
+      <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#e9fbff" stop-opacity="1"/>
+        <stop offset="0.18" stop-color="#7fd6ff" stop-opacity=".9"/>
+        <stop offset="0.45" stop-color="#1fa3e6" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#1477c4" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="vig" cx="0.5" cy="0.45" r="0.75">
+        <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".22"/>
+      </radialGradient>
+      <filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.6"/></filter>
+      <filter id="glowF" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+    </defs>
+    <g filter="url(#soft)">
+      <rect width="1080" height="1920" fill="url(#sky)"/>
+      <g id="stars" fill="#cfe3ff"></g>
+
+      <!-- far buildings (right) -->
+      <path d="M760 1020 L860 960 L860 900 L940 870 L940 820 L1080 790 L1080 1400 L760 1400 Z" fill="#0a1c30"/>
+      <g fill="#1d3550" opacity=".9">
+        <rect x="1030" y="880" width="14" height="10"/><rect x="1052" y="905" width="12" height="9"/>
+        <rect x="960" y="930" width="12" height="9"/><rect x="1000" y="980" width="14" height="10"/>
+        <rect x="1040" y="1010" width="12" height="9"/>
+      </g>
+      <!-- far buildings (left, behind trees) -->
+      <path d="M0 760 L120 740 L120 1300 L0 1300 Z" fill="#0b2034"/>
+
+      <!-- road -->
+      <path d="M560 1395 L760 1395 L1080 1760 L1080 1920 L0 1920 L0 1830 Z" fill="url(#road)"/>
+      <!-- right sidewalk + fence / houses -->
+      <path d="M760 1395 L830 1390 L1080 1600 L1080 1760 Z" fill="#163754"/>
+      <path d="M800 1300 L1080 1180 L1080 1600 L830 1395 Z" fill="#081624"/>
+      <g stroke="#1b3550" stroke-width="3" opacity=".85">
+        <line x1="850" y1="1290" x2="850" y2="1410"/><line x1="890" y1="1275" x2="890" y2="1440"/>
+        <line x1="935" y1="1255" x2="935" y2="1478"/><line x1="985" y1="1236" x2="985" y2="1520"/>
+        <line x1="1040" y1="1210" x2="1040" y2="1566"/>
+      </g>
+      <path d="M1000 900 L1080 880 L1080 1200 L1000 1235 Z" fill="#0d1b2b"/>
+      <path d="M880 1370 L1010 1330 L1010 1500 L880 1440 Z" fill="#3d6886" opacity=".9"/>
+      <g stroke="#1d3a52" stroke-width="2"><line x1="925" y1="1356" x2="925" y2="1461"/><line x1="968" y1="1343" x2="968" y2="1480"/><line x1="880" y1="1405" x2="1010" y2="1410"/></g>
+      <path d="M930 1460 L1080 1590 L1080 1605 L925 1468 Z" fill="#7aa3cf" opacity=".75"/>
+      <!-- left stone wall -->
+      <path d="M0 1260 L150 1330 L215 1920 L0 1920 Z" fill="url(#wallL)"/>
+      <g stroke="#0e2238" stroke-width="2.5" opacity=".9" fill="none">
+        <path d="M0 1340 L160 1390"/><path d="M0 1420 L168 1460"/><path d="M0 1500 L176 1535"/>
+        <path d="M0 1580 L184 1610"/><path d="M0 1660 L192 1690"/><path d="M0 1740 L200 1770"/><path d="M0 1820 L208 1845"/>
+        <path d="M50 1345 L55 1420"/><path d="M110 1370 L114 1445"/><path d="M30 1425 L33 1505"/><path d="M90 1440 L95 1515"/>
+        <path d="M60 1510 L64 1590"/><path d="M130 1525 L136 1600"/><path d="M20 1590 L24 1665"/><path d="M100 1600 L105 1680"/>
+        <path d="M60 1670 L64 1745"/><path d="M140 1680 L146 1760"/><path d="M30 1750 L33 1825"/><path d="M110 1760 L115 1838"/>
+      </g>
+      <!-- left sidewalk strip -->
+      <path d="M150 1330 L560 1395 L0 1830 L0 1920 L215 1920 Z" fill="#163a5a" opacity=".55"/>
+      <path d="M520 1400 L300 1560 L285 1568 L505 1402 Z" fill="#7aa3cf" opacity=".6"/>
+
+      <!-- road markings (perspective) -->
+      <g fill="#5f8ec2" opacity=".72">
+        <path d="M600 1415 L660 1413 L655 1428 L590 1430 Z"/>
+        <path d="M540 1450 L610 1447 L600 1466 L525 1469 Z"/>
+        <path d="M430 1565 L470 1562 L462 1590 L420 1592 Z"/>
+        <path d="M500 1560 L545 1558 L540 1588 L494 1590 Z"/>
+        <path d="M560 1556 L610 1554 L612 1585 L560 1587 Z"/>
+        <path d="M640 1552 L700 1550 L712 1580 L650 1582 Z"/>
+        <path d="M715 1550 L800 1548 L830 1577 L735 1580 Z"/>
+        <path d="M430 1770 L790 1760 L812 1800 L430 1810 Z"/>
+        <path d="M335 1838 L550 1832 L556 1920 L325 1920 Z"/>
+        <path d="M610 1830 L760 1826 L780 1920 L620 1920 Z"/>
+        <path d="M790 1825 L960 1820 L1000 1920 L800 1920 Z"/>
+        <path d="M1040 1810 L1080 1806 L1080 1840 L1050 1842 Z"/>
+      </g>
+      <g id="speckle" fill="#0b2033" opacity=".7"></g>
+      <g fill="#0c2236" opacity=".5">
+        <circle cx="470" cy="1870" r="5"/><circle cx="700" cy="1880" r="4"/><circle cx="860" cy="1860" r="6"/><circle cx="380" cy="1900" r="4"/>
+      </g>
+
+      <!-- trees left -->
+      <g id="trees"></g>
+      <!-- bush near pole base -->
+      <g id="bush"></g>
+
+      <!-- utility pole -->
+      <rect x="130" y="0" width="56" height="1580" fill="url(#pole)"/>
+      <rect x="86" y="248" width="150" height="16" fill="#0e2646"/>
+      <rect x="96" y="232" width="10" height="20" fill="#0e2646"/><rect x="212" y="232" width="10" height="20" fill="#0e2646"/>
+      <rect x="120" y="980" width="76" height="150" rx="6" fill="#123257"/>
+      <rect x="182" y="980" width="10" height="150" fill="#1f4b7c"/>
+      <!-- wires -->
+      <g stroke="#06162a" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M100 240 Q 560 330 1080 120"/>
+        <path d="M220 240 Q 640 300 1080 220"/>
+        <path d="M160 300 Q 600 420 1080 330"/>
+        <path d="M0 40 Q 60 140 120 236"/>
+        <path d="M0 120 Q 70 200 110 245"/>
+        <path d="M900 0 Q 990 160 1080 300"/>
+        <path d="M960 0 Q 1010 120 1080 200"/>
+      </g>
+      <g stroke="#06162a" stroke-width="2" fill="none">
+        <path d="M30 0 L140 320"/><path d="M260 0 Q 240 120 186 260"/>
+      </g>
+
+      <!-- street lamp -->
+      <path d="M186 640 Q 200 610 232 604" stroke="#0e2646" stroke-width="9" fill="none"/>
+      <ellipse cx="232" cy="612" rx="200" ry="130" fill="url(#lampGlow)" opacity=".85"/>
+      <g transform="rotate(-14 234 598)">
+        <path d="M190 604 Q 192 570 234 566 Q 276 570 280 604 Z" fill="#1b4f80"/>
+        <path d="M200 596 Q 210 578 234 576 Q 250 577 262 586" stroke="#8fdcff" stroke-width="5" fill="none" opacity=".8"/>
+        <ellipse cx="235" cy="604" rx="46" ry="13" fill="#e9fbff" filter="url(#glowF)"/>
+        <ellipse cx="235" cy="604" rx="40" ry="9" fill="#ffffff"/>
+      </g>
+
+      <rect width="1080" height="1920" fill="url(#vig)"/>
+    </g>
+  </svg>
+
+  <!-- «Before» label -->
+  <div id="lblBefore" class="label">Before</div>
+
+  <!-- Before window (raw clip) -->
+  <div id="winB" class="win">
+    <div class="bar">
+      <div class="light red" style="left:28px"></div>
+      <div class="light yel" style="left:55px"></div>
+      <div class="light grn" style="left:83px"></div>
+      <svg class="doc" viewBox="0 0 22 23"><path d="M6 1 H15 L20 6 V21 H6 Z" fill="#b9b9b9"/><path d="M15 1 V6 H20" fill="#8a8a8a"/><rect x="1" y="10" width="14" height="8" rx="1.5" fill="#d8d8d8" stroke="#373737" stroke-width="1.5"/></svg>
+      <div class="title">Your best video ever.mp4</div>
+    </div>
+    <video id="vBefore" class="clip" src="assets/before.mp4" data-start="0" data-duration="6" data-track-index="1" muted playsinline></video>
+    <div class="rim"></div>
+  </div>
+
+  <!-- After window (the edit) -->
+  <div id="winA" class="win">
+    <div class="bar">
+      <div class="light red" style="left:40.5px"></div>
+      <div class="light yel" style="left:79.5px"></div>
+      <div class="light grn" style="left:118.5px"></div>
+      <svg class="doc" viewBox="0 0 22 23"><path d="M6 1 H15 L20 6 V21 H6 Z" fill="#b9b9b9"/><path d="M15 1 V6 H20" fill="#8a8a8a"/><rect x="1" y="10" width="14" height="8" rx="1.5" fill="#d8d8d8" stroke="#585858" stroke-width="1.5"/></svg>
+      <div class="title">Your best video ever.mp4</div>
+    </div>
+    <video id="vAfter" class="clip" src="assets/after.mp4" data-start="0" data-duration="6" data-track-index="2" playsinline data-has-audio="true"></video>
+    <div id="hud">
+      <svg width="494" height="123" viewBox="0 0 494 123">
+        <defs><filter id="scrubBlur" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+        <!-- speaker -->
+        <g fill="#d8d8d8"><path d="M32 34 h5 l7 -6 v20 l-7 -6 h-5 z"/></g>
+        <g stroke="#d8d8d8" stroke-width="2" fill="none" stroke-linecap="round"><path d="M47 34 q3 4 0 8"/><path d="M51 31 q6 7 0 14"/></g>
+        <!-- volume -->
+        <rect x="62" y="31.5" width="64" height="4" rx="2" fill="#ffffff"/>
+        <circle cx="126" cy="33.5" r="7" fill="#ffffff"/>
+        <!-- rewind -->
+        <path d="M181 33 L199 22 V44 Z M162 33 L180 22 V44 Z" fill="#ffffff"/>
+        <!-- pause -->
+        <rect x="233" y="15" width="10" height="36" rx="1.5" fill="#ffffff"/><rect x="250" y="15" width="10" height="36" rx="1.5" fill="#ffffff"/>
+        <!-- fast forward -->
+        <path d="M295 22 L313 33 L295 44 Z M314 22 L332 33 L314 44 Z" fill="#ffffff"/>
+        <!-- pip -->
+        <g fill="none" stroke="#c8c8c8" stroke-width="2"><rect x="383" y="24" width="20" height="15" rx="2"/></g>
+        <rect x="392" y="31" width="17" height="12" rx="2" fill="#c8c8c8"/>
+        <!-- share -->
+        <g fill="none" stroke="#c8c8c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M423 28 h-3 v16 h20 v-16 h-3"/><path d="M430 36 V18"/><path d="M425 23 l5 -5 l5 5"/>
+        </g>
+        <!-- » -->
+        <g fill="none" stroke="#c8c8c8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M453 24 l8 9 l-8 9"/><path d="M463 24 l8 9 l-8 9"/>
+        </g>
+        <!-- scrubber glow + playhead -->
+        <rect x="140" y="80" width="240" height="14" rx="7" fill="#ffffff" opacity=".75" filter="url(#scrubBlur)"/>
+        <circle cx="90" cy="84" r="7" fill="#ffffff"/>
+      </svg>
+    </div>
+    <div class="rim"></div>
+  </div>
+
+  <!-- «After» label -->
+  <div id="lblAfter" class="label">After</div>
+
+  <!-- dock -->
+  <div id="dock">
+    <div id="icAe" class="icon adobe" style="left:64px">Ae</div>
+    <div id="icPr" class="icon adobe" style="left:168px">Pr</div>
+    <div id="divider"></div>
+    <div id="icIG" class="icon" style="left:289px">
+      <svg width="85" height="85" viewBox="0 0 85 85"><g fill="none" stroke="#fff" stroke-width="6.5">
+        <rect x="17" y="17" width="51" height="51" rx="15"/><circle cx="42.5" cy="42.5" r="12.5"/></g>
+        <circle cx="57.5" cy="27.5" r="4" fill="#fff"/></svg>
+    </div>
+    <div id="icYT" class="icon" style="left:389px">
+      <svg width="85" height="85" viewBox="0 0 85 85"><rect x="12" y="20.5" width="61" height="44" rx="12" fill="#ff0000"/>
+        <path d="M36 32 L54 42.5 L36 53 Z" fill="#fff"/></svg>
+    </div>
+    <div id="icTT" class="icon" style="left:490px">
+      <svg width="85" height="85" viewBox="-0.7 0.75 26 22.5" preserveAspectRatio="none"><path fill="#fff" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+    </div>
+    <div class="dot" style="left:102.5px"></div>
+    <div class="dot" style="left:206.5px"></div>
+    <div class="dot" style="left:327.5px"></div>
+    <div class="dot" style="left:428.5px"></div>
+    <div class="dot" style="left:529.5px"></div>
+  </div>
+</div>
+
+<script>
+  // deterministic stars (seeded LCG), static
+  (function () {
+    let s = 20261120;
+    const r = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
+    const g = document.getElementById('stars');
+    let html = '';
+    for (let i = 0; i < 280; i++) {
+      const x = r() * 1080, y = r() * 620, rad = 0.5 + r() * 0.8, o = 0.2 + r() * 0.6;
+      html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(2)}" opacity="${o.toFixed(2)}"/>`;
+    }
+    g.innerHTML = html;
+    // leafy bush at the pole base: small rotated leaves, dark teal → lit green
+    let b = '';
+    for (let i = 0; i < 110; i++) {
+      const a = r() * Math.PI * 2, d = Math.sqrt(r());
+      const x = 222 + Math.cos(a) * 62 * d, y = 1555 + Math.sin(a) * 48 * d - (1 - d) * 10;
+      const c = ['#163f44', '#1d5550', '#2b6b5a', '#3b7f62'][Math.floor(r() * 4 * (0.6 + 0.4 * (1 - d)))] || '#163f44';
+      b += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(5 + r() * 5).toFixed(1)}" ry="${(2.5 + r() * 2).toFixed(1)}" fill="${c}" transform="rotate(${(r() * 180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+    }
+    document.getElementById('bush').innerHTML = b;
+    // trees on the left edge: dark leaf clusters with a few moonlit leaves
+    let t = '';
+    for (const [cx, cy, rx, ry, n] of [[45, 600, 80, 60, 90], [15, 700, 80, 70, 90], [60, 790, 60, 60, 70], [10, 880, 70, 80, 80]]) {
+      for (let i = 0; i < n; i++) {
+        const a = r() * Math.PI * 2, d = Math.sqrt(r());
+        const x = cx + Math.cos(a) * rx * d, y = cy + Math.sin(a) * ry * d;
+        const c = r() < 0.18 ? '#24598a' : (r() < 0.5 ? '#0b2236' : '#123a5e');
+        t += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(6 + r() * 7).toFixed(1)}" ry="${(3 + r() * 3).toFixed(1)}" fill="${c}" transform="rotate(${(r() * 180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+      }
+    }
+    document.getElementById('trees').innerHTML = t;
+    // weathered paint: dark speckles over the road markings
+    let sp = '';
+    for (let i = 0; i < 160; i++) {
+      const x = 320 + r() * 700, y = 1760 + r() * 160;
+      sp += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.8 + r() * 2.4).toFixed(1)}"/>`;
+    }
+    document.getElementById('speckle').innerHTML = sp;
+  })();
+
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  // QuickTime HUD: holds 0-0.60 s, linear fade to 0 at 0.73 s
+  tl.to('#hud', { opacity: 0, duration: 0.13, ease: 'none' }, 0.60);
+  tl.set('#hud', { opacity: 0 }, 5.99);
+  window.__timelines.main = tl;
+</script>
+</body>
+</html>

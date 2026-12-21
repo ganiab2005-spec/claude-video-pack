@@ -1,0 +1,15 @@
+{
+ "about": "Violet Checklist house look (from @eightsenses.media Dft6AK0N68F, variant B, measured Nov 2026). No grade stored yet: the first approved reel sets it (house_look.py measure).",
+ "type": {
+  "card_title": "Inter Regular ~44 px #2A2340 + one Playfair Display Italic word",
+  "pill": "Inter Medium ~32 px #2A2340 on #F4EFE6, radius 30",
+  "caption": "Inter Regular ~78 px #FFFFFF + key word Playfair Display Bold Italic ~96 px #FFFFFF"
+ },
+ "accent_palette": { "ground": "#170D2F", "ground2": "#1E1037", "ribbon_hi": "#C090F0", "ribbon": "#6E4BD8", "glass": "#EEE9F6", "pill": "#F4EFE6" },
+ "motion": { "enter": "blur 12 px -> 0 + y 24 -> 0, 0.2 s, power3.out", "cuts": "vertical light-streak smear, whip-smear, RGB glitch" },
+ "insert_frame": ["glass cards radius 22-30 at 85 % behind the head", "thumbnail grid for B-roll"],
+ "vary_per_reel": ["S1 card", "S2 props", "S3 page", "S4 hook", "S5 transition", "S6 B-roll moment", "the words"],
+ "tolerance": { "L": 8.0, "wb_b": 5.0, "wb_a": 4.0, "sat": [0.85, 1.15], "contrast": [0.85, 1.15] },
+ "grade_rule": "none on the face: only the background is darkened and tinted violet",
+ "components_rule": "the house look is the ground, ribbon, glass, type and pill; cards, props, pages and transitions are NEW every reel (scripts/components.py)"
+}

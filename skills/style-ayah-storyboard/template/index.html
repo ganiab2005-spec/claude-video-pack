@@ -1,0 +1,348 @@
+<!doctype html>
+<!-- ayah-storyboard: illustrated ayah storyboard (cloned 1:1 from quran_simplified_ Ddra0c-p4Aq).
+     Header (surah + meta + progress dashes) / flat vector scene panel / ayah band (Arabic word by word + translation).
+     Content lives in content.json; `python3 fill.py` copies it into the CONTENT block below, sets the duration and
+     writes the <audio> tags. Do not edit between the FILL markers by hand. -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>ayah-storyboard</title>
+<style id="fonts">/*FILL:FONTS*//*/FILL:FONTS*/</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; background: #141211; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #141211; }
+  #header { position: absolute; left: 0; top: 0; width: 1080px; height: 300px; }
+  #sname { position: absolute; left: 0; width: 1080px; top: 97px; text-align: center; direction: rtl;
+    font: 700 59px/1.6 Amiri, serif; color: #F2EEE0; }
+  #meta { position: absolute; left: 0; width: 1080px; top: 224px; text-align: center;
+    font: 500 22px/1.2 Inter, sans-serif; color: #89867E; letter-spacing: 0; white-space: nowrap; }
+  #meta .dot { margin: 0 12px; }
+  #dashes { position: absolute; top: 270px; left: 0; width: 1080px; height: 4px; }
+  .dash { position: absolute; top: 0; width: 24px; height: 4px; background: #363430; }
+  .dash .on { position: absolute; inset: 0; background: #EBAE48; opacity: 0; }
+  #panel { position: absolute; left: 0; top: 300px; width: 1080px; height: 1090px; overflow: hidden; background: #182045; }
+  .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1090px; }
+  .scene svg { position: absolute; left: 0; top: 0; }
+  .wipe { position: absolute; left: 0; top: 0; width: 1130px; height: 1090px; overflow: hidden; }
+  .wipe .inner { position: absolute; left: 0; top: 0; width: 1080px; height: 1090px; }
+  .wipe .edge { position: absolute; left: 0; top: 0; }
+  .note { position: absolute; font-family: Caveat, cursive; font-weight: 700; white-space: pre; line-height: 1.15; }
+  .note span { opacity: 0; }
+  #pedge { position: absolute; left: 0; top: 1385px; }
+  .ayah { position: absolute; left: 0; top: 1390px; width: 1080px; height: 530px; }
+  .ayah { display: flex; flex-direction: column; align-items: center; }
+  .ayah .ar { width: 980px; text-align: center; direction: rtl;
+    font-family: Amiri, serif; font-weight: 700; color: #F2EEE1; }
+  .ayah .ar span, .ayah .tr span { opacity: 0; }
+  .ayah .tr { width: 900px; text-align: center;
+    font-family: Inter, sans-serif; font-weight: 500; color: #E2DED3; }
+  .src { position: absolute; left: 90px; width: 900px; text-align: center; font: 500 24px/1.5 Inter, sans-serif; color: #89867E; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="11.5" data-fps="30">
+  <div id="header"><div id="sname"></div><div id="meta"></div><div id="dashes"></div></div>
+  <div id="panel"></div>
+  <svg id="pedge" width="1080" height="10" viewBox="0 0 1080 10"></svg>
+  <div id="band"></div>
+  <!--FILL:AUDIO-->
+  <!--/FILL:AUDIO-->
+</div>
+<script id="content">
+/*FILL:CONTENT*/window.CONTENT = {};/*/FILL:CONTENT*/
+</script>
+<script>
+const C = window.CONTENT;
+const NS = "http://www.w3.org/2000/svg";
+const W = 1080, PH = 1090, DUR = C.duration;
+const tl = gsap.timeline({ paused: true });
+const $ = (id) => document.getElementById(id);
+const el = (tag, attrs = {}, parent = null, ns = false) => {
+  const e = ns ? document.createElementNS(NS, tag) : document.createElement(tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const svg = (tag, attrs, parent) => el(tag, attrs, parent, true);
+let uid = 0; const nid = (p) => p + (uid++);
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// slightly wobbly polyline -> path (hand-drawn line art)
+function wob(pts, seed, amp = 1.2, step = 26) {
+  const r = rng(seed); let d = "";
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x0, y0] = pts[i], [x1, y1] = pts[i + 1]; const L = Math.hypot(x1 - x0, y1 - y0); const n = Math.max(1, Math.round(L / step));
+    for (let k = (i ? 1 : 0); k <= n; k++) { const t = k / n; const j = (k === 0 || k === n) ? 0 : (r() - .5) * 2 * amp;
+      const nx = -(y1 - y0) / L, ny = (x1 - x0) / L;
+      d += (d ? "L" : "M") + (x0 + (x1 - x0) * t + nx * j).toFixed(1) + " " + (y0 + (y1 - y0) * t + ny * j).toFixed(1); }
+  }
+  return d;
+}
+
+// ---------- header ----------
+$("sname").textContent = C.header.arabic;
+$("meta").innerHTML = C.header.meta.map(s => `<span>${s}</span>`).join('<span class="dot">·</span>');
+const nd = C.header.dashes, dx0 = 540 - (nd * 34 - 10) / 2;
+const dashOn = [];
+for (let i = 0; i < nd; i++) { const d = el("div", { class: "dash", id: "dash" + i, style: `left:${dx0 + 34 * i}px` }, $("dashes"));
+  dashOn.push(el("div", { class: "on", id: "dashon" + i }, d)); }
+function setProgress(n, t) { dashOn.forEach((d, i) => tl.set(d, { opacity: i < n ? 1 : 0 }, t)); }
+
+// panel bottom hand line
+svg("path", { d: wob([[0, 4], [1080, 4]], 7, 0.9, 40), fill: "none", stroke: "rgba(200,208,245,.55)", "stroke-width": 2 }, $("pedge"));
+svg("rect", { x: 0, y: 5, width: 1080, height: 3, fill: "#0F1419" }, $("pedge"));
+
+// ---------- shared scene kit ----------
+function defs(s) { return svg("defs", {}, s); }
+function stars(s, seed, n = 80, col = "#C8D0F5", area = [0, 0, 1080, 1090]) {
+  const r = rng(seed); const g = svg("g", {}, s);
+  for (let i = 0; i < n; i++) {
+    const x = area[0] + r() * (area[2] - area[0]), y = area[1] + r() * (area[3] - area[1]), o = (0.3 + r() * 0.5).toFixed(2);
+    if (r() < 0.6) { const h = 4 + r() * 3; svg("path", { d: `M${x - h} ${y}H${x + h}M${x} ${y - h}V${y + h}`, stroke: col, "stroke-width": 1.4, opacity: o }, g); }
+    else svg("circle", { cx: x, cy: y, r: 1 + r() * 1.2, fill: col, opacity: o }, g);
+  }
+  return g;
+}
+function hatch(d, id, col = "rgba(200,210,255,.07)", pitch = 7) {
+  const p = svg("pattern", { id, width: pitch, height: pitch, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, d);
+  svg("line", { x1: 0, y1: 0, x2: 0, y2: pitch, stroke: col, "stroke-width": 2 }, p);
+}
+function radial(d, id, col, a0 = .4) {
+  const g = svg("radialGradient", { id }, d);
+  svg("stop", { offset: "0", "stop-color": col, "stop-opacity": a0 }, g);
+  svg("stop", { offset: ".45", "stop-color": col, "stop-opacity": a0 * .45 }, g);
+  svg("stop", { offset: "1", "stop-color": col, "stop-opacity": 0 }, g);
+}
+const LINE = "#D3DBFF";
+
+// notes: hand-written lines that type on letter by letter
+function note(host, n) {
+  const d = el("div", { class: "note", id: nid("note") }, host);
+  const size = n.size || 44;
+  d.style.cssText = `font-size:${size}px;color:${n.color || "#FBE3A5"};left:${(n.x ?? 540) - 500}px;width:1000px;top:${(n.y ?? 135) - size * 0.82}px;text-align:center`;
+  if (n.font === "sans") { d.style.fontFamily = "Inter, sans-serif"; d.style.fontWeight = 500; }
+  const lines = Array.isArray(n.text) ? n.text : [n.text];
+  const cols = n.colors || [];
+  let k = 0; const cps = n.cps || 45;
+  lines.forEach((ln, li) => {
+    const row = el("div", {}, d); if (cols[li]) row.style.color = cols[li];
+    if (n.lineGap && li) row.style.marginTop = n.lineGap + "px";
+    [...ln].forEach(ch => { const s = el("span", {}, row); s.textContent = ch;
+      tl.to(s, { opacity: 1, duration: 0.05, ease: "none" }, n.t + (k++) / cps); });
+  });
+  if (n.out != null) tl.to(d, { opacity: 0, duration: 0.3, ease: "none" }, n.out);
+  return d;
+}
+
+// ---------- scene: mountain + light beam onto a cave ----------
+function sceneMountain(s, P, root, seed) {
+  const sky = P.sky || "#182045";
+  const D = defs(s); const hid = nid("h"), bid = nid("b"), gid = nid("g"), cid = nid("c");
+  hatch(D, hid, "rgba(200,210,255,.10)"); radial(D, gid, "#FCD470", .6);
+  const bg = svg("linearGradient", { id: bid, x1: 0, y1: 0, x2: 0, y2: 1 }, D);
+  svg("stop", { offset: "0", "stop-color": "#E8C46E", "stop-opacity": .22 }, bg);
+  svg("stop", { offset: "1", "stop-color": "#E8C46E", "stop-opacity": .86 }, bg);
+  svg("rect", { width: 1080, height: 1090, fill: sky }, s);
+  svg("rect", { width: 1080, height: 24, fill: "#171E41" }, s);
+  stars(s, seed, P.stars ?? 90);
+  // beam (revealed top -> down by a clip rect)
+  const cx = P.cx ?? 540, peakY = P.peakY ?? 560;
+  const clip = svg("clipPath", { id: cid }, D); const cr = svg("rect", { x: 0, y: 0, width: 1080, height: 0 }, clip);
+  const beam = svg("g", { "clip-path": `url(#${cid})` }, s);
+  const bt = [cx - 43, cx + 43], bb = [cx - 95, cx + 97], by = peakY + 20;
+  svg("path", { d: `M${bt[0]} 0L${bt[1]} 0L${bb[1]} ${by}L${bb[0]} ${by}Z`, fill: `url(#${bid})` }, beam);
+  for (let i = 1; i < 15; i++) { const f = i / 15; svg("line", { x1: bt[0] + (bt[1] - bt[0]) * f, y1: 0, x2: bb[0] + (bb[1] - bb[0]) * f, y2: by,
+    stroke: "rgba(255,232,170,.33)", "stroke-width": 1.2 }, beam); }
+  // halo behind the mountain line
+  const halo = svg("circle", { cx, cy: (P.caveY ?? 639) + 10, r: 165, fill: `url(#${gid})`, opacity: 0 }, s);
+  // big hatched mountain
+  const M = (P.mountain || [[0, 848], [175, 760], [300, 690], [430, 595], [520, 560], [600, 588], [760, 680], [880, 757], [1080, 832]]);
+  const mp = wob(M, seed + 1, 1.0);
+  svg("path", { d: mp + `L1080 1090L0 1090Z`, fill: "#20294C" }, s);
+  svg("path", { d: mp + `L1080 1090L0 1090Z`, fill: `url(#${hid})` }, s);
+  // re-draw halo on top of the mountain fill (soft light on the slope)
+  const halo2 = svg("circle", { cx, cy: (P.caveY ?? 639) + 10, r: 165, fill: `url(#${gid})`, opacity: 0 }, s);
+  const R = P.ridge || [[0, 936], [120, 905], [260, 878], [400, 910], [520, 928], [660, 905], [800, 888], [960, 925], [1080, 947]];
+  const rp = wob(R, seed + 2, 1.0);
+  svg("path", { d: rp + `L1080 1090L0 1090Z`, fill: "#1C254A" }, s);
+  svg("path", { d: mp, fill: "none", stroke: LINE, "stroke-width": 3, "stroke-linejoin": "round" }, s);
+  svg("path", { d: rp, fill: "none", stroke: LINE, "stroke-width": 2.5, "stroke-linejoin": "round" }, s);
+  // cave
+  const cy = P.caveY ?? 639;
+  svg("ellipse", { cx, cy, rx: 34, ry: 25, fill: "#0F132C", stroke: LINE, "stroke-width": 2 }, s);
+  const lit = svg("ellipse", { cx, cy, rx: 34, ry: 25, fill: "#FCD470", opacity: 0 }, s);
+  const b = P.beam || {};
+  if (b.t != null) {
+    tl.fromTo(cr, { attr: { height: 0 } }, { attr: { height: by + 2 }, duration: b.dur || 1.1, ease: "power1.inOut" }, root + b.t);
+    const ct = root + (b.caveT ?? b.t + 1.15);
+    tl.to(lit, { opacity: 1, duration: 0.8, ease: "sine.out" }, ct);
+    tl.to([halo, halo2], { opacity: 1, duration: 1.1, ease: "power1.out" }, ct);
+  } else { cr.setAttribute("height", by + 2); lit.setAttribute("opacity", 1); halo.setAttribute("opacity", 1); halo2.setAttribute("opacity", 1); }
+}
+
+// ---------- scene: string of lanterns (numbered), some light up ----------
+function lantern(g, x, y, sc, D, gid) {
+  const L = svg("g", { transform: `translate(${x} ${y}) scale(${sc})` }, g);
+  const halo = svg("circle", { cx: 0, cy: 45, r: 82, fill: `url(#${gid})`, opacity: 0 }, L);
+  const O = "#2A2420", G = "#E0A840";
+  const body = svg("g", {}, L);
+  svg("circle", { cx: 0, cy: -2, r: 2.6, fill: "none", stroke: O, "stroke-width": 1.6 }, body);
+  svg("path", { d: "M0 1Q9 11 19 19L-19 19Q-9 11 0 1Z", fill: G, stroke: O, "stroke-width": 2.2, "stroke-linejoin": "round" }, body);
+  for (let i = -12; i <= 12; i += 5) svg("line", { x1: i - 2, y1: 10, x2: i + 2, y2: 18, stroke: "rgba(42,36,32,.45)", "stroke-width": 1 }, body);
+  svg("rect", { x: -21, y: 19, width: 42, height: 6, rx: 2, fill: G, stroke: O, "stroke-width": 2.2 }, body);
+  const BODY = "M-16 25Q-19 47 -16 69L16 69Q19 47 16 25Z";
+  svg("path", { d: BODY, fill: "#4A5590", stroke: O, "stroke-width": 2.2 }, body);
+  const glass = svg("path", { d: BODY, fill: "#E9C47A", opacity: 0 }, body);
+  svg("path", { d: "M-5.5 69V35Q-5.5 29 0 28Q5.5 29 5.5 35V69M-17 36Q-11 28 -5.5 35M17 36Q11 28 5.5 35", fill: "none", stroke: O, "stroke-width": 1.7 }, body);
+  svg("circle", { cx: 0, cy: 48, r: 4.2, fill: G, stroke: O, "stroke-width": 1.6 }, body);
+  svg("rect", { x: -20, y: 69, width: 40, height: 6, rx: 2, fill: G, stroke: O, "stroke-width": 2.2 }, body);
+  svg("path", { d: "M-12 75L12 75L5 83L-5 83Z", fill: G, stroke: O, "stroke-width": 1.8, "stroke-linejoin": "round" }, body);
+  svg("circle", { cx: 0, cy: 86, r: 2.6, fill: G, stroke: O, "stroke-width": 1.4 }, body);
+  return { L, halo, glass };
+}
+function sceneLanterns(s, P, root, seed) {
+  const D = defs(s); const gid = nid("lg"); radial(D, gid, "#FCD470", .6);
+  svg("rect", { width: 1080, height: 1090, fill: P.sky || "#222A51" }, s);
+  stars(s, seed, P.stars ?? 70);
+  if (P.moon !== false) { const m = P.moon || { x: 868, y: 120 };
+    svg("circle", { cx: m.x, cy: m.y, r: m.r || 31, fill: "#EFD082" }, s);
+    svg("circle", { cx: m.x + (m.r || 31) * 0.52, cy: m.y - (m.r || 31) * 0.18, r: (m.r || 31) * 0.86, fill: P.sky || "#222A51" }, s); }
+  const n = P.count || 10, sc = P.scale || 1, sy = P.stringY ?? 260, sag = P.sag ?? 204;
+  const x0 = P.x0 ?? 86, x1 = P.x1 ?? 978, hang = P.hang ?? 54;
+  const yAt = (x) => { const t = (x - 30) / 1020; return sy + 2 * t * (1 - t) * sag; };
+  const str = svg("path", { d: `M30 ${sy}Q540 ${sy + sag} 1050 ${sy}`, fill: "none", stroke: "#C8D0F5", "stroke-width": 2.5, "stroke-linecap": "round" }, s);
+  const len = 1080; str.setAttribute("stroke-dasharray", len); str.setAttribute("stroke-dashoffset", 0);
+  const items = []; const hangG = svg("g", {}, s); const lg = svg("g", {}, s);
+  for (let i = 0; i < n; i++) {
+    const x = n === 1 ? 540 : x0 + (x1 - x0) * i / (n - 1), ys = yAt(x), yc = ys + hang * sc;
+    svg("line", { x1: x, y1: ys, x2: x, y2: yc + 1, stroke: "#2A2420", "stroke-width": 1.6 }, hangG);
+    const lt = lantern(lg, x, yc, sc, D, gid);
+    const lab = P.labels ? P.labels[i] : null;
+    let le = null;
+    if (lab != null) { const odd = P.labelHi ? P.labelHi.includes(i) : false;
+      le = el("div", { class: "note" }, s.parentNode);
+      const fs = (P.labelSize || 32);
+      le.style.cssText = `font-size:${fs}px;left:${x - 150}px;width:300px;text-align:center;top:${yc + (P.labelDy ?? 92) * sc}px;color:${odd ? "#F1E2C5" : "#8B92BE"};opacity:${P.labelsIn ? 0 : 1}`;
+      le.textContent = lab; }
+    items.push({ ...lt, le });
+  }
+  const T = P.in;  // string draws on, lanterns fade in one by one
+  if (T != null) {
+    tl.fromTo(str, { attr: { "stroke-dashoffset": len } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power1.out" }, root + T);
+    items.forEach((it, i) => { tl.fromTo(it.L, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.out" }, root + T + 0.03 + (P.stagger ?? 0.07) * i);
+      if (it.le) tl.fromTo(it.le, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.out" }, root + T + 0.03 + (P.stagger ?? 0.07) * i); });
+  }
+  (P.lights || []).forEach(({ i, t, label }) => {
+    const it = items[i]; const a = root + t;
+    tl.to([it.glass, it.halo], { opacity: 1, duration: 0.35, ease: "sine.out" }, a);
+    if (it.le && P.labelLit) tl.to(it.le, { color: "#F1E2C5", duration: 0.35 }, a);
+    const reps = Math.max(0, Math.floor((DUR - a - 0.35) / 0.85) - 1);
+    if (reps > 0) tl.to([it.halo, it.glass], { opacity: 0.55, duration: 0.85, ease: "sine.inOut", yoyo: true, repeat: reps }, a + 0.35);
+  });
+}
+
+// ---------- scene: horizon (sun moves over the sea) ----------
+function sceneHorizon(s, P, root, seed) {
+  const D = defs(s); const sg = nid("sk"), hg = nid("hg");
+  const g = svg("linearGradient", { id: sg, x1: 0, y1: 0, x2: 0, y2: 1 }, D);
+  (P.skyStops || [["0", "#1E2550"], [".55", "#3B3F6E"], ["1", "#E7A57C"]]).forEach(([o, c]) => svg("stop", { offset: o, "stop-color": c }, g));
+  radial(D, hg, "#F6CF7A", .55);
+  const hz = P.horizonY ?? 760;
+  svg("rect", { width: 1080, height: hz, fill: `url(#${sg})` }, s);
+  stars(s, seed, P.stars ?? 40, "#C8D0F5", [0, 0, 1080, hz * 0.5]);
+  const sun = svg("g", {}, s);
+  svg("circle", { cx: 540, cy: 0, r: 230, fill: `url(#${hg})` }, sun);
+  svg("circle", { cx: 540, cy: 0, r: 70, fill: "#F6CF7A" }, sun);
+  // sea
+  svg("rect", { y: hz, width: 1080, height: 1090 - hz, fill: P.sea || "#2B3363" }, s);
+  const r = rng(seed + 5); const waves = svg("g", {}, s);
+  for (let i = 0; i < 26; i++) { const y = hz + 20 + r() * (1060 - hz), x = r() * 1000, w = 30 + r() * 90;
+    svg("line", { x1: x, y1: y, x2: x + w, y2: y, stroke: "#C8D0F5", "stroke-width": 1.6, opacity: (0.18 + r() * .25).toFixed(2), "stroke-linecap": "round" }, waves); }
+  const refl = svg("g", {}, s);
+  for (let i = 0; i < 9; i++) { const y = hz + 24 + i * 30, w = 120 - i * 9;
+    svg("rect", { x: 540 - w / 2, y, width: w, height: 6, rx: 3, fill: "#F6CF7A", opacity: (0.7 - i * 0.06).toFixed(2) }, refl); }
+  // horizon line + far hills
+  svg("path", { d: wob([[0, hz], [1080, hz]], seed + 3, 0.8, 40), fill: "none", stroke: LINE, "stroke-width": 2.5 }, s);
+  const sunFrom = P.sunFrom ?? hz - 330, sunTo = P.sunTo ?? hz - 80;
+  const clipId = nid("hc"); const cp = svg("clipPath", { id: clipId }, D); svg("rect", { width: 1080, height: hz }, cp);
+  sun.setAttribute("clip-path", `url(#${clipId})`);
+  const sunInner = svg("g", {}, sun); while (sun.firstChild !== sunInner) sunInner.appendChild(sun.firstChild);
+  gsap.set(sunInner, { y: sunFrom });
+  tl.fromTo(sunInner, { y: sunFrom }, { y: sunTo, duration: P.sunDur || 6, ease: "none" }, root + (P.sunT || 0));
+  tl.fromTo(refl, { opacity: 1 }, { opacity: 0.55, duration: P.sunDur || 6, ease: "none" }, root + (P.sunT || 0));
+}
+
+// ---------- scene: dot grid (fills, then optionally fades out = time spent) ----------
+function sceneDots(s, P, root, seed) {
+  const D = defs(s); const pid = nid("pp");
+  svg("rect", { width: 1080, height: 1090, fill: P.paper || "#F4ECDA" }, s);
+  const p = svg("pattern", { id: pid, width: 46, height: 46, patternUnits: "userSpaceOnUse", patternTransform: "rotate(-35)" }, D);
+  svg("rect", { width: 23, height: 46, fill: "rgba(214,196,160,.18)" }, p);
+  svg("rect", { width: 1080, height: 1090, fill: `url(#${pid})` }, s);
+  const cols = P.cols || 40, rows = P.rows || 25, gx = P.gap || 12, X0 = P.x || (540 - (cols - 1) * gx / 2), Y0 = P.y || 300;
+  const g = svg("g", {}, s); const rowsEl = [];
+  for (let r = 0; r < rows; r++) { const rg = svg("g", {}, g); rowsEl.push(rg);
+    for (let c = 0; c < cols; c++) svg("circle", { cx: X0 + c * gx, cy: Y0 + r * gx, r: P.dot || 2.4, fill: "#3A3530" }, rg); }
+  if (P.fillT != null) rowsEl.forEach((rg, r) => tl.fromTo(rg, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, root + P.fillT + r * (P.fillDur || 1.5) / rows));
+  if (P.drainT != null) rowsEl.slice().reverse().forEach((rg, r) => tl.to(rg, { opacity: 0.12, duration: 0.2, ease: "none" }, root + P.drainT + r * (P.drainDur || 2.5) / rows));
+}
+
+const SCENES = { mountain: sceneMountain, lanterns: sceneLanterns, horizon: sceneHorizon, dots: sceneDots };
+
+// ---------- build scenes + wipes ----------
+function waveEdge(seed) { // right edge of the wipe mask: vertical sine, 1.5 periods, amp 20
+  let d = "M0 0L1106 0"; const ph = (seed % 7) * 0.6;
+  for (let y = 0; y <= 1090; y += 10) d += `L${(1106 + 20 * Math.sin(2 * Math.PI * 1.5 * y / 1090 + ph)).toFixed(1)} ${y}`;
+  return d + "L0 1090Z";
+}
+C.scenes.forEach((sc, k) => {
+  const root = sc.start || 0;
+  let host;
+  if (k === 0) host = el("div", { class: "scene", id: "scene" + k }, $("panel"));
+  else {
+    const w = el("div", { class: "wipe", id: "wipe" + k }, $("panel"));
+    const edge = waveEdge(k * 3 + 1);
+    const m = `url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='1130' height='1090'><path d='${edge}' fill='black'/></svg>`)}")`;
+    w.style.webkitMaskImage = m; w.style.maskImage = m; w.style.webkitMaskSize = "1130px 1090px"; w.style.maskSize = "1130px 1090px";
+    host = el("div", { class: "inner scene", id: "scene" + k }, w);
+    const es = svg("svg", { class: "edge", width: 1130, height: 1090 }, w);
+    svg("path", { d: edge.replace(/^M0 0L1106 0/, "M1106 0").replace(/L0 1090Z$/, ""), fill: "none", stroke: "rgba(8,10,28,.4)", "stroke-width": 5, transform: "translate(-2 0)" }, es);
+    const wt = sc.wipe ?? root, wd = sc.wipeDur || 0.32;
+    tl.fromTo(w, { x: -1130 }, { x: 0, duration: wd, ease: "none" }, wt);
+    tl.fromTo(host, { x: 1130 }, { x: 0, duration: wd, ease: "none" }, wt);
+  }
+  const s = svg("svg", { width: 1080, height: 1090, viewBox: "0 0 1080 1090" }, host);
+  SCENES[sc.type](s, sc, root, 11 + k * 17);
+  (sc.notes || []).forEach(n => note(host, { ...n, t: root + n.t, out: n.out != null ? root + n.out : null }));
+});
+
+// ---------- ayahs ----------
+C.ayahs.forEach((a, k) => {
+  const box = el("div", { class: "ayah", id: "ayah" + k }, $("band"));
+  const ar = el("div", { class: "ar" }, box);
+  const fs = a.arSize || C.arSize || 72;
+  ar.style.fontSize = fs + "px"; ar.style.lineHeight = (a.arLine || 1.55) + "";
+  ar.style.marginTop = (a.arTop ?? C.arTop ?? 18) + "px";
+  a.words.forEach((w, i) => { const s = el("span", {}, ar); s.textContent = w.ar; if (i < a.words.length - 1) ar.appendChild(document.createTextNode(" "));
+    if (w.t <= 0) s.style.opacity = 1; else tl.to(s, { opacity: 1, duration: 0.27, ease: "sine.out" }, w.t); });
+  if (a.tr) {
+    const tr = el("div", { class: "tr" }, box); const ts = a.trSize || C.trSize || 33;
+    tr.style.fontSize = ts + "px"; tr.style.lineHeight = Math.round(ts * 1.45) + "px";
+    tr.style.marginTop = (a.trGap ?? C.trGap ?? -6) + "px";
+    a.tr.split(" ").forEach((w, i, arr) => { const s = el("span", {}, tr); s.textContent = w; if (i < arr.length - 1) tr.appendChild(document.createTextNode(" "));
+      tl.to(s, { opacity: 1, duration: 0.3, ease: "sine.out" }, a.trT + i * (a.trStagger || 0.08)); });
+  }
+  if (a.src) { const sEl = el("div", { class: "src" }, box); sEl.innerHTML = a.src; sEl.style.top = (a.srcTop ?? 300) + "px";
+    tl.to(sEl, { opacity: 1, duration: 0.4, ease: "sine.out" }, a.srcT ?? a.trT + 1); }
+  if (a.dash != null) setProgress(a.dash, a.dashT ?? Math.max(0, a.words[0].t - 0.17));
+  if (a.out != null) tl.to(box, { opacity: 0, duration: 0.37, ease: "none" }, a.out);
+});
+if (C.dash0 != null) setProgress(C.dash0, 0);
+tl.set({}, {}, DUR);
+window.__timelines = window.__timelines || {};
+window.__timelines.main = tl;
+</script>
+</body>
+</html>

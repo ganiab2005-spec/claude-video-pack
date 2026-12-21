@@ -1,0 +1,509 @@
+<!doctype html>
+<!-- Blueprint line-art story (clone of DfMg2YyzgTb). One engine, driven by content.json in this folder.
+     Every number comes from ../spec.md (measured on the reference). Edit content.json, not this file. -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>Blueprint story</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+/* fonts: Google Fonts files shipped in assets/fonts (Kazakh: Manrope lacks ә ғ қ ң ұ -> falls back to KzSans = Inter) */
+@font-face { font-family: 'Amiri'; font-style: normal; font-weight: 400; font-display: block; src: url('assets/fonts/Amiri-400-arabic.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: 'Amiri'; font-style: normal; font-weight: 400; font-display: block; src: url('assets/fonts/Amiri-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Amiri'; font-style: normal; font-weight: 400; font-display: block; src: url('assets/fonts/Amiri-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Amiri'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/Amiri-700-arabic.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: 'Amiri'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/Amiri-700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Amiri'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/Amiri-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 900; font-display: block; src: url('assets/fonts/InterTight-900-cyrillic-ext.woff2') format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 900; font-display: block; src: url('assets/fonts/InterTight-900-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 900; font-display: block; src: url('assets/fonts/InterTight-900-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 900; font-display: block; src: url('assets/fonts/InterTight-900-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/Manrope-500-cyrillic-ext.woff2') format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/Manrope-500-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/Manrope-500-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/Manrope-500-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/Manrope-600-cyrillic-ext.woff2') format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/Manrope-600-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/Manrope-600-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/Manrope-600-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/Manrope-700-cyrillic-ext.woff2') format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/Manrope-700-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/Manrope-700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/Manrope-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 800; font-display: block; src: url('assets/fonts/Manrope-800-cyrillic-ext.woff2') format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 800; font-display: block; src: url('assets/fonts/Manrope-800-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 800; font-display: block; src: url('assets/fonts/Manrope-800-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 800; font-display: block; src: url('assets/fonts/Manrope-800-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Pangolin'; font-style: normal; font-weight: 400; font-display: block; src: url('assets/fonts/Pangolin-400-cyrillic-ext.woff2') format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Pangolin'; font-style: normal; font-weight: 400; font-display: block; src: url('assets/fonts/Pangolin-400-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Pangolin'; font-style: normal; font-weight: 400; font-display: block; src: url('assets/fonts/Pangolin-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Pangolin'; font-style: normal; font-weight: 400; font-display: block; src: url('assets/fonts/Pangolin-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Shantell Sans'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/ShantellSans-700-cyrillic-ext.woff2') format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Shantell Sans'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/ShantellSans-700-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Shantell Sans'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/ShantellSans-700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Shantell Sans'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/ShantellSans-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Shantell Sans'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/ShantellSans-500-cyrillic-ext.woff2') format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Shantell Sans'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/ShantellSans-500-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Shantell Sans'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/ShantellSans-500-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Shantell Sans'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/ShantellSans-500-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Inter (Cyrillic) as 'KzSans': fallback for the Kazakh letters Manrope lacks (ә ғ қ ң ұ) */
+@font-face { font-family: 'KzSans'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/KzSans-500-cyrillic-ext.woff2') format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'KzSans'; font-style: normal; font-weight: 500; font-display: block; src: url('assets/fonts/KzSans-500-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'KzSans'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/KzSans-600-cyrillic-ext.woff2') format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'KzSans'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/KzSans-600-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'KzSans'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/KzSans-700-cyrillic-ext.woff2') format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'KzSans'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/KzSans-700-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'KzSans'; font-style: normal; font-weight: 800; font-display: block; src: url('assets/fonts/KzSans-800-cyrillic-ext.woff2') format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'KzSans'; font-style: normal; font-weight: 800; font-display: block; src: url('assets/fonts/KzSans-800-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  html, body { margin: 0; background: #0b1a3a; overflow: hidden; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+           background: radial-gradient(ellipse 78% 62% at 50% 50%, #2858BB 0%, #2756B9 45%, #2350AE 70%, #1D469F 86%, #173D8B 100%); }
+  #grid { position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, transparent 98px, rgba(140,180,255,.36) 98px 100px, transparent 100px) 0 0/100px 100px,
+      linear-gradient(0deg, transparent 98px, rgba(140,180,255,.36) 98px 100px, transparent 100px) 0 0/100px 100px,
+      linear-gradient(90deg, transparent 19px, rgba(110,160,255,.17) 19px 20px) 0 0/20px 20px,
+      linear-gradient(0deg, transparent 19px, rgba(110,160,255,.17) 19px 20px) 0 0/20px 20px; }
+  svg.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  .sans { font-family: Manrope, KzSans, Amiri, sans-serif; }
+  /* logo */
+  #logo { position: absolute; left: 80px; top: 250px; height: 31px; display: flex; align-items: center; gap: 10px; color: #fff; }
+  #logo .bar { width: 2px; height: 28px; background: rgba(255,255,255,.85); }
+  #logo .word { font: 500 26px/31px Manrope, KzSans, Amiri, sans-serif; letter-spacing: -.01em; }
+  #logo .word b { font-weight: 800; }
+  /* karaoke caption */
+  .cap { position: absolute; left: 100px; width: 880px; top: 398px; text-align: center; opacity: 0;
+         font: 600 36px/50px Manrope, KzSans, Amiri, sans-serif; color: #749EE8; letter-spacing: -.005em; }
+  .cap .w { position: relative; }
+  .cap .w.first::before { content: ""; position: absolute; left: -28px; top: 4px; width: 6px; height: 40px; background: #F2CC4A; border-radius: 1px; }
+  /* frame label */
+  .flabel { position: absolute; left: 80px; top: 582px; font: 600 18px/24px Manrope, KzSans, Amiri, sans-serif; color: #CFEFFF; opacity: 0; white-space: nowrap; }
+  /* hook title */
+  .tgroup { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; transform-origin: 540px 1458px; }
+  .ttag { position: absolute; left: 69px; top: 1331px; font: 600 14px/18px Manrope, KzSans, Amiri, sans-serif; color: #CFEFFF; }
+  .tbox { position: absolute; left: 72px; top: 1353px; width: 937px; height: 210px; border: 2px solid #E5CD80; box-sizing: border-box; opacity: 0; }
+  .tbox i { position: absolute; width: 12px; height: 12px; background: #FDFBF2; border: 2px solid #E5CD80; box-sizing: border-box; }
+  .ttext { position: absolute; left: 60px; width: 960px; top: 1370px; text-align: center; }
+  .tline { display: block; width: fit-content; margin: 0 auto; font: 900 104px/97px "Inter Tight", sans-serif; letter-spacing: -.03em; text-transform: uppercase; white-space: nowrap;
+           background: linear-gradient(180deg, #F7F6F3 20%, #AFACA6 92%); -webkit-background-clip: text; background-clip: text; color: transparent;
+           filter: drop-shadow(0 4px 8px rgba(8,25,70,.35)); }
+  /* ayah block */
+  .ayah { position: absolute; left: 90px; width: 900px; text-align: center; opacity: 0; }
+  .ayah .ar { font: 400 44px/62px Amiri, serif; color: #E5FDFF; direction: rtl; }
+  .ayah .tr { font: 700 20px/28px Manrope, KzSans, Amiri, sans-serif; color: #fff; margin-top: 14px; }
+  .ayah .src { font: 700 15px/20px Manrope, KzSans, Amiri, sans-serif; color: #E1D49F; margin-top: 12px; }
+  /* status panel + title block */
+  #panel { position: absolute; left: 86px; top: 1639px; width: 441px; height: 151px; box-sizing: border-box; border: 2px solid #E0F4FD;
+           border-radius: 10px; background: #194399; opacity: 0; }
+  #panel .pt { position: absolute; left: 22px; top: 18px; font: 800 16px/22px Manrope, KzSans, Amiri, sans-serif; letter-spacing: .2em; color: #DDC964; white-space: nowrap; }
+  #panel .dot { position: absolute; left: 404px; top: 22px; width: 14px; height: 14px; border-radius: 50%; background: #F7CB6D;
+                box-shadow: 0 0 8px 4px rgba(252,208,115,.35); }
+  #panel .bars { position: absolute; left: 20px; top: 50px; width: 200px; height: 38px; }
+  #panel .b { position: absolute; bottom: 0; width: 22px; box-sizing: border-box; border: 1.5px solid #5D7BC1; }
+  #panel .b.done { border: 2px solid #E8E2BE; background: #80867C; }
+  #panel .sub { position: absolute; left: 0; width: 421px; top: 92px; text-align: center; font: 700 22px/28px Manrope, KzSans, Amiri, sans-serif; color: #CFE6FF; white-space: nowrap; }
+  #table { position: absolute; left: 559px; top: 1639px; width: 431px; height: 151px; }
+  #table .tb { position: absolute; inset: 0; box-sizing: border-box; border: 2px solid #E6FAFF; background: #194399; }
+  #table .tb i { position: absolute; left: 0; width: 100%; height: 2px; background: #E6FAFF; }
+  #table .row { position: absolute; left: 2px; width: 427px; height: 49px; }
+  #table .lab { position: absolute; left: 15px; top: 13px; font: 800 16px/22px Manrope, KzSans, Amiri, sans-serif; letter-spacing: .2em; color: #B0CCFC; }
+  #table .tb b { position: absolute; left: 149px; top: 0; width: 2px; height: 100%; background: #E6FAFF; }
+  #table .val { position: absolute; right: 14px; top: 4px; font: var(--handw) 28px/40px var(--hand); color: #E8F9FF; white-space: nowrap; opacity: 0; }
+  /* end card */
+  #endcard { position: absolute; left: 0; top: 860px; width: 1080px; text-align: center; color: #fff; opacity: 0; }
+  #endcard .ew { font: 500 64px/80px Manrope, KzSans, Amiri, sans-serif; letter-spacing: -.01em; }
+  #endcard .ew b { font-weight: 800; }
+  #endcard .et { font: 500 30px/40px Manrope, KzSans, Amiri, sans-serif; letter-spacing: .08em; color: #E8F6FE; margin-top: 10px; }
+  .art text { paint-order: stroke; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="11" data-fps="30">
+  <div id="grid"></div>
+  <svg class="layer" id="frame" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="doodles" viewBox="0 0 1080 1920"></svg>
+  <div id="logo"></div>
+  <svg class="layer art" id="art" viewBox="0 0 1080 1920">
+    <defs>
+      <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="10" height="10" fill="rgba(120,160,240,.10)"/>
+        <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(235,250,255,.20)" stroke-width="1.6"/>
+      </pattern>
+      <radialGradient id="glowW"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".35" stop-color="#cfe6ff" stop-opacity=".25"/><stop offset="1" stop-color="#cfe6ff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="glowY"><stop offset="0" stop-color="#FFF1C0" stop-opacity=".55"/><stop offset=".4" stop-color="#F3D288" stop-opacity=".22"/><stop offset="1" stop-color="#F3D288" stop-opacity="0"/></radialGradient>
+      <filter id="boil0" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <filter id="boil1" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <filter id="boil2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="17"/><feDisplacementMap in="SourceGraphic" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <filter id="boil3" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="31"/><feDisplacementMap in="SourceGraphic" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+    </defs>
+    <g id="boilg" filter="url(#boil0)"></g>
+  </svg>
+  <div id="titles"></div>
+  <div id="ayahs"></div>
+  <div id="caps"></div>
+  <div id="panel"><div class="pt"></div><div class="dot"></div><div class="bars"></div><div class="sub"></div></div>
+  <div id="table"></div>
+  <div id="endcard"></div>
+</div>
+
+<script>
+// ---------- content ----------
+const C = window.CONTENT || (() => { const x = new XMLHttpRequest(); x.open("GET", "content.json", false); x.send(); return JSON.parse(x.responseText); })();
+const stage = document.getElementById("stage");
+const DUR = C.duration;
+stage.setAttribute("data-duration", String(DUR));
+const NS = "http://www.w3.org/2000/svg";
+const COL = Object.assign({ line: "#DBFDFF", yellow: "#F3D288", gold: "#F2CC4A", pink: "#FEB2A0", cyan: "#B7E8FF", white: "#FFFFFF", soft: "#CFEFFF", caps: "#9DB9EE" }, C.colors || {});
+const col = c => COL[c] || c || COL.line;
+const HAND = C.hand || "'Shantell Sans', cursive", HANDW = C.handWeight || (C.hand ? 400 : 500);
+stage.style.setProperty("--hand", HAND); stage.style.setProperty("--handw", HANDW);
+const SPEED = C.drawSpeed || 1200;           // px of line per second (measured 1150-1250)
+const tl = gsap.timeline({ paused: true });
+
+// seeded random (no Math.random: renders must be identical)
+let seed = 12345;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+
+// ---------- static sheet: dimension arrows, inner border ----------
+(() => {
+  const f = document.getElementById("frame");
+  const s = { stroke: "#C6DFFF", "stroke-width": 2, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" };
+  const arrowH = y => { el("path", Object.assign({ d: `M80 ${y} H1000 M92 ${y - 9} L80 ${y} L92 ${y + 9} M988 ${y - 9} L1000 ${y} L988 ${y + 9}` }, s), f); };
+  const arrowV = x => { el("path", Object.assign({ d: `M${x} 90 V1830 M${x - 9} 102 L${x} 90 L${x + 9} 102 M${x - 9} 1818 L${x} 1830 L${x + 9} 1818`, stroke: "#CDE8FF" }, s), f); };
+  arrowH(50); arrowH(1870); arrowV(40); arrowV(1040);
+  el("rect", { x: 62, y: 72, width: 956, height: 1776, fill: "none", stroke: "rgba(140,180,255,.55)", "stroke-width": 2 }, f);
+})();
+
+// ---------- background doodles (white ~25 %, drift) ----------
+(() => {
+  const g = document.getElementById("doodles");
+  const st = { fill: "none", stroke: "rgba(235,245,255,.26)", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" };
+  const D = C.doodles || [
+    ["x", 190, 350], ["x", 760, 75], ["p", 860, 85], ["t", 118, 62], ["o", 178, 885], ["t", 262, 812], ["p", 790, 1000],
+    ["d", 735, 1060], ["z", 858, 1112], ["o", 1015, 1172], ["t", 960, 1385], ["z", 975, 1440], ["o", 676, 1622], ["d", 460, 905],
+    ["x", 582, 1528], ["d", 880, 1290], ["p", 965, 1405], ["o", 225, 912]];
+  D.forEach(([k, x, y], i) => {
+    let d;
+    if (k === "x") d = "M-9 -9 L9 9 M9 -9 L-9 9";
+    if (k === "p") d = "M0 -11 V11 M-11 0 H11";
+    if (k === "t") d = "M0 -11 L11 9 L-11 9 Z";
+    if (k === "o") d = "M-10 0 A10 10 0 1 0 10 0 A10 10 0 1 0 -10 0";
+    if (k === "z") d = "M-12 4 L-6 -4 L0 4 L6 -4 L12 4";
+    const gg = el("g", { transform: `translate(${x} ${y})` }, g);
+    if (k === "d") el("circle", { r: 3, fill: "rgba(235,245,255,.3)" }, gg); else el("path", Object.assign({ d }, st), gg);
+    const per = 3 + (i % 4), amp = 6 + (i % 3) * 4, n = Math.ceil(DUR / per) + 1;
+    gsap.set(gg, { x: 0, y: 0 });
+    tl.to(gg, { x: (i % 2 ? amp : -amp) * .6, y: (i % 3 ? -amp : amp), duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 }, 0);
+  });
+})();
+
+// ---------- logo ----------
+(() => {
+  const L = document.getElementById("logo"), b = C.brand || {};
+  L.innerHTML = `<svg width="30" height="31" viewBox="0 0 30 31" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 3 A12.5 12.5 0 1 0 27 22 A10 10 0 0 1 19 3 Z"/><path d="M23 6 l1.2 2.6 2.6 1.2 -2.6 1.2 -1.2 2.6 -1.2 -2.6 -2.6 -1.2 2.6 -1.2 Z" stroke-width="1.6"/></svg>
+    <span class="bar"></span><span class="word"><b>${b.bold || ""}</b>${b.regular || ""}</span>`;
+})();
+
+// ---------- hand-drawn geometry ----------
+const smoothNoise = n => { const a = rnd() * 6.28, b = rnd() * 6.28, f1 = .018 + rnd() * .02, f2 = .05 + rnd() * .04; return s => Math.sin(s * f1 + a) * .65 + Math.sin(s * f2 + b) * .35; };
+const scratch = el("path", {}, document.querySelector("#art defs"));
+function wobbleSampled(d, amp) {           // any SVG path -> jittered polyline (sampled every 7 px)
+  scratch.setAttribute("d", d);
+  const L = scratch.getTotalLength(), n = Math.max(6, Math.ceil(L / 7)), nz = smoothNoise();
+  let out = "";
+  for (let i = 0; i <= n; i++) {
+    const s = L * i / n, p = scratch.getPointAtLength(s), q = scratch.getPointAtLength(Math.min(L, s + .5)), r = scratch.getPointAtLength(Math.max(0, s - .5));
+    let nx = -(q.y - r.y), ny = q.x - r.x; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+    const o = nz(s) * amp; out += (i ? "L" : "M") + (p.x + nx * o).toFixed(1) + " " + (p.y + ny * o).toFixed(1);
+  }
+  return out;
+}
+function wobblePoly(pts, closed, amp) {    // straight segments keep sharp corners; each edge gets its own wobble
+  const P = closed ? pts.concat([pts[0]]) : pts;
+  let out = "";
+  for (let k = 0; k < P.length - 1; k++) {
+    const [x1, y1] = P[k], [x2, y2] = P[k + 1], L = Math.hypot(x2 - x1, y2 - y1), n = Math.max(2, Math.ceil(L / 9)), nz = smoothNoise();
+    const nx = -(y2 - y1) / L, ny = (x2 - x1) / L;
+    for (let i = (k ? 1 : 0); i <= n; i++) {
+      const t = i / n, s = L * t, env = Math.min(1, Math.min(t, 1 - t) * 6 + .25), o = nz(s) * amp * env;
+      out += (out ? "L" : "M") + (x1 + (x2 - x1) * t + nx * o).toFixed(1) + " " + (y1 + (y2 - y1) * t + ny * o).toFixed(1);
+    }
+  }
+  return out;
+}
+const rectPts = (x, y, w, h) => [[x, y + h], [x, y], [x + w, y], [x + w, y + h]];
+const circleD = (cx, cy, r) => `M${cx - r} ${cy} A${r} ${r} 0 1 1 ${cx + r} ${cy} A${r} ${r} 0 1 1 ${cx - r} ${cy}`;
+
+// Composite drawings -> primitive list. Each primitive: {d | pts, closed, hatch, color, w, dash, fill}
+function expand(it) {
+  const s = it.s || 1, P = [];
+  switch (it.type) {
+    case "rect": P.push({ pts: rectPts(it.x, it.y, it.w, it.h), closed: true, hatch: it.hatch }); break;
+    case "poly": P.push({ pts: it.pts, closed: !!it.closed, hatch: it.hatch }); break;
+    case "line": P.push({ pts: it.pts, closed: false }); break;
+    case "circle": P.push({ d: circleD(it.cx, it.cy, it.r), hatch: it.hatch }); break;
+    case "path": P.push({ d: it.d, hatch: it.hatch }); break;
+    case "figure": {           // person: feet at (x,y); body 70x80, head r 17 at s=1 (sheet 2 uses s=2.43)
+      const x = it.x, y = it.y;
+      P.push({ pts: [[x - 35 * s, y], [x - 35 * s, y - 58 * s], [x - 21 * s, y - 80 * s], [x + 21 * s, y - 80 * s], [x + 35 * s, y - 58 * s], [x + 35 * s, y]], closed: true, hatch: true });
+      P.push({ d: circleD(x, y - 104 * s, 17 * s) });
+      if (it.hat !== false) P.push({ pts: [[x - 21 * s, y - 112 * s], [x, y - 128 * s], [x + 21 * s, y - 112 * s]], closed: false });
+      break; }
+    case "house": {            // floor at y, x = left, w, wall height h, roof rise r
+      const { x, y, w = 234, h = 203, r = 73 } = it;
+      P.push({ pts: [[x, y], [x + w, y], [x + w, y - h], [x + w / 2, y - h - r], [x, y - h]], closed: true, hatch: true });   // floor first, like the ref
+      if (it.door !== false) P.push({ pts: rectPts(x + w * .28, y - 126, w * .44, 126), closed: false });
+      break; }
+    case "stairs": {           // n steps up-right; first step's bottom-left at (x,y); step w x h
+      const { x, y, n = 5, w = 100, h = 90 } = it;
+      for (let k = 0; k < n; k++) P.push({ pts: rectPts(x + w * k, y - h * (k + 1), w, h), closed: true, hatch: true });
+      break; }
+    case "chest": { const { x, y, w = 95, h = 60 } = it;   // x,y = top-left of the box
+      P.push({ pts: rectPts(x, y, w, h), closed: true });
+      P.push({ d: `M${x} ${y + 14} C${x + w * .2} ${y - 18} ${x + w * .8} ${y - 18} ${x + w} ${y + 14}` });
+      P.push({ d: `M${x + w / 2} ${y + 22} V${y + 38}`, color: "yellow", w: 4 });
+      P.push({ d: circleD(x + w / 2, y + 41, 5), color: "yellow", fill: true });
+      break; }
+    case "coins": { const { x, y, n = 5 } = it;
+      for (let r = 0; r < 2; r++) for (let k = 0; k < n - r; k++) P.push({ d: `M${x + k * 22 + r * 11} ${y + r * 9} a11 5 0 1 0 22 0 a11 5 0 1 0 -22 0`, color: "yellow", w: 2.5 });
+      break; }
+    case "crown": { const { x, y, w = 62, h = 27 } = it;    // x,y = bottom-left
+      P.push({ pts: [[x, y], [x, y - h * .8], [x + w * .25, y - h * .35], [x + w * .5, y - h], [x + w * .75, y - h * .35], [x + w, y - h * .8], [x + w, y]], closed: true, color: "yellow" });
+      break; }
+    case "question": { const { x, y, h = 160 } = it;       // x,y = top-left of the glyph box
+      const k = h / 160;
+      P.push({ d: `M${x + 8 * k} ${y + 42 * k} C${x + 6 * k} ${y - 4 * k} ${x + 82 * k} ${y - 8 * k} ${x + 84 * k} ${y + 40 * k} C${x + 86 * k} ${y + 78 * k} ${x + 42 * k} ${y + 80 * k} ${x + 42 * k} ${y + 122 * k}`, color: "pink", w: 6 });
+      P.push({ d: circleD(x + 42 * k, y + 150 * k, 6 * k), color: "pink", fill: true });
+      break; }
+    case "sun": { const { cx, cy, r = 97 } = it;            // the "light" motif: rays + dashed ring (glow is its own item)
+      for (let k = 0; k < 16; k++) { const a = k / 16 * 6.283 + .1, r0 = r * (.3 + rnd() * .15), r1 = r * (1.25 + rnd() * .35);
+        P.push({ pts: [[cx + Math.cos(a) * r0, cy + Math.sin(a) * r0], [cx + Math.cos(a) * r1, cy + Math.sin(a) * r1]], color: "rgba(235,248,255,.42)", w: 1.6 }); }
+      P.push({ d: circleD(cx, cy, r), color: "yellow", w: 3, dash: "12 9" });
+      break; }
+    case "leader": { const [a, b] = it.pts;               // label pointer: soft curve + dot at the end
+      P.push({ d: `M${a[0]} ${a[1]} C${a[0] + (b[0] - a[0]) * .35} ${a[1] + 18} ${a[0] + (b[0] - a[0]) * .6} ${b[1] - 14} ${b[0]} ${b[1]}`, color: it.color || "line", w: 2 });
+      P.push({ d: circleD(b[0], b[1], 5), color: "yellow", fill: true });
+      break; }
+    case "rays": { const { cx, cy, r0 = 175, r1 = 235, a0 = 15, a1 = 165, n = 7 } = it;   // light rays on an arc (angles in degrees, 0 = left, 90 = up)
+      for (let k = 0; k < n; k++) { const a = (a0 + (a1 - a0) * k / Math.max(1, n - 1)) * Math.PI / 180;
+        P.push({ pts: [[cx - Math.cos(a) * r0, cy - Math.sin(a) * r0], [cx - Math.cos(a) * r1, cy - Math.sin(a) * r1]] }); }
+      break; }
+    case "dashline": P.push({ pts: it.pts, closed: false, dash: it.dashArray || "13 9", color: it.color || "yellow" }); break;
+    default: return [];
+  }
+  return P.map(p => Object.assign({}, p, { color: p.color || it.color, w: p.w || it.sw, dash: p.dash || it.dash, fill: p.fill || it.fill }));
+}
+
+// ---------- sheets ----------
+const art = document.getElementById("boilg"), capsBox = document.getElementById("caps"), titles = document.getElementById("titles"), ayahs = document.getElementById("ayahs");
+const sheets = C.sheets, NSH = C.total || sheets.length;
+let maskId = 0;
+
+function drawItem(it, parent) {
+  // returns end time of its draw-on
+  const at = it.at || 0, instant = !!it.instant;
+  if (it.type === "label") {
+    const t = el("text", { x: it.x, y: it.y, "text-anchor": it.anchor || "middle", fill: col(it.color || "cyan"),
+      "font-family": it.font === "sans" || it.font === "caps" ? "Manrope, KzSans, Amiri, sans-serif" : it.font === "marker" ? "'Shantell Sans', cursive" : HAND,
+      "font-weight": it.font === "caps" ? 800 : it.font === "sans" ? 700 : it.font === "marker" ? 700 : HANDW,
+      "font-size": it.size || 32, "letter-spacing": it.font === "caps" ? ".2em" : 0, direction: it.rtl ? "rtl" : "ltr" }, parent);
+    t.textContent = it.text;
+    if (instant) return at;
+    gsap.set(t, { opacity: 0, filter: "blur(8px)" });
+    tl.to(t, { opacity: 1, filter: "blur(0px)", duration: it.dur || .4, ease: "power2.out" }, at);
+    return at + (it.dur || .4);
+  }
+  if (it.type === "glow") {
+    const c = el("circle", { cx: it.cx, cy: it.cy, r: it.r || 120, fill: it.color === "yellow" ? "url(#glowY)" : "url(#glowW)" }, parent);
+    gsap.set(c, { opacity: 0 });
+    tl.to(c, { opacity: it.opacity || 1, duration: it.dur || .45, ease: "power2.out" }, at);
+    return at;
+  }
+  if (it.type === "ring") {     // pink pulse ring: r 100 -> 230 in 0.5 s, fades over 0.6 s
+    const c = el("circle", { cx: it.cx, cy: it.cy, r: it.r0 || 100, fill: "none", stroke: col(it.color || "#F2A9A9"), "stroke-width": 3 }, parent);
+    gsap.set(c, { opacity: 0 });
+    tl.set(c, { opacity: 1 }, at);
+    tl.to(c, { attr: { r: it.r1 || 230 }, duration: .5, ease: "power2.out" }, at);
+    tl.to(c, { opacity: 0, duration: .6, ease: "power1.in" }, at);
+    return at;
+  }
+  if (it.type === "group") {
+    const g = el("g", {}, parent); gsap.set(g, { x: 0, y: 0 });
+    let end = at; (it.items || []).forEach(ch => { end = Math.max(end, drawItem(Object.assign({ at: ch.at === undefined ? at : ch.at, instant: ch.instant === undefined ? it.instant : ch.instant }, ch), g)); });
+    (it.hops || []).forEach(h => {      // hop to a new offset (dx,dy from the drawn position) with a small arc
+      const d = h.dur || .26;
+      tl.to(g, { x: h.dx, duration: d, ease: "power2.inOut" }, h.at);
+      tl.to(g, { y: h.dy - (h.arc === undefined ? 22 : h.arc), duration: d * .5, ease: "power2.out" }, h.at);
+      tl.to(g, { y: h.dy, duration: d * .5, ease: "power2.in" }, h.at + d * .5);
+    });
+    if (it.sink) tl.to(g, { y: it.sink.dy, duration: it.sink.dur || 1.5, ease: "sine.inOut" }, it.sink.at);
+    if (it.float) { const n = Math.ceil(DUR / it.float.per) + 1; tl.to(g, { y: "-=" + it.float.dy, duration: it.float.per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 }, 0); }
+    return end;
+  }
+  let t = at, k = -1;
+  for (const p of expand(it)) {
+    k++; if (it.stagger !== undefined) t = at + k * it.stagger;   // parallel strokes (stairs: each box starts 0.1 s after the last)
+    const d = p.d ? wobbleSampled(p.d, it.amp ?? 1.3) : wobblePoly(p.pts, p.closed, it.amp ?? 1.5);
+    const stroke = col(p.color), w = p.w || 3;
+    if (p.hatch && it.hatch !== false) {
+      const h = el("path", { d, fill: "url(#hatch)", stroke: "none" }, parent);
+      if (!instant) { gsap.set(h, { opacity: 0 }); }
+      var hatchEl = h;
+    } else hatchEl = null;
+    const path = el("path", { d, fill: p.fill ? stroke : "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, parent);
+    const L = path.getTotalLength(), dur = it.each ? it.each : it.dur ? it.dur * L / Math.max(1, totalLen(it)) : L / SPEED;
+    if (p.dash) {                // dashed line drawn on through a mask
+      path.setAttribute("stroke-dasharray", p.dash);
+      const m = el("mask", { id: "m" + (++maskId), maskUnits: "userSpaceOnUse", x: 0, y: 0, width: 1080, height: 1920 }, parent);
+      const mp = el("path", { d, fill: "none", stroke: "#fff", "stroke-width": w + 10, "stroke-linecap": "round" }, m);
+      path.setAttribute("mask", `url(#m${maskId})`);
+      if (!instant) { gsap.set(mp, { strokeDasharray: L + 2, strokeDashoffset: L + 2 }); tl.to(mp, { strokeDashoffset: 0, duration: dur, ease: "none" }, t); }
+    } else if (p.fill) {
+      if (!instant) { gsap.set(path, { opacity: 0 }); tl.set(path, { opacity: 1 }, t); }
+    } else if (!instant) {
+      gsap.set(path, { strokeDasharray: L + 2, strokeDashoffset: L + 2 });
+      tl.to(path, { strokeDashoffset: 0, duration: dur, ease: "none" }, t);
+    }
+    if (!instant) t += p.fill ? .03 : dur;
+    if (hatchEl && !instant) tl.to(hatchEl, { opacity: 1, duration: .1, ease: "none" }, t + .07);
+  }
+  return t;
+}
+function totalLen(it) { let s = 0; for (const p of expand(it)) { scratch.setAttribute("d", p.d || "M" + p.pts.map(q => q.join(" ")).join("L")); s += scratch.getTotalLength(); } return s; }
+
+function caption(cp, isFirstOfSheet) {
+  const words = cp.text.split(/\s+/);
+  let T = cp.t;
+  if (T.length !== words.length) {          // [start, end] -> spread by word length
+    const [a, b] = T, tot = words.reduce((s, w) => s + w.length + 2, 0); let acc = 0; T = words.map(w => { const v = a + (b - a) * acc / tot; acc += w.length + 2; return v; });
+  }
+  const div = document.createElement("div"); div.className = "cap"; capsBox.appendChild(div);
+  if (cp.y) div.style.top = cp.y + "px";
+  const spans = words.map((w, i) => { const s = document.createElement("span"); s.className = "w" + (i === 0 ? " first" : ""); s.textContent = w; div.appendChild(s); if (i < words.length - 1) div.appendChild(document.createTextNode(" ")); return s; });
+  gsap.set(div, { opacity: 0, filter: "blur(6px)" });
+  const tin = T[0] - .1;
+  tl.to(div, { opacity: 1, filter: "blur(0px)", duration: .2, ease: "power2.out" }, tin);
+  spans.forEach((s, i) => {
+    tl.set(s, { color: COL.gold, textShadow: "0 0 12px rgba(242,204,74,.45)" }, T[i]);
+    if (i > 0) tl.set(spans[i - 1], { color: "#FFFFFF", textShadow: "0 0 0 rgba(0,0,0,0)" }, T[i]);
+  });
+  if (cp.out !== undefined) tl.to(div, { opacity: 0, duration: cp.outDur || .12, ease: "power1.in" }, cp.out);
+}
+
+// title block table
+const table = document.getElementById("table");
+const TL = (C.table && C.table.labels) || ["ПРОЕКТ", "ЛИСТ", "ДЕТАЛЬ"];
+table.innerHTML = `<div class="tb"><i style="top:49px"></i><i style="top:98px"></i><b></b></div>` + [0, 1, 2].map(r => `<div class="row" style="top:${2 + r * 49}px"><div class="lab">${TL[r]}</div></div>`).join("");
+const tbox = table.querySelector(".tb");
+const rows = table.querySelectorAll(".row");
+function tableVal(r, text, tIn, tOut) {
+  const v = document.createElement("div"); v.className = "val"; v.textContent = text; rows[r].appendChild(v);
+  if (tIn <= 0) gsap.set(v, { opacity: 1 }); else tl.to(v, { opacity: 1, duration: .23, ease: "power1.out" }, tIn);
+  if (tOut !== undefined) tl.set(v, { opacity: 0 }, tOut);
+  return v;
+}
+// status panel
+const panel = document.getElementById("panel");
+panel.querySelector(".pt").textContent = (C.panel && C.panel.title) || "";
+const bars = panel.querySelector(".bars"), BH = [7, 12, 16, 22, 27, 32, 36];
+const NB = (C.panel && C.panel.bars) || NSH;
+const barEls = [];
+for (let i = 0; i < NB; i++) { const b = document.createElement("div"); b.className = "b"; const hh = NB === 7 ? BH[i] : Math.round(7 + 29 * i / Math.max(1, NB - 1));
+  b.style.left = (i * 24) + "px"; b.style.height = hh + "px"; bars.appendChild(b); barEls.push(b); }
+let panelShown = false;
+
+const sheetGroups = [], CUT = .337;
+const projVal = tableVal(0, (C.table && C.table.project) || "", 0);
+sheets.forEach((S, i) => {
+  const start = S.start, next = sheets[i + 1], end = next ? next.start : DUR;
+  const g = el("g", {}, art); sheetGroups.push(g);
+  if (i > 0) { gsap.set(g, { opacity: 0 }); tl.set(g, { opacity: 1 }, start + .3); }   // later sheets stay hidden until the paper is empty
+  // drawing
+  (S.items || []).forEach(it => drawItem(it, g));
+  // frame label (boils with the art)
+  if (S.frame) {
+    const fl = document.createElement("div"); fl.className = "flabel"; fl.textContent = S.frame; stage.insertBefore(fl, document.getElementById("titles"));
+    fl.style.filter = "url(#boil0)"; fl.dataset.boil = 1;
+    const t0 = i === 0 ? 0 : start + .45;
+    if (i === 0) gsap.set(fl, { opacity: 1 }); else { gsap.set(fl, { opacity: 0 }); tl.to(fl, { opacity: 1, duration: .2, ease: "power2.out" }, t0); }
+    const drift = S.drift ?? 6; gsap.set(fl, { y: 16 }); tl.to(fl, { y: 16 - drift * (end - t0), duration: end - t0 + .3, ease: "sine.inOut" }, t0);
+    if (next) tl.to(fl, { opacity: 0, duration: .27, ease: "power1.in" }, end);
+  }
+  // hook title in a selection box
+  if (S.title) {
+    const tg = document.createElement("div"); tg.className = "tgroup"; titles.appendChild(tg);
+    tg.innerHTML = `<div class="ttag">${S.title.tag || "H1 · Заголовок"}</div><div class="tbox"><i style="left:-7px;top:-7px"></i><i style="left:calc(50% - 6px);top:-7px"></i><i style="right:-7px;top:-7px"></i><i style="left:-7px;top:calc(50% - 6px)"></i><i style="right:-7px;top:calc(50% - 6px)"></i><i style="left:-7px;bottom:-7px"></i><i style="left:calc(50% - 6px);bottom:-7px"></i><i style="right:-7px;bottom:-7px"></i></div>
+      <div class="ttext">${S.title.lines.map(l => `<span class="tline">${l}</span>`).join("")}</div>`;
+    const box = tg.querySelector(".tbox");
+    if (start <= 0) gsap.set(tg, { opacity: 1 }); else tl.to(tg, { opacity: 1, duration: .2 }, start + .5);
+    const bAt = S.title.boxAt ?? start + .6;
+    gsap.set(box, { opacity: 0, borderColor: "#BFC6D6" });
+    tl.to(box, { opacity: 1, duration: .07, ease: "none" }, bAt);
+    tl.to([box, ...box.querySelectorAll("i")], { borderColor: "#E5CD80", duration: .13, ease: "none" }, bAt + .07);
+    tl.fromTo(tg, { scale: 1, y: 0 }, { scale: 1.05, y: 15, duration: 2.3, ease: "sine.inOut", immediateRender: false }, start + 1.5);
+    if (next) tl.to(tg, { opacity: 0, duration: .27, ease: "power1.in" }, end);
+  }
+  // ayah / quote block
+  if (S.ayah) {
+    const A = S.ayah, ab = document.createElement("div"); ab.className = "ayah"; ab.style.top = (A.y || 1290) + "px"; ayahs.appendChild(ab);
+    ab.innerHTML = (A.arabic ? `<div class="ar">${A.arabic}</div>` : "") + (A.translation ? `<div class="tr">${A.translation}</div>` : "") + (A.source ? `<div class="src">${A.source}</div>` : "");
+    gsap.set(ab, { opacity: 0, filter: "blur(8px)" });
+    tl.to(ab, { opacity: 1, filter: "blur(0px)", duration: .3, ease: "power2.out" }, A.at);
+    if (next) tl.to(ab, { opacity: 0, duration: .27, ease: "power1.in" }, end);
+  }
+  // captions
+  (S.captions || []).forEach((cp, k) => caption(Object.assign({ out: k < S.captions.length - 1 ? undefined : (next ? end + .27 : undefined), outDur: .12 }, cp), k === 0));
+  // table values: project stays; sheet number + detail crossfade on every sheet change
+  const num = S.sheetNo || (String(i + 1).padStart(2, "0") + "/" + NSH);
+  // ref: at sheet start + 0.337 s (1 frame) the table box, values and panel blink off, then fade back in over 0.23 s
+  const tIn = i === 0 ? 0 : start + CUT + .001, tOut = next ? end + CUT : undefined;
+  if (next) for (const e of [tbox, projVal]) { tl.set(e, { opacity: 0 }, end + CUT); tl.to(e, { opacity: 1, duration: .23, ease: "power1.out" }, end + CUT + .001); }
+  tableVal(1, num, tIn, tOut); tableVal(2, S.detail || "", tIn, tOut);
+  // panel
+  if (S.panel) {
+    const sub = document.createElement("div"); sub.className = "sub"; sub.textContent = S.panel.sub || ""; panel.appendChild(sub);
+    const pin = i === 0 ? 0 : start + CUT + .001;
+    if (!panelShown) { panelShown = true; if (pin <= 0) gsap.set(panel, { opacity: 1 }); else { gsap.set(panel, { opacity: 0 }); tl.to(panel, { opacity: 1, duration: .23, ease: "power1.out" }, pin); } }
+    else { tl.set(panel, { opacity: 0 }, pin - .001); tl.to(panel, { opacity: 1, duration: .23, ease: "power1.out" }, pin); }
+    gsap.set(sub, { opacity: 0 }); tl.set(sub, { opacity: 1 }, Math.max(0, pin - .001));
+    if (next) tl.set(sub, { opacity: 0 }, end + CUT);
+    const step = S.panel.step || (i);
+    barEls.forEach((b, k) => { if (k < step) { if (pin <= 0) b.classList.add("done"); else tl.set(b, { attr: { class: "b done" } }, pin + .1); } });
+  }
+  // fade the drawing through the paper at the next sheet change (0.27 s, power1.in)
+  if (next) tl.to(g, { opacity: 0, duration: .27, ease: "power1.in" }, end);
+});
+gsap.set(panel.querySelector(".pt"), {});
+// panel float ±6 px x / ±2 px y, 6 s
+tl.to(panel, { x: 6, y: -2, duration: 3, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(DUR / 3) }, 0);
+
+// end card
+if (C.outro) {
+  const O = C.outro, ec = document.getElementById("endcard");
+  ec.innerHTML = `<div class="ew"><b>${(C.brand || {}).bold || ""}</b>${(C.brand || {}).regular || ""}</div><div class="et">${O.tagline || ""}</div>`;
+  tl.to(["#boilg", "#caps", "#titles", "#ayahs", "#panel", "#table", ".flabel", "#logo"], { opacity: 0, duration: .4, ease: "power1.in" }, O.at);
+  tl.fromTo(ec, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: .5, ease: "power2.out", immediateRender: false }, O.at + .5);
+}
+
+// line boil: redraw every 4 frames (measured 3.75 frames avg) by swapping the turbulence seed
+const BOIL = 4 / 30;
+const flabels = [...document.querySelectorAll(".flabel")];
+for (let i = 1, t = BOIL; t < DUR; i++, t = i * BOIL) {
+  const f = `url(#boil${i % 4})`;
+  tl.set(art, { attr: { filter: f } }, t);
+  flabels.forEach(fl => tl.set(fl, { filter: f }, t));
+}
+tl.to({}, { duration: .01 }, DUR - .01);
+
+// fit the hook title lines to 890 px (Cyrillic runs wider than Latin)
+document.fonts.ready.then(() => {
+  document.querySelectorAll(".tline").forEach(l => { const w = l.getBoundingClientRect().width; if (w > 890) l.style.fontSize = (104 * 890 / w).toFixed(1) + "px"; });
+});
+window.__timelines = window.__timelines || {};
+window.__timelines.main = tl;
+</script>
+</body>
+</html>

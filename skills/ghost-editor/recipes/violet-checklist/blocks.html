@@ -1,0 +1,202 @@
+<!doctype html>
+<!-- Violet Checklist: every block of variant B on one 10 s GSAP timeline.
+     Layer order: #plate -> #back (tint, spheres, ribbon back half, cards behind the head)
+     -> #person (in a reel: the matte cut-out talk-matte.webm) -> #front (ribbon front half, pill, caption).
+     Full-screen node scenes (#sc1, #sc2) and the thumbnail grid cover everything.
+     Re-time the labels (tl.addLabel) to the word onsets; one checklist tick per spoken word. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Violet Checklist blocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,700;1,800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+  :root { --g1: #170D2F; --g2: #1E1037; --hi: #C090F0; --rib: #6E4BD8; --glass: rgba(238,233,246,.88); --pill: #F4EFE6; --ink: #2A2340; }
+  html, body { margin: 0; height: 100%; background: #0b0816; overflow: hidden; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden;
+           background: radial-gradient(ellipse at 50% 40%, #2a1752 0%, var(--g2) 45%, var(--g1) 100%); font-family: Inter, sans-serif; color: #fff; }
+  .layer { position: absolute; inset: 0; }
+  .grid { position: absolute; right: 40px; top: 120px; width: 300px; height: 260px; opacity: .35;
+          background: radial-gradient(circle, rgba(255,255,255,.6) 1.5px, transparent 2px) 0 0/22px 22px; }
+  .sph { position: absolute; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #d9c6ff, #6a4bc4 60%, #2b1a5c); opacity: .8; filter: blur(.5px); }
+  #person .head { position: absolute; left: 470px; top: 520px; width: 140px; height: 175px; border-radius: 50%; background: #6b4a3a; }
+  #person .hair { position: absolute; left: 430px; top: 490px; width: 220px; height: 420px; border-radius: 110px 110px 60px 60px; background: #2a1810; }
+  #person .body { position: absolute; left: 300px; top: 820px; width: 480px; height: 1100px; border-radius: 200px 200px 0 0; background: #3b4a66; }
+  svg.full { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: visible; }
+  .card { position: absolute; left: 60px; top: 230px; width: 470px; padding: 26px 28px 22px; box-sizing: border-box; border-radius: 30px;
+          background: var(--glass); color: var(--ink); box-shadow: 0 24px 60px rgba(10,0,40,.45); opacity: 0; }
+  .card .t { font: 400 44px/1.05 Inter, sans-serif; letter-spacing: -.02em; margin-bottom: 18px; }
+  .card .t i { font: italic 500 46px "Playfair Display", serif; }
+  .card .dots { position: absolute; right: 26px; top: 26px; font: 600 26px Inter; color: #9a93ad; }
+  .row { display: flex; align-items: center; gap: 14px; height: 50px; padding: 0 16px; margin-top: 10px; border-radius: 14px;
+         background: rgba(255,255,255,.75); font: 500 24px Inter, sans-serif; opacity: 0; }
+  .row .ck { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #b9b2c9; box-sizing: border-box; display: grid; place-items: center; }
+    .row .ck .tk { width: 10px; height: 6px; border: solid #fff; border-width: 0 0 3px 3px; transform: rotate(-45deg) translate(1px,-1px); opacity: 0; }
+  .ibtn { position: absolute; width: 84px; height: 84px; border-radius: 22px; background: var(--glass); display: grid; place-items: center;
+          font: 600 34px Inter; color: var(--ink); box-shadow: 0 14px 30px rgba(10,0,40,.4); opacity: 0; }
+  .ibtn.round { border-radius: 50%; }
+  .pill { position: absolute; left: 50%; top: 1270px; transform: translateX(-50%); padding: 12px 26px; border-radius: 30px; background: var(--pill);
+          color: var(--ink); font: 500 32px Inter, sans-serif; white-space: nowrap; opacity: 0; box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+  .cap { position: absolute; left: 0; right: 0; top: 1335px; text-align: center; white-space: nowrap; font: 400 78px/1 Inter, sans-serif; letter-spacing: -.03em;
+         text-shadow: 0 6px 24px rgba(0,0,0,.5); }
+  .cap span { display: inline-block; opacity: 0; margin: 0 .12em; }
+  .cap i { font: italic 800 96px "Playfair Display", serif; letter-spacing: -.01em; }
+  /* node scenes */
+  .scene { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at 50% 35%, #33206a, #1a0f3a 60%, #120a2a); }
+  .node { position: absolute; width: 330px; height: 150px; border-radius: 22px; background: var(--glass); color: var(--ink); box-sizing: border-box;
+          padding: 24px 28px; font: 500 38px Inter, sans-serif; box-shadow: 0 20px 40px rgba(10,0,40,.5); opacity: 0; }
+  .node::after { content: "• • •"; position: absolute; left: 28px; bottom: 22px; font-size: 16px; letter-spacing: 2px; }
+  .node .chip { position: absolute; right: 22px; top: 22px; width: 52px; height: 52px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 26px; }
+  .search { position: absolute; left: 190px; top: 1430px; width: 700px; height: 84px; border-radius: 42px; background: var(--glass); color: var(--ink);
+            font: 500 32px Inter; display: flex; align-items: center; padding: 0 34px; box-sizing: border-box; opacity: 0; }
+  #thumbs { position: absolute; inset: 0; opacity: 0; background: #120a24; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 520px 40px 200px; }
+  #thumbs i { border-radius: 18px; background: linear-gradient(135deg, #3d2e5e, #1d1530); }
+  #streak { position: absolute; inset: 0; opacity: 0;
+            background: repeating-linear-gradient(90deg, rgba(190,160,255,.0) 0 30px, rgba(190,160,255,.35) 30px 34px, rgba(120,90,220,.1) 34px 70px), linear-gradient(90deg, #2a1752, #6c4bc8, #2a1752); filter: blur(6px); }
+  #replay { position: fixed; right: 16px; bottom: 16px; font: 500 14px Inter, sans-serif; padding: 8px 14px; border-radius: 8px; border: 0; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" id="back">
+    <div class="grid"></div>
+    <div class="sph" style="left:820px;top:200px;width:70px;height:70px"></div>
+    <div class="sph" style="left:880px;top:820px;width:110px;height:110px"></div>
+    <div class="sph" style="left:110px;top:1000px;width:50px;height:50px"></div>
+    <svg class="full" viewBox="0 0 1080 1920">
+      <defs><linearGradient id="vr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C090F0"/><stop offset=".5" stop-color="#6E4BD8"/><stop offset="1" stop-color="#D8C4FF"/></linearGradient></defs>
+      <g id="ribBack" transform="rotate(-12 540 760)"><path d="M110 760 A 430 110 0 0 1 970 760" fill="none" stroke="url(#vr)" stroke-width="90" opacity=".75"/>
+        <path d="M110 730 A 430 110 0 0 1 970 730" fill="none" stroke="#fff" stroke-width="4" opacity=".55"/></g>
+    </svg>
+    <div class="card" id="card1"><div class="dots">···</div><div class="t">Every new<br><i>week</i></div>
+      <div class="row"><span class="ck"></span>every</div><div class="row"><span class="ck"></span>new</div><div class="row"><span class="ck"></span>week</div></div>
+    <div class="card" id="card2"><div class="dots">···</div><div class="t">New <i>strategy</i></div>
+      <div class="row"><span class="ck"></span>💡 new</div><div class="row"><span class="ck"></span>strategy</div></div>
+    <div class="card" id="card3"><div class="dots">···</div><div class="t">Never <i>like this</i></div>
+      <div class="row"><span class="ck"></span>never</div><div class="row"><span class="ck"></span>experienced</div><div class="row"><span class="ck"></span>like this</div></div>
+  </div>
+
+  <div class="layer" id="person"><div class="hair"></div><div class="body"></div><div class="head"></div></div>
+
+  <div class="layer" id="front">
+    <svg class="full" viewBox="0 0 1080 1920">
+      <g id="ribFront" transform="rotate(-12 540 760)"><path d="M970 760 A 430 110 0 0 1 110 760" fill="none" stroke="url(#vr)" stroke-width="90" opacity=".85"/>
+        <path d="M970 790 A 430 110 0 0 1 110 790" fill="none" stroke="#fff" stroke-width="4" opacity=".6"/></g>
+    </svg>
+    <div class="ibtn" id="ib1" style="left:900px;top:300px">💡</div>
+    <div class="ibtn round" id="ib2" style="left:80px;top:880px">✓</div>
+    <div class="ibtn" id="ib3" style="left:900px;top:1000px">👤</div>
+  </div>
+
+  <div class="scene" id="sc1">
+    <svg class="full" viewBox="0 0 1080 1920"><path id="gl1" d="M1100 420 C 700 380, 300 520, 520 760 C 700 960, 420 1060, 380 1180 C 340 1300, 120 1300, -20 1260"
+      fill="none" stroke="#c7a8ff" stroke-width="5" style="filter: drop-shadow(0 0 10px #9b6bff)"/></svg>
+    <div class="node" id="n1a" style="left:300px;top:1080px">AI tool<span class="chip">💡</span></div>
+    <div class="node" id="n1b" style="left:420px;top:700px">integrating<span class="chip">↖</span></div>
+  </div>
+  <div class="scene" id="sc2">
+    <svg class="full" viewBox="0 0 1080 1920"><path id="gl2" d="M-20 1300 C 300 1280, 600 1200, 560 1000 C 520 820, 760 760, 1100 640"
+      fill="none" stroke="#c7a8ff" stroke-width="5" style="filter: drop-shadow(0 0 10px #9b6bff)"/></svg>
+    <div class="node" id="n2a" style="left:380px;top:980px">content<span class="chip">👥</span></div>
+    <div class="node" id="n2b" style="left:470px;top:640px">10 years<span class="chip">✓</span></div>
+  </div>
+  <div class="search" id="search"><span id="typed"></span></div>
+  <div id="thumbs"><i></i><i></i><i></i><i></i></div>
+  <div id="streak"></div>
+</div>
+<button id="replay">Replay</button>
+
+<script>
+// caption lines: [pill, [[word, italic?], ...]]
+document.querySelectorAll(".ck").forEach(c => c.innerHTML = '<b class="tk"></b>');
+const LINES = {
+  c1: ["It feels like", [["every"], ["new", 1], ["week"]]],
+  c2: ["", [["new"], ["AI tool", 1]]],
+  c3: ["", [["there is this new"]]],
+  c3b: ["", [["strategy,", 1]]],
+  c4: ["So, I've been", [["creating"], ["content", 1]]],
+  c5: ["but I've never experienced", [["anything"], ["like this", 1]]]
+};
+const TYPED = "that we're integrating";
+
+function fit() { const s = Math.min(innerWidth / 1080, innerHeight / 1920); document.getElementById("stage").style.transform = `scale(${s}) translate(-50%,-50%)`; }
+addEventListener("resize", fit); fit();
+
+const tl = gsap.timeline({ paused: true });
+// a caption: its own pill + line elements, the pill on `at`, then each word on its onset (`times`)
+function caption(key, at, times, outAt, top) {
+  const [pill, words] = LINES[key], stage = document.getElementById("stage"), streakEl = document.getElementById("streak");
+  const front = { appendChild: el => stage.insertBefore(el, streakEl) };   // captions sit above the scenes, under the streak
+  const cap = document.createElement("div"); cap.className = "cap"; cap.style.top = (top || 1335) + "px";
+  cap.innerHTML = words.map(([w, it]) => it ? `<span><i>${w}</i></span>` : `<span>${w}</span>`).join("");
+  front.appendChild(cap);
+  const els = [cap];
+  if (pill) { const pe = document.createElement("div"); pe.className = "pill"; pe.textContent = pill;
+    pe.style.top = ((top || 1335) - 65) + "px"; front.appendChild(pe); els.push(pe);
+    tl.fromTo(pe, { opacity: 0, y: 14, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .18, ease: "back.out(2)" }, at); }
+  times.forEach((t, i) => tl.fromTo(cap.children[i], { opacity: 0, y: 26, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: .2, ease: "power3.out" }, t));
+  tl.to(els, { opacity: 0, duration: .1 }, outAt);
+}
+function cardIn(sel, at) { tl.fromTo(sel, { opacity: 0, x: -60, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: .25, ease: "power3.out" }, at); }
+function tick(sel, i, at) { const r = document.querySelectorAll(sel + " .row")[i];
+  const ck = r.querySelector(".ck");
+  tl.fromTo(r, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .15 }, at)
+    .to(ck, { backgroundColor: "#2A2340", borderColor: "#2A2340", duration: .08 }, at + .12).to(ck.firstChild, { opacity: 1, duration: .08 }, at + .12); }
+const streak = at => tl.fromTo("#streak", { opacity: 0, scaleY: 1.6 }, { opacity: 1, scaleY: 1, duration: .1, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, at);
+const whip = at => tl.to("#stage", { filter: "blur(16px)", x: 50, duration: .08, yoyo: true, repeat: 1 }, at);
+const shake = at => tl.fromTo("#stage", { x: 0 }, { x: 5, duration: .04, repeat: 5, yoyo: true, ease: "none", immediateRender: false }, at);
+const draw = (sel, at, d) => { const p = document.querySelector(sel), L = p.getTotalLength(); tl.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: "power1.inOut" }, at); };
+
+tl.addLabel("c1", .2).addLabel("whip", 1.0).addLabel("sc1", 2.0).addLabel("sc1b", 2.75).addLabel("back2", 3.85)
+  .addLabel("glitch", 5.3).addLabel("sc2", 5.75).addLabel("thumbs", 7.1).addLabel("back3", 7.75).addLabel("end", 9.9);
+
+// the ribbon slowly turns (sfx: soft air)
+tl.fromTo(["#ribBack", "#ribFront"], { rotate: -12, svgOrigin: "540 760" }, { rotate: -4, svgOrigin: "540 760", duration: 10, ease: "none" }, 0);
+// card 1 behind the head, one tick per word (sfx: ui click per tick)
+cardIn("#card1", 0); tick("#card1", 0, .45); tick("#card1", 1, .7); tick("#card1", 2, 1.45);
+caption("c1", "c1", [.45, .7, .95], 1.95);
+shake(.7); whip("whip");
+// node scene 1: glowing line, AI tool -> integrating, search pill typing (sfx: whoosh in, typing)
+streak("sc1-=.1");
+tl.set("#sc1", { opacity: 1 }, "sc1").to("#card1", { opacity: 0, duration: .01 }, "sc1");
+draw("#gl1", "sc1", 1.2);
+tl.fromTo("#n1a", { opacity: 0, scale: .8, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .22, ease: "back.out(1.8)" }, "sc1+=.1");
+tl.fromTo("#n1b", { opacity: 0, scale: .8, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .22, ease: "back.out(1.8)" }, "sc1b");
+caption("c2", 2.05, [2.05, 2.25], 3.75, 1300);
+tl.fromTo("#search", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .18 }, "sc1+=.6");
+const typeOn = (id, text, at, dur) => { const el = document.getElementById(id); el.innerHTML = [...text].map(c => `<span style="opacity:0">${c === " " ? "&nbsp;" : c}</span>`).join(""); tl.to(el.children, { opacity: 1, duration: .01, stagger: dur / text.length, ease: "none" }, at); };
+typeOn("typed", TYPED, "sc1+=.7", .9);
+tl.to("#search", { opacity: 0, duration: .1 }, "back2-=.1");
+// back to the speaker: stepper card + icon buttons
+streak("back2-=.1");
+tl.set("#sc1", { opacity: 0 }, "back2");
+cardIn("#card2", "back2+=.1"); tick("#card2", 0, 4.3); tick("#card2", 1, 4.6);
+tl.fromTo(["#ib1", "#ib2"], { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .2, stagger: .1, ease: "back.out(2.5)" }, 4.4);
+caption("c3", 4.05, [4.05], 4.45, 1300); caption("c3b", 4.5, [4.5], 5.25, 1360); shake(4.5);
+// RGB glitch out (sfx: glitch)
+tl.to("#stage", { filter: "drop-shadow(8px 0 0 rgba(255,0,80,.7)) drop-shadow(-8px 0 0 rgba(0,200,255,.7)) blur(4px)", x: 20, duration: .06, yoyo: true, repeat: 3 }, "glitch");
+tl.to(["#card2", "#ib1", "#ib2"], { opacity: 0, duration: .05 }, "glitch+=.2");
+// node scene 2
+tl.set("#sc2", { opacity: 1 }, "sc2");
+draw("#gl2", "sc2", 1.0);
+tl.fromTo("#n2a", { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .22, ease: "back.out(1.8)" }, "sc2+=.05");
+tl.fromTo("#n2b", { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .22, ease: "back.out(1.8)" }, "sc2+=.5");
+caption("c4", 5.8, [6.0, 6.2], 6.95, 1250);
+streak("thumbs-=.1");
+tl.set("#sc2", { opacity: 0 }, "thumbs");
+// thumbnail grid with the ribbon over it, card 3 on top
+tl.set("#thumbs", { opacity: 1 }, "thumbs").fromTo("#thumbs i", { scale: 1.1, opacity: 0 }, { scale: 1, opacity: 1, duration: .2, stagger: .04 }, "thumbs");
+cardIn("#card3", "thumbs+=.1");
+caption("c5", 7.25, [8.45, 8.7], 9.95);
+tl.set("#thumbs", { opacity: 0 }, "back3");
+tick("#card3", 0, 7.9); tick("#card3", 1, 8.15); tick("#card3", 2, 9.1);
+tl.fromTo(["#ib1", "#ib3"], { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .2, stagger: .15, ease: "back.out(2.5)", immediateRender: false }, 8.0);
+tl.to({}, { duration: .1 }, "end");
+
+document.fonts.ready.then(() => tl.play(0));
+document.getElementById("replay").onclick = () => location.reload();
+</script>
+</body>
+</html>

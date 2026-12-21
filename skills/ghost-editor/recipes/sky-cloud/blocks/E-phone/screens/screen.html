@@ -1,0 +1,133 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Phone screen textures (baked to PNG 1179x2556 by bake_screens.sh). ?v=blank|post|profile|link -->
+<style>
+html{zoom:3.15}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:374px;height:811px;overflow:hidden;font-family:system-ui,"SF Pro Text","Helvetica Neue",sans-serif;color:#fff;-webkit-font-smoothing:antialiased;position:relative}
+.tg{background:#172838}
+.ig{background:#000}
+.sb{position:absolute;left:0;right:0;top:0;height:54px}
+.sb .time{position:absolute;left:46px;top:18px;font:600 16px/1 system-ui;letter-spacing:-.2px}
+.sb .sig{position:absolute;right:66px;top:20px;display:flex;gap:2px;align-items:flex-end}
+.sb .sig i{display:block;width:3px;background:#fff;border-radius:1px}
+.sb .bat{position:absolute;right:28px;top:17px;width:27px;height:14px;border-radius:4px;background:#fff;color:#000;font:700 10px/14px system-ui;text-align:center}
+.island{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;background:#000;border-radius:18px}
+/* telegram */
+.hdr{position:absolute;top:58px;left:0;right:0;height:46px}
+.back{position:absolute;left:14px;top:10px;font:400 26px/1 system-ui;color:#fff}
+.ava{position:absolute;left:44px;top:2px;width:40px;height:40px;border-radius:50%;background:url(../assets/card.jpg) 50% 28%/170% no-repeat}
+.hdr .nm{position:absolute;left:94px;top:3px;font:600 16.5px/1.2 system-ui;letter-spacing:-.2px}
+.hdr .sub{position:absolute;left:94px;top:24px;font:400 12.5px/1.2 system-ui;color:#7f91a4}
+.pin{position:absolute;top:110px;left:0;right:0;height:46px;border-bottom:1px solid rgba(255,255,255,.04)}
+.pin .bar{position:absolute;left:14px;top:6px;width:2px;height:34px;background:#5ea2ec;border-radius:1px}
+.pin .th{position:absolute;left:22px;top:8px;width:30px;height:30px;border-radius:4px;background:#0b0b0b url(../assets/card.jpg) 80% 30%/150% no-repeat;overflow:hidden}
+.pin .th b{position:absolute;left:1px;top:4px;font:400 9px/1 Impact;color:#e3251c}
+.pin .t1{position:absolute;left:60px;top:7px;font:500 13px/1.2 system-ui;color:#64aaf0}
+.pin .t2{position:absolute;left:60px;top:24px;font:400 13px/1.2 system-ui;color:#e8edf2;white-space:nowrap}
+.date{position:absolute;top:168px;left:50%;transform:translateX(-50%);padding:5px 11px;border-radius:12px;background:#203345;font:600 12.5px/1.2 system-ui}
+.post{position:absolute;top:196px;left:9px;width:356px;border-radius:14px;background:#1c2e40;overflow:hidden}
+.thumb{position:relative;height:222px;background:#080808;overflow:hidden}
+.thumb .ph{position:absolute;right:-20px;top:-4px;width:190px;height:240px;background:url(../assets/card.jpg) 50% 22%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.thumb .big{position:absolute;left:8px;top:34px;font:400 54px/0.92 Impact;color:#e3251c;letter-spacing:-1px;transform:scaleY(1.55);transform-origin:0 0;text-shadow:0 0 8px rgba(0,0,0,.4)}
+.thumb .sm{position:absolute;left:34px;top:150px;font:800 29px/1 system-ui;letter-spacing:-.5px;word-spacing:8px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.post .body{padding:9px 12px 10px}
+.post h3{font:700 14px/1.3 system-ui;letter-spacing:-.1px}
+.post p{margin-top:7px;font:400 14px/1.3 system-ui;color:#e8edf2}
+.post .lnk{margin-top:6px;color:#62a7ef;font:400 14px/1.3 system-ui}
+.reac{display:flex;gap:6px;margin-top:9px}
+.reac span{display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 9px;border-radius:13px;background:#2a3d51;font:600 12.5px/1 system-ui;color:#9fc4ea}
+.reac span.on{background:#3d8af5;color:#fff}
+.meta{text-align:right;margin-top:4px;font:400 11.5px/1 system-ui;color:#7f91a4}
+.cm{display:flex;align-items:center;gap:8px;border-top:1px solid rgba(255,255,255,.06);margin-top:8px;padding:9px 12px;color:#62a7ef;font:500 14px/1 system-ui}
+.cm i{width:18px;height:18px;border-radius:50%;margin-right:-12px;border:1.5px solid #1c2e40;background:url(../assets/card.jpg) 50% 25%/180%}
+.unm{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);padding:9px 34px;border-radius:18px;background:#22364a;font:600 14px/1 system-ui;color:#c9d6e3}
+/* instagram */
+.ih{position:absolute;top:60px;left:0;right:0;height:40px}
+.ih .back{top:6px}
+.ih .nm{position:absolute;left:46px;top:7px;font:700 19.5px/1.2 system-ui;letter-spacing:-.3px}
+.ih .bell{position:absolute;right:52px;top:9px;width:16px;height:17px;border:2px solid #fff;border-bottom-width:2px;border-radius:8px 8px 3px 3px}
+.ih .dots{position:absolute;right:18px;top:6px;font:700 22px/1 system-ui}
+.pava{position:absolute;left:16px;top:112px;width:88px;height:88px;border-radius:50%;padding:3.5px;background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)}
+.pava div{width:100%;height:100%;border-radius:50%;border:3px solid #000;background:url(../assets/card.jpg) 50% 28%/180%}
+.pnm{position:absolute;left:120px;top:118px;font:600 14px/1 system-ui}
+.stats{position:absolute;left:120px;top:140px;display:flex;gap:16px}
+.stats div{font:700 16px/1.15 system-ui}
+.stats small{display:block;font:400 12.5px/1.2 system-ui;color:#f2f2f2}
+.bio{position:absolute;left:16px;top:212px;right:14px;font:400 13.5px/1.36 system-ui}
+.bio .l{display:inline-flex;align-items:center;gap:5px;margin:2px 0 0 -6px;padding:3px 6px;border-radius:8px;border:1.5px solid transparent;color:#e0f1ff;font-weight:600}
+.bio .l em{font-style:normal;font-weight:400;color:#cfd8e3}
+.link .bio .l{border-color:#3f7df2;background:rgba(63,125,242,.16);box-shadow:0 0 10px rgba(63,125,242,.55)}
+.thr{display:inline-block;margin-top:3px;padding:2px 8px;border-radius:10px;background:#1f1f1f;font:600 11.5px/1.3 system-ui}
+.fol{position:absolute;left:16px;top:350px;display:flex;align-items:center;font:400 12.5px/1 system-ui;color:#f0f0f0}
+.fol i{width:22px;height:22px;border-radius:50%;border:2px solid #000;margin-right:-8px;background:url(../assets/card.jpg) 50% 25%/180%}
+.fol i+i{background-position:30% 40%;background-size:240%}
+.fol span{margin-left:14px}
+.btns{position:absolute;left:16px;right:14px;top:384px;display:flex;gap:6px}
+.btns div{flex:1;height:32px;border-radius:8px;background:#262626;font:600 13px/32px system-ui;text-align:center}
+.btns div.s{flex:0 0 32px}
+.hl{position:absolute;left:16px;top:432px;text-align:center;width:66px;font:400 11.5px/1 system-ui}
+.hl div{width:62px;height:62px;margin:0 auto 6px;border-radius:50%;border:1.5px solid #3a3a3a;padding:3px}
+.hl div i{display:block;width:100%;height:100%;border-radius:50%;background:url(../assets/card.jpg) 50% 25%/180%}
+.tabs{position:absolute;left:0;right:0;top:532px;height:40px;border-bottom:1px solid #262626}
+.tabs i{position:absolute;left:24px;bottom:-1px;width:82px;height:1.5px;background:#fff}
+.tabs b{position:absolute;top:10px;width:20px;height:20px;border:2px solid #f2f2f2;border-radius:3px}
+.grid{position:absolute;left:0;right:0;top:574px;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px}
+.grid div{position:relative;height:200px;background:#111 url(../assets/card.jpg) center/cover;overflow:hidden}
+.grid div:nth-child(2){background-position:50% 20%;background-size:190%}
+.grid div:nth-child(3){background-position:40% 40%;background-size:150%;filter:brightness(.8) contrast(1.1)}
+.grid div:nth-child(n+4){background-position:60% 70%;background-size:240%}
+.grid div p{position:absolute;left:4px;right:4px;top:92px;text-align:center;font:800 14px/1.05 system-ui;text-shadow:0 1px 3px #000}
+.grid div p b{display:inline-block;margin-top:2px;padding:0 3px;background:#e3251c;color:#fff;font-weight:800}
+.grid div .pinI{position:absolute;right:6px;top:6px;font-size:13px}
+.grid div .ttl{position:absolute;left:4px;top:6px;font:400 15px/1 Impact;color:#ffd84a}
+.tgonly,.igonly{display:none}
+.v-blank .tgonly,.v-post .tgonly{display:block}
+.v-profile .igonly,.v-link .igonly{display:block}
+.v-blank .post,.v-blank .unm{visibility:hidden}
+</style></head>
+<body>
+<div class="sb"><div class="time">11:35</div><div class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px;opacity:.35"></i></div><div class="bat">84</div></div>
+<div class="island"></div>
+
+<div class="tgonly">
+  <div class="hdr"><div class="back">←</div><div class="ava"></div><div class="nm">сенің_ник</div><div class="sub">28,7 мың жазылушы</div></div>
+  <div class="pin"><div class="bar"></div><div class="th"><b>4 ФОРМАТ</b></div><div class="t1">Бекітілген хабарлама</div><div class="t2">Жаңадан бастаушыға рилс форматтары…</div></div>
+  <div class="date">26 қазан</div>
+  <div class="post">
+    <div class="thumb"><div class="ph"></div><div class="big">4 ФОРМАТ</div><div class="sm">Рилс үшін 2026</div></div>
+    <div class="body">
+      <h3>Жаңадан бастаушыға үздік рилс форматтары 2026</h3>
+      <p>2 апта бойы осы сабақты жаңа жазылушыларға жариялаймын</p>
+      <div class="lnk">Көру</div>
+      <div class="reac"><span class="on">🔥 92</span><span>❤️ 44</span><span>🤩 22</span><span>⚡ 4</span></div>
+      <div class="meta">👁 4,3K · 18:49</div>
+    </div>
+    <div class="cm"><i></i><i></i><i></i><span style="margin-left:16px">5 пікір</span></div>
+  </div>
+  <div class="unm">Дыбысты қосу</div>
+</div>
+
+<div class="igonly">
+  <div class="ih"><div class="back">←</div><div class="nm">сенің_ник</div><div class="bell"></div><div class="dots">⋮</div></div>
+  <div class="pava"><div></div></div>
+  <div class="pnm">Сенің атың</div>
+  <div class="stats"><div>1 172<small>жарияланым</small></div><div>478 мың<small>жазылушы</small></div><div>767<small>жазылым</small></div></div>
+  <div class="bio">Продюсер<br>0-ден аудитория мен өтінім жинауға көмектесемін<br>Қызметтерім «Продюсер» бөлімінде 👇<br>
+    <span class="l">🔗 www.senin-sait.kz <em>және тағы 1</em></span><br><span class="thr">@ сенің_ник</span></div>
+  <div class="fol"><i></i><i></i><span>Жазылушылар: aru.kz және dias_q</span></div>
+  <div class="btns"><div>Жазылу ⌄</div><div>Хабарлама</div><div>Электрон…</div><div class="s">⌄</div></div>
+  <div class="hl"><div><i></i></div>Продюсер</div>
+  <div class="tabs"><i></i></div>
+  <div class="grid">
+    <div><span class="ttl">хайп</span><p>Басты<br><b>себеп</b></p><span class="pinI">📌</span></div>
+    <div><p>одан да<br><b>көп</b></p><span class="pinI">📌</span></div>
+    <div><p>сезім<br><b>тудыру</b></p><span class="pinI">📌</span></div>
+    <div></div><div></div><div></div>
+  </div>
+</div>
+<script>
+var v=(location.search.match(/v=(\w+)/)||[])[1]||'post';
+document.body.className=(v==='profile'||v==='link'?'ig':'tg')+' v-'+v+(v==='link'?' link':'');
+</script>
+</body></html>

@@ -1,0 +1,302 @@
+<!doctype html>
+<!-- Sky Cloud / block B "designer": page 1 = photo in a Figma selection box (orange corner handles) on a light page,
+     words under it, glitch into the full photo + name + drawn arrow + crown; page 2 = typography spec card over a
+     pixel-dot page (sky -> white wash -> sky) with floating glass items. Measured from after_crop.mp4 3.13-5.37 s
+     and 9.13-11.37 s (see spec.md). Content constants are at the top of the script. -->
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>Sky Cloud B designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #F0F0F0;
+           font-family: Inter, sans-serif; }
+  .page { position: absolute; inset: 0; overflow: hidden; }
+  .abs { position: absolute; }
+
+  /* ---------- page 1: selection box ---------- */
+  #p1in { position: absolute; inset: 0; background: #F0F0F0; }
+  #grp { position: absolute; inset: 0; transform-origin: 541.5px 927.5px; }
+  #box { position: absolute; left: 110px; top: 666px; width: 863px; height: 523px; overflow: visible;
+         background: linear-gradient(180deg, #747D93 0%, #687796 7%, #5E6F90 26%, #54617E 50%, #4A586E 76%, #43505F 95%, #454B5E 100%); }
+  .ph { position: absolute; opacity: 0; background-image: url(assets/card.jpg); background-repeat: no-repeat; }
+  #full { position: absolute; inset: 0; opacity: 0; background: url(assets/card.jpg) 50% 30% / cover no-repeat; }
+  #lbl { position: absolute; right: 56px; top: 54px; opacity: 0; color: #fff; font: 700 90px/1 Inter, sans-serif;
+         letter-spacing: -0.02em; white-space: nowrap; }
+  #deco { position: absolute; left: 0; top: 0; overflow: visible; }
+  .hdl { position: absolute; width: 25px; height: 25px; background: #EE6A0E; }
+  .word { position: absolute; color: #111; font: 500 57px/1 Inter, sans-serif; letter-spacing: -0.045em; white-space: nowrap;
+          opacity: 0; transform: translateX(-50%); }
+
+  /* ---------- page 2: spec card ---------- */
+  #sky { position: absolute; inset: 0; }
+  #wash { position: absolute; inset: 0; opacity: 0;
+          background: linear-gradient(180deg, rgba(243,245,250,1) 0%, rgba(243,245,250,1) 34%, rgba(240,244,250,.84) 72%, rgba(236,241,250,.58) 100%); }
+  #dots { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+  #items { position: absolute; inset: 0; }
+  .it { position: absolute; opacity: 0; }
+  .glass { border: 5px solid #fff; border-radius: 16px; box-sizing: border-box; background: rgba(186,208,250,.82);
+           box-shadow: 0 6px 18px rgba(40,80,170,.12); }
+  #card { position: absolute; left: 287px; top: 818px; width: 511px; height: 489px; border-radius: 16px; background: #F9F9FB;
+          box-shadow: 0 16px 0 -1px #AFBAD6, 0 30px 50px rgba(30,60,150,.20); opacity: 0; }
+  .lab { position: absolute; top: 26px; width: 160px; margin-left: -80px; text-align: center; color: #2A2E38;
+         font: 500 18px/23px Inter, sans-serif; letter-spacing: -0.015em; opacity: 0; }
+  .lab span { display: block; white-space: nowrap; }
+  .pill { position: absolute; height: 22px; border: 1.5px solid #4A4F5C; border-radius: 12px; box-sizing: border-box;
+          font: 500 12.5px/19px Inter, sans-serif; color: #2A2E38; text-align: center; letter-spacing: -0.01em; white-space: nowrap; }
+  #title { position: absolute; left: -8px; right: 0; top: 94px; text-align: center; color: #1A1A1E;
+           font: 500 116.5px/117px Inter, sans-serif; letter-spacing: -0.075em; }
+  #title span { display: inline-block; white-space: nowrap; position: relative; }
+  #caret { position: absolute; width: 7px; height: 98px; background: #5485EE; top: 224px; }
+  .sw { position: absolute; top: 371px; height: 26px; font: 500 22px/26px Inter, sans-serif; letter-spacing: -0.01em; white-space: nowrap; }
+  .sw i { position: absolute; left: -26px; top: 3px; width: 20px; height: 20px; border-radius: 50%; }
+  #desc { position: absolute; left: 0; right: 0; top: 420px; text-align: center; color: #80848E; font: 400 9.5px/14px Inter, sans-serif; }
+
+  /* ---------- global handle pill (shared overlay, may be dropped at assembly) ---------- */
+  #handle { position: absolute; left: 50%; top: 1590px; height: 98px; transform: translateX(-50%); box-sizing: border-box;
+            padding: 0 34px 0 28px; display: flex; align-items: center; gap: 18px; border-radius: 49px;
+            background: rgba(255,255,255,.22); border: 2px solid rgba(255,255,255,.55);
+            box-shadow: 0 10px 30px rgba(0,0,0,.07), inset 0 2px 6px rgba(255,255,255,.35);
+            color: #fff; font: 700 52px/1 Inter, sans-serif; letter-spacing: -0.02em; white-space: nowrap;
+            text-shadow: 0 1px 6px rgba(0,0,0,.08); z-index: 50; }
+
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="5" data-fps="30">
+
+  <!-- PAGE 1 -->
+  <div id="p1" class="page clip" data-start="0" data-duration="2.5" data-track-index="1">
+    <div id="p1in">
+      <div id="grp">
+        <div id="box">
+          <div class="ph" id="ph1"></div><div class="ph" id="ph2"></div><div class="ph" id="ph3"></div>
+          <div class="ph" id="ph4"></div><div class="ph" id="ph5"></div>
+          <div id="full"></div>
+          <div id="lbl"></div>
+          <svg id="deco" width="863" height="523" viewBox="0 0 863 523">
+            <path id="arrow" d="M405 166 C 440 205, 545 214, 598 172" fill="none" stroke="#141414" stroke-width="3.2" stroke-linecap="round"/>
+            <path id="arrowHead" d="M590 160 L612 162 L601 182 Z" fill="#141414" opacity="0"/>
+            <g id="crown" transform="translate(152 -26) rotate(-9)" opacity="0">
+              <g id="crownS">
+                <path d="M-66 30 L-74 -26 L-38 2 L-6 -46 L24 -2 L62 -30 L56 30 Z" fill="#0d0d0d"/>
+                <circle cx="-74" cy="-30" r="8" fill="#0d0d0d"/><circle cx="-6" cy="-50" r="8" fill="#0d0d0d"/><circle cx="62" cy="-34" r="8" fill="#0d0d0d"/>
+                <path d="M-64 14 L58 2 L58 12 L-64 24 Z" fill="#fff"/>
+                <path d="M-66 30 L56 30 L56 48 L-66 52 Z" fill="#0d0d0d"/>
+              </g>
+            </g>
+            <g id="star" transform="translate(234 -38)" opacity="0">
+              <circle r="38" fill="#F2F046" opacity=".35" filter="url(#glow)"/>
+              <path id="starS" d="M0 -27 L8 -9 L27 -8 L12 5 L17 24 L0 13 L-17 24 L-12 5 L-27 -8 L-8 -9 Z" fill="#F4EF3C" stroke="#E2D21F" stroke-width="2"/>
+            </g>
+            <defs><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="9"/></filter></defs>
+          </svg>
+        </div>
+        <div class="hdl" style="left:97.5px; top:653.5px"></div>
+        <div class="hdl" style="left:960.5px; top:653.5px"></div>
+        <div class="hdl" style="left:97.5px; top:1176.5px"></div>
+        <div class="hdl" style="left:960.5px; top:1176.5px"></div>
+        <div class="word" id="wL" style="left:282px; top:1230px"></div>
+        <div class="word" id="wR" style="left:792px; top:1207px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div id="p2" class="page clip" data-start="2.5" data-duration="2.5" data-track-index="2">
+    <svg id="sky" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <defs>
+        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#426BCF"/><stop offset=".07" stop-color="#426BCF"/><stop offset=".15" stop-color="#4B73D3"/>
+          <stop offset=".31" stop-color="#5A84E0"/><stop offset=".48" stop-color="#6B94EB"/><stop offset=".60" stop-color="#76A0F4"/>
+          <stop offset=".80" stop-color="#9AB8F4"/><stop offset=".92" stop-color="#B8CEF7"/><stop offset="1" stop-color="#C8D8F9"/>
+        </linearGradient>
+        <filter id="b40" x="-.3" y="-.5" width="1.6" height="2"><feGaussianBlur stdDeviation="40"/></filter>
+        <filter id="b24" x="-.3" y="-.5" width="1.6" height="2"><feGaussianBlur stdDeviation="24"/></filter>
+        <filter id="b60" x="-.3" y="-.5" width="1.6" height="2"><feGaussianBlur stdDeviation="60"/></filter>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#skyG)"/>
+      <!-- lower faint clouds -->
+      <path d="M-200 1760 C 100 1700, 300 1820, 600 1760 S 1000 1700, 1300 1760 L1300 2000 L-200 2000 Z" fill="#D2DEF8" filter="url(#b60)" opacity=".8"/>
+      <!-- grey underside -->
+      <path d="M-200 1400 C 100 1380, 350 1500, 560 1520 S 900 1330, 1300 1300 L1300 1420 C 900 1450, 760 1640, 540 1640 S 120 1520, -200 1540 Z" fill="#B3BCD1" filter="url(#b40)"/>
+      <!-- white crest -->
+      <path d="M-200 1230 C 100 1190, 330 1300, 560 1300 S 860 1110, 1300 1080 L1300 1240 C 900 1260, 780 1440, 540 1440 S 120 1330, -200 1360 Z" fill="#E4ECF8" filter="url(#b24)"/>
+    </svg>
+    <div id="wash"></div>
+    <canvas id="dots" width="1080" height="1920"></canvas>
+    <div id="items">
+      <div class="it" id="iTile" style="left:255px; top:1358px; width:120px; height:125px; background:#F8F9FB; border-radius:6px; box-shadow:0 6px 16px rgba(40,70,140,.10)">
+        <svg width="120" height="125" viewBox="0 0 120 125" id="tileDots"></svg>
+      </div>
+      <div class="it" id="iBlue" style="left:160px; top:1276px; width:76px; height:96px; background:#4F87F5; border:6px solid #fff; border-radius:12px; box-sizing:border-box; box-shadow:0 6px 16px rgba(40,80,170,.15)"></div>
+      <div class="it" id="iBlur" style="left:745px; top:670px; width:80px; height:80px; background:#4F87F5; border-radius:8px; filter:blur(3px)"></div>
+      <div class="it" id="iMusic" style="left:846px; top:586px; width:168px; height:176px; background:#fff; border-radius:34px; box-shadow:0 10px 24px rgba(40,80,170,.18)">
+        <div style="position:absolute; left:17px; top:17px; right:17px; bottom:17px; border-radius:22px; background:linear-gradient(180deg,#5B90F3,#4A80EE)"></div>
+        <svg id="note" width="168" height="176" viewBox="0 0 168 176" style="position:absolute;left:0;top:0">
+          <path d="M70 52 L112 44 L112 110" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
+          <path d="M70 52 L70 118" fill="none" stroke="#fff" stroke-width="9"/>
+          <ellipse cx="60" cy="120" rx="14" ry="12" fill="#fff"/><ellipse cx="102" cy="112" rx="14" ry="12" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="it glass" id="iGlassL" style="left:35px; top:1015px; width:203px; height:175px; background:rgba(170,198,248,.80)"></div>
+      <div class="it glass" id="iGlassT" style="left:138px; top:643px; width:219px; height:123px"></div>
+      <div class="it glass" id="iGlassR" style="left:880px; top:800px; width:62px; height:58px; border-width:3px; border-radius:8px; background:rgba(214,226,252,.85)"></div>
+    </div>
+    <div id="card">
+      <div class="lab" id="labL" style="left:87px"></div>
+      <div class="pill" style="left:195px; top:26px; width:119px">SF Pro Display</div>
+      <div class="pill" style="left:203px; top:53px; width:105px">Medium · -56</div>
+      <div class="lab" id="labR" style="left:424px"></div>
+      <div id="title"></div>
+      <div id="caret"></div>
+      <div class="sw" style="left:146px; color:#1E2230"><i style="background:#1B2A4E"></i>#1B2A4E</div>
+      <div class="sw" style="left:301px; color:#4F87F5"><i style="background:#4F87F5"></i>#4F87F5</div>
+      <div id="desc"></div>
+    </div>
+  </div>
+
+  <div id="handle" class="clip" data-start="0" data-duration="5" data-track-index="9">
+    <svg width="48" height="48" viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="12" fill="none" stroke="#fff" stroke-width="4.5"/>
+      <circle cx="24" cy="24" r="9.5" fill="none" stroke="#fff" stroke-width="4.5"/><circle cx="35" cy="13" r="3" fill="#fff"/></svg>
+    <span id="handleTxt"></span>
+  </div>
+</div>
+
+<script>
+  // ---------------- content ----------------
+  const WORD_L = "Басты", WORD_R = "себеп";            // under the selection box (page 1)
+  const NAME = "сенің_ник";                            // white label on the full photo (page 1)
+  const TITLE = ["Басты", "себеп"];                    // spec card title, two lines (page 2)
+  const DESC = ["Басты себеп — онсыз нәтиже болмас еді.", "Тректі қайта-қайта тыңдайды."];
+  const LABELS = [ // label sets that cycle on the card every 6 frames (left pair, right pair)
+    [["Reason", "Grund"], ["Raison", "Motivo"]],
+    [["Причина", "Ragione"], ["理由", "Razón"]],
+    [["Sebab", "Neden"], ["سبب", "Grund"]],
+    [["Main reason", "Hauptgrund"], ["Raison", "Причина"]],
+  ];
+  const HANDLE = "сенің_ник";
+
+  // ---------------- static content ----------------
+  const $ = (id) => document.getElementById(id);
+  $("wL").textContent = WORD_L; $("wR").textContent = WORD_R; $("lbl").textContent = NAME;
+  $("handleTxt").textContent = HANDLE;
+  $("title").innerHTML = TITLE.map((l, i) => `<span id="tl${i}">${l}</span>`).join("<br>");
+  $("desc").innerHTML = DESC.join("<br>");
+  // label sets as stacked layers (switched with opacity sets)
+  LABELS.forEach((set, k) => {
+    ["labL", "labR"].forEach((side, j) => {
+      const d = document.createElement("div");
+      d.className = "lab"; d.id = side + k; d.style.left = $(side).style.left;
+      d.innerHTML = set[j].map(s => `<span>${s}</span>`).join("");
+      $("card").appendChild(d);
+    });
+  });
+  // photo steps inside the box (box-local px, centred on the box centre); different crops of the one photo
+  const STEPS = [ // w, h, background-size, background-position
+    [133, 136, "190%", "50% 32%"], [251, 257, "cover", "50% 20%"], [347, 356, "260%", "47% 30%"],
+    [378, 388, "cover", "50% 70%"], [429, 441, "150%", "50% 28%"],
+  ];
+  STEPS.forEach((s, i) => {
+    const e = $("ph" + (i + 1));
+    e.style.width = s[0] + "px"; e.style.height = s[1] + "px";
+    e.style.left = (431.5 - s[0] / 2) + "px"; e.style.top = (261.5 - s[1] / 2) + "px";
+    e.style.backgroundSize = s[2]; e.style.backgroundPosition = s[3];
+  });
+  // tile dots (6x6, pitch 19)
+  (function () {
+    let h = ""; const al = [.9, .5, .8, .35, .7, .95, .6, .85, .4, .9, .55, .75];
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++)
+      h += `<circle cx="${12.5 + c * 19}" cy="${15 + r * 19}" r="2.6" fill="#555B6A" opacity="${al[(r * 7 + c * 5) % 12]}"/>`;
+    $("tileDots").innerHTML = h;
+  })();
+  // pixel-dot field: halftone dots (pitch 12) on a static blob field (seeded)
+  (function () {
+    let s = 7; const rnd = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const blobs = [];
+    for (let i = 0; i < 170; i++) blobs.push([rnd() * 1180 - 50, rnd() * 2020 - 50, 30 + rnd() * 46, 26 + rnd() * 40]);
+    const c = $("dots").getContext("2d"); c.fillStyle = "rgba(58,64,88,0.40)";
+    for (let y = 6; y < 1920; y += 12) for (let x = 6; x < 1080; x += 12) {
+      let f = 0;
+      for (const b of blobs) { const dx = (x - b[0]) / b[2], dy = (y - b[1]) / b[3]; const d = dx * dx + dy * dy; if (d < 6) f += Math.exp(-d); }
+      const r = 3.1 * Math.max(0, Math.min(1, (f - 0.42) / 0.45));
+      if (r > 0.5) { c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill(); }
+    }
+  })();
+  // caret after the last title line
+  function placeCaret() {
+    const t = $("tl" + (TITLE.length - 1));
+    $("caret").style.left = ($("title").offsetLeft + t.offsetLeft + t.offsetWidth + 21) + "px";
+  }
+
+  // ---------------- timeline ----------------
+  const F = (n) => n / 30;              // frames -> seconds
+  const P2 = 2.5;                         // page 2 start
+  const tl = gsap.timeline({ paused: true });
+
+  // page 1: selection box group grows from .72 with a quick blur (power4.out, 2 s)
+  tl.fromTo("#grp", { scale: 0.72 }, { scale: 1, duration: 2.0, ease: "power4.out" }, 0);
+  tl.fromTo("#grp", { filter: "blur(10px)" }, { filter: "blur(0px)", duration: F(4), ease: "none" }, 0);
+  // photo steps (hard swaps)
+  [0, 5, 10, 14, 19].forEach((f, i) => {
+    tl.set("#ph" + (i + 1), { opacity: 1 }, F(f));
+    if (i > 0) tl.set("#ph" + i, { opacity: 0 }, F(f));
+  });
+  // words under the box
+  tl.fromTo("#wL", { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: F(4), ease: "power2.out" }, F(1));
+  tl.fromTo("#wR", { opacity: 0, y: 50, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: F(3), ease: "power2.out" }, F(12));
+  // glitch f22-f25 into the full photo state
+  tl.set("#p1in", { filter: "brightness(2.0) contrast(1.2) saturate(0.5)" }, F(22));
+  tl.set(["#wL", "#wR"], { opacity: 0 }, F(22));
+  tl.set("#p1in", { filter: "brightness(2.0) contrast(1.2) saturate(0.5) invert(1) sepia(1) brightness(0.6)" }, F(23));
+  tl.set(["#ph5"], { opacity: 0 }, F(24));
+  tl.set(["#full", "#lbl"], { opacity: 1 }, F(24));
+  tl.set(["#wL", "#wR"], { opacity: 0.9 }, F(24));
+  tl.set("#p1in", { filter: "invert(1) blur(2px)" }, F(24));
+  tl.set("#p1in", { filter: "brightness(2.0) contrast(1.35) saturate(0.7)" }, F(25));
+  tl.set(["#wL", "#wR"], { opacity: 0 }, F(25));
+  tl.set("#p1in", { filter: "none" }, F(26));
+  // arrow draws on, then the crown and the star pop
+  const arrowLen = 230;
+  tl.fromTo("#arrow", { attr: { "stroke-dasharray": arrowLen, "stroke-dashoffset": arrowLen } },
+            { attr: { "stroke-dashoffset": 0 }, duration: F(13), ease: "power1.inOut" }, F(28));
+  tl.set("#arrowHead", { opacity: 1 }, F(41));
+  tl.set("#crown", { opacity: 1 }, F(52));
+  tl.fromTo("#crownS", { scale: 0.15, transformOrigin: "50% 100%" }, { scale: 1, duration: F(8), ease: "back.out(2.2)" }, F(52));
+  tl.set("#star", { opacity: 1 }, F(60));
+  tl.fromTo("#starS", { scale: 0.2, rotation: -40, transformOrigin: "50% 50%" }, { scale: 1, rotation: 0, duration: F(5), ease: "back.out(2.5)" }, F(60));
+
+  // page 2: dots, card, labels, wash, items
+  tl.fromTo("#dots", { opacity: 0 }, { opacity: 1, duration: F(4), ease: "none" }, P2 + F(3));
+  tl.fromTo("#card", { opacity: 0, scale: 0.955, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: F(4), ease: "power2.out" }, P2 + F(0.5));
+  tl.fromTo("#card", { x: -85 }, { x: 0, duration: F(48), ease: "power3.out", immediateRender: true }, P2 + F(1));
+  LABELS.forEach((_, k) => {
+    const t0 = P2 + F(7 + 6 * k);
+    tl.set(["#labL" + k, "#labR" + k], { opacity: 1 }, t0);
+    if (k > 0) tl.set(["#labL" + (k - 1), "#labR" + (k - 1)], { opacity: 0 }, t0);
+  });
+  tl.to("#wash", { opacity: 1, duration: F(8), ease: "sine.inOut" }, P2 + F(11));
+  tl.to("#wash", { opacity: 0, duration: F(9), ease: "sine.inOut" }, P2 + F(31));
+  tl.fromTo("#items", { x: -12 }, { x: 8, duration: 2.4, ease: "power2.out" }, P2);
+  const pop = (sel, f, n, from) => tl.fromTo(sel, Object.assign({ opacity: 0, scale: 0.85, filter: "blur(12px)" }, from || {}),
+                                              { opacity: 1, scale: 1, filter: "blur(0px)", duration: F(n), ease: "power2.out" }, P2 + F(f));
+  pop("#iTile", 16, 3);
+  pop("#iBlue", 22, 3);
+  pop("#iMusic", 26, 7, { scale: 0.9, filter: "blur(16px)" });
+  tl.fromTo("#note", { opacity: 0 }, { opacity: 1, duration: F(3), ease: "none" }, P2 + F(29));
+  pop("#iGlassL", 35, 5);
+  pop("#iGlassT", 46, 4);
+  tl.fromTo("#iBlur", { opacity: 0 }, { opacity: 0.85, duration: F(4), ease: "none" }, P2 + F(49));
+  pop("#iGlassR", 61, 5);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines.main = tl;
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeCaret); else placeCaret();
+  placeCaret();
+</script>
+</body>
+</html>

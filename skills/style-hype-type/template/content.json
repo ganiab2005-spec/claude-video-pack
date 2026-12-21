@@ -1,0 +1,447 @@
+{
+ "_source": "~/reels/faceless_week1.md, D3 R1 «Бұл 4 сөзді жазылуынша оқысаң, қате болады» (kinetic-type, 20 s)",
+ "duration": 20,
+ "dropouts": [
+  5.28,
+  9.28,
+  13.28,
+  16.28
+ ],
+ "voice": [
+  {
+   "t": 4.15,
+   "text": "breakfast"
+  },
+  {
+   "t": 6.85,
+   "text": "vegetable"
+  },
+  {
+   "t": 10.95,
+   "text": "interesting"
+  },
+  {
+   "t": 14.85,
+   "text": "different"
+  }
+ ],
+ "screens": [
+  {
+   "t": 0.0,
+   "bg": "black",
+   "fx": "glitch",
+   "lines": [
+    {
+     "text": "Сен"
+    }
+   ]
+  },
+  {
+   "t": 0.35,
+   "bg": "red",
+   "fx": "slide",
+   "lines": [
+    {
+     "text": "бұл 4 сөзді",
+     "style": "cond"
+    }
+   ]
+  },
+  {
+   "t": 0.75,
+   "bg": "white",
+   "fx": "slam",
+   "lines": [
+    {
+     "text": "қате"
+    }
+   ]
+  },
+  {
+   "t": 1.05,
+   "bg": "white",
+   "fx": "drop",
+   "exit": "dot",
+   "lines": [
+    {
+     "text": "қате"
+    },
+    {
+     "text": "айтып",
+     "style": "cond",
+     "color": "red",
+     "at": 0.15
+    },
+    {
+     "text": "жүрсің",
+     "dot": true,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "t": 1.9,
+   "bg": "red",
+   "fx": "stagger",
+   "lines": [
+    {
+     "text": "breakfast"
+    }
+   ],
+   "accents": [
+    {
+     "text": "№345",
+     "x": 770,
+     "y": 640,
+     "rot": -8,
+     "size": 70,
+     "at": 0.35
+    }
+   ]
+  },
+  {
+   "t": 2.6,
+   "bg": "black",
+   "fx": "drop",
+   "lines": [
+    {
+     "text": "break"
+    },
+    {
+     "text": "fast",
+     "style": "outline",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "t": 3.05,
+   "bg": "white",
+   "fx": "stretch",
+   "lines": [
+    {
+     "text": "breakfast"
+    }
+   ]
+  },
+  {
+   "t": 3.45,
+   "bg": "black",
+   "fx": "cut",
+   "lines": [
+    {
+     "text": "[БРЕЙК-",
+     "case": "keep"
+    },
+    {
+     "text": "фаст]",
+     "case": "keep"
+    }
+   ],
+   "strike": {
+    "type": "x",
+    "at": 0.25
+   }
+  },
+  {
+   "t": 4.1,
+   "bg": "red",
+   "fx": "slam",
+   "lines": [
+    {
+     "text": "[*БРЕК*-",
+     "case": "keep"
+    },
+    {
+     "text": "фэст]",
+     "case": "keep"
+    }
+   ]
+  },
+  {
+   "t": 4.7,
+   "bg": "white",
+   "fx": "drop",
+   "exit": "zoom",
+   "lines": [
+    {
+     "text": "таңғы ас",
+     "dot": true
+    },
+    {
+     "text": "break + fast =",
+     "style": "small",
+     "case": "keep",
+     "at": 0.3
+    },
+    {
+     "text": "түнгі «аштықты» бұзу",
+     "style": "small",
+     "case": "keep",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "t": 5.5,
+   "bg": "black",
+   "fx": "slam",
+   "lines": [
+    {
+     "text": "vegetable"
+    }
+   ],
+   "accents": [
+    {
+     "text": "№344",
+     "x": 770,
+     "y": 650,
+     "rot": -8,
+     "size": 70,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "t": 6.1,
+   "bg": "white",
+   "fx": "cut",
+   "lines": [
+    {
+     "text": "[ве-ге-",
+     "case": "keep"
+    },
+    {
+     "text": "ТЕЙ-бл]",
+     "case": "keep"
+    }
+   ],
+   "strike": {
+    "type": "line",
+    "at": 0.25,
+    "line": 1
+   }
+  },
+  {
+   "t": 6.8,
+   "bg": "red",
+   "fx": "stagger",
+   "lines": [
+    {
+     "text": "[*ВЕДЖ*-",
+     "case": "keep"
+    },
+    {
+     "text": "тэ-бл]",
+     "case": "keep"
+    }
+   ]
+  },
+  {
+   "t": 7.6,
+   "bg": "black",
+   "fx": "drop",
+   "exit": "whip",
+   "lines": [
+    {
+     "text": "көкөніс",
+     "dot": true
+    },
+    {
+     "text": "4 буын → 3 буын",
+     "style": "small",
+     "case": "keep",
+     "at": 0.35
+    }
+   ]
+  },
+  {
+   "t": 9.5,
+   "bg": "red",
+   "fx": "slide",
+   "lines": [
+    {
+     "text": "interesting",
+     "style": "cond"
+    }
+   ],
+   "accents": [
+    {
+     "text": "№445",
+     "x": 780,
+     "y": 640,
+     "rot": -8,
+     "size": 70,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "t": 10.2,
+   "bg": "black",
+   "fx": "cut",
+   "lines": [
+    {
+     "text": "[ин-тэ-",
+     "case": "keep"
+    },
+    {
+     "text": "РЕС-тиң]",
+     "case": "keep"
+    }
+   ],
+   "strike": {
+    "type": "x",
+    "at": 0.25
+   }
+  },
+  {
+   "t": 10.9,
+   "bg": "white",
+   "fx": "slam",
+   "lines": [
+    {
+     "text": "[*ИН*-",
+     "case": "keep"
+    },
+    {
+     "text": "трэс-тиң]",
+     "case": "keep"
+    }
+   ]
+  },
+  {
+   "t": 11.7,
+   "bg": "black",
+   "fx": "drop",
+   "exit": "dot",
+   "lines": [
+    {
+     "text": "қызықты",
+     "dot": true
+    }
+   ]
+  },
+  {
+   "t": 13.5,
+   "bg": "red",
+   "fx": "stagger",
+   "lines": [
+    {
+     "text": "different"
+    }
+   ],
+   "accents": [
+    {
+     "text": "№298",
+     "x": 780,
+     "y": 640,
+     "rot": -8,
+     "size": 70,
+     "at": 0.35
+    }
+   ]
+  },
+  {
+   "t": 14.2,
+   "bg": "white",
+   "fx": "cut",
+   "lines": [
+    {
+     "text": "[ди-фе-",
+     "case": "keep"
+    },
+    {
+     "text": "РЕНТ]",
+     "case": "keep"
+    }
+   ],
+   "strike": {
+    "type": "line",
+    "at": 0.25,
+    "line": 1
+   }
+  },
+  {
+   "t": 14.8,
+   "bg": "black",
+   "fx": "slam",
+   "lines": [
+    {
+     "text": "[*ДИФ*-",
+     "case": "keep"
+    },
+    {
+     "text": "рэнт]",
+     "case": "keep"
+    }
+   ]
+  },
+  {
+   "t": 15.6,
+   "bg": "white",
+   "fx": "drop",
+   "exit": "whip",
+   "lines": [
+    {
+     "text": "әртүрлі",
+     "dot": true
+    }
+   ]
+  },
+  {
+   "t": 16.5,
+   "bg": "black",
+   "fx": "drop",
+   "lines": [
+    {
+     "text": "әр сөзді"
+    },
+    {
+     "text": "тыңда",
+     "style": "cond",
+     "color": "red",
+     "at": 0.25
+    },
+    {
+     "text": "сайтта тыңдап",
+     "style": "small",
+     "case": "keep",
+     "at": 0.55
+    },
+    {
+     "text": "үйренуге болады",
+     "style": "small",
+     "case": "keep",
+     "at": 0.55
+    }
+   ]
+  },
+  {
+   "t": 17.8,
+   "bg": "red",
+   "fx": "drop",
+   "lines": [
+    {
+     "text": "500 сөз"
+    },
+    {
+     "text": "тегін",
+     "dot": true,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "t": 18.8,
+   "bg": "black",
+   "fx": "slam",
+   "lines": [
+    {
+     "text": "example.com",
+     "case": "keep"
+    }
+   ]
+  }
+ ]
+}

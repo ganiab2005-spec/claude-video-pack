@@ -1,0 +1,65 @@
+{
+ "sig": {
+  "source": "~/reels/clone-skycloud/blocks/A-speaker-text/assets/talk.mp4",
+  "size": 3761532,
+  "mtime": 1795132658,
+  "ss": 0.0,
+  "t": 0.0,
+  "model": "birefnet-portrait",
+  "infer": [
+   1024,
+   1024
+  ],
+  "refine": true,
+  "decontam": true,
+  "gf": [
+   8,
+   0.001,
+   3
+  ],
+  "temporal": "median3+ema",
+  "stride": 1,
+  "version": "0.3.0"
+ },
+ "ranges": null,
+ "report": {
+  "out": "assets/talk-matte.webm",
+  "frames": 105,
+  "wanted": 105,
+  "inferred": 105,
+  "fps_src": "30/1",
+  "size": "1080x1920",
+  "model": "birefnet-portrait",
+  "device": "torch-mps-fp16",
+  "infer_size": "1024x1024",
+  "stride": 1,
+  "load_s": 28.8,
+  "infer_s_per_frame": 55.368,
+  "infer_fps": 0.02,
+  "pass1_s": 5858.9,
+  "pass2_s": 31.2,
+  "refine_s_per_frame": 0.262,
+  "wall_s": 5890.7,
+  "overall_fps": 0.02,
+  "cuts": [
+   0.233,
+   0.267,
+   0.3,
+   0.333,
+   0.367,
+   0.433,
+   0.733,
+   0.767,
+   0.8,
+   0.833,
+   0.867,
+   0.933,
+   1.333,
+   2.467,
+   2.533,
+   2.567,
+   2.933,
+   2.967
+  ]
+ }
+}

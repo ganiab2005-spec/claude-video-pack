@@ -1,0 +1,34 @@
+{
+  "_note": "Example (Kazakh, @your_vocab_account): breakfast = break + fast. Times in seconds. See README for every field.",
+  "duration": 9,
+  "colors": {},
+  "titles": [
+    { "t": 0.1, "line1": "таңғы ас", "line2": "ораза ашу деген сөз", "out": 3.7 },
+    { "t": 3.9, "tag": "EN", "phrase": "бір сөз, екі бөлік" }
+  ],
+  "captions": [
+    { "t": 0.4, "text": "Ағылшынша *breakfast*{y} — таңғы ас." },
+    { "t": 2.0, "text": "Бірақ ішінде екі сөз жасырынған." },
+    { "t": 3.9, "text": "*break*{y} — бұзу, үзу," },
+    { "t": 5.3, "text": "*fast*{t} — ораза, ұзақ аштық." },
+    { "t": 6.8, "text": "Түнгі аштықты «бұзатын» ас: әңгіме, ғылым, құрмет, һәм ұқыпты өмір." }
+  ],
+  "cites": [
+    { "t": 0.4, "text": "Online Etymology Dictionary · breakfast (c. 1400)" }
+  ],
+  "items": [
+    { "type": "split", "full": "breakfast", "x": 540, "y": 820, "size": 140, "color": "white", "show": { "t": 0.6, "how": "rise" },
+      "split": 3.7, "splitDur": 0.8, "gap": 70, "slot": 300, "labelStep": 1.4,
+      "parts": [
+        { "text": "break", "color": "y", "label": "бұзу", "label2": "to break" },
+        { "text": "fast", "color": "t", "label": "ораза", "label2": "a fast" }
+      ] },
+    { "type": "line", "x1": 160, "y1": 1080, "x2": 920, "y2": 1080, "stroke": "grey", "width": 3, "dash": "14 5", "show": { "t": 1.2, "how": "fade" } },
+    { "type": "dot", "x": 160, "y": 1080, "r": 10, "color": "line", "show": { "t": 1.4 } },
+    { "type": "dot", "x": 920, "y": 1080, "r": 10, "color": "y", "show": { "t": 6.9 } },
+    { "type": "arrow", "x1": 170, "y1": 1080, "x2": 905, "y2": 1080, "stroke": "t", "width": 5, "show": { "t": 6.9, "how": "fade" } },
+    { "type": "text", "x": 540, "y": 1135, "text": "түн бойы аш → таңертең ас", "size": 34, "italic": true, "color": "t", "show": { "t": 7.1, "how": "write", "rate": 30 } },
+    { "type": "halo", "x": 920, "y": 1080, "r": 44, "show": { "t": 7.0 } }
+  ],
+  "audio": []
+}

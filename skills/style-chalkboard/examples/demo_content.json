@@ -1,0 +1,446 @@
+{
+ "_about": "Demo for @your_vocab_account: faceless_week1.md D5 R3 «Бір араб түбірі → 6 таныс сөз» in style-chalkboard.",
+ "duration": 24.0,
+ "logo": {
+  "top": "сөз",
+  "main": "5000"
+ },
+ "colors": {},
+ "timing": {},
+ "sfx": "auto",
+ "scenes": [
+  {
+   "_": "hook: Ғылым, ғалым, мұғалім: үшеуінің түбірі бір. 3 әріп.",
+   "start": 0,
+   "end": 4.8,
+   "cardAt": 0,
+   "exit": "pulse",
+   "card": {
+    "lines": [
+     "ع ل م"
+    ],
+    "size": 150,
+    "lineH": 250,
+    "minWidth": 520,
+    "grow": 2.35,
+    "highlights": [
+     {
+      "line": 0,
+      "color": "yellow",
+      "at": 3.0,
+      "dur": 0.9
+     }
+    ],
+    "raise": 48
+   },
+   "arrows": [
+    {
+     "x": 545,
+     "y": 600,
+     "len": 72,
+     "at": 0,
+     "out": 2.0
+    }
+   ],
+   "notes": [
+    {
+     "text": "Түбірі бір",
+     "x": 545,
+     "y": 420,
+     "size": 136,
+     "at": -0.5,
+     "out": 2.0,
+     "underline": 2
+    }
+   ],
+   "texts": [
+    {
+     "text": "ғылым · ғалым · мұғалім",
+     "style": "yellow",
+     "at": 2.95,
+     "dur": 1.1
+    },
+    {
+     "text": "үшеуінің түбірі бір: 3 әріп",
+     "style": "blue",
+     "at": 3.45,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "start": 4.8,
+   "end": 7.2,
+   "enter": "pulse",
+   "exit": "pulse",
+   "card": {
+    "lines": [
+     "عَلِمَ"
+    ],
+    "size": 150,
+    "lineH": 280,
+    "minWidth": 500,
+    "highlights": [
+     {
+      "line": 0,
+      "color": "yellow",
+      "at": 5.25,
+      "dur": 0.65
+     }
+    ],
+    "raise": 55
+   },
+   "arrows": [
+    {
+     "x": 545,
+     "y": 575,
+     "len": 72,
+     "at": 4.85,
+     "out": 6.7
+    }
+   ],
+   "notes": [
+    {
+     "text": "білді",
+     "x": 545,
+     "y": 395,
+     "size": 124,
+     "at": 5.0,
+     "perLetter": 0.12,
+     "out": 6.7
+    }
+   ],
+   "texts": [
+    {
+     "text": "'алима = білді",
+     "style": "yellow",
+     "at": 5.3,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "start": 7.2,
+   "end": 9.6,
+   "enter": "pulse",
+   "exit": "pulse",
+   "card": {
+    "lines": [
+     "عِلْم"
+    ],
+    "size": 150,
+    "lineH": 280,
+    "minWidth": 500,
+    "highlights": [
+     {
+      "line": 0,
+      "color": "yellow",
+      "at": 7.65,
+      "dur": 0.65
+     }
+    ],
+    "raise": 55
+   },
+   "arrows": [
+    {
+     "x": 545,
+     "y": 575,
+     "len": 72,
+     "at": 7.25,
+     "out": 9.1
+    }
+   ],
+   "notes": [
+    {
+     "text": "ғылым",
+     "x": 545,
+     "y": 395,
+     "size": 124,
+     "at": 7.4,
+     "perLetter": 0.12,
+     "out": 9.1
+    }
+   ],
+   "texts": [
+    {
+     "text": "'илм = білім",
+     "style": "yellow",
+     "at": 7.7,
+     "dur": 0.8
+    },
+    {
+     "text": "қазақша: ғылым",
+     "style": "blue",
+     "at": 8.15,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "start": 9.6,
+   "end": 12.0,
+   "enter": "pulse",
+   "exit": "pulse",
+   "card": {
+    "lines": [
+     "عَالِم"
+    ],
+    "size": 150,
+    "lineH": 280,
+    "minWidth": 500,
+    "highlights": [
+     {
+      "line": 0,
+      "color": "yellow",
+      "at": 10.05,
+      "dur": 0.65
+     }
+    ],
+    "raise": 55
+   },
+   "arrows": [
+    {
+     "x": 545,
+     "y": 575,
+     "len": 72,
+     "at": 9.65,
+     "out": 11.5
+    }
+   ],
+   "notes": [
+    {
+     "text": "ғалым",
+     "x": 545,
+     "y": 395,
+     "size": 124,
+     "at": 9.8,
+     "perLetter": 0.12,
+     "out": 11.5
+    }
+   ],
+   "texts": [
+    {
+     "text": "'аалим = ғалым",
+     "style": "yellow",
+     "at": 10.1,
+     "dur": 0.8
+    },
+    {
+     "text": "қазақша: ғалым",
+     "style": "blue",
+     "at": 10.55,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "start": 12.0,
+   "end": 14.4,
+   "enter": "pulse",
+   "exit": "pulse",
+   "card": {
+    "lines": [
+     "مُعَلِّم"
+    ],
+    "size": 150,
+    "lineH": 280,
+    "minWidth": 500,
+    "highlights": [
+     {
+      "line": 0,
+      "color": "yellow",
+      "at": 12.45,
+      "dur": 0.65
+     }
+    ],
+    "raise": 55
+   },
+   "arrows": [
+    {
+     "x": 545,
+     "y": 575,
+     "len": 72,
+     "at": 12.05,
+     "out": 13.9
+    }
+   ],
+   "notes": [
+    {
+     "text": "мұғалім",
+     "x": 545,
+     "y": 395,
+     "size": 124,
+     "at": 12.2,
+     "perLetter": 0.12,
+     "out": 13.9
+    }
+   ],
+   "texts": [
+    {
+     "text": "му'аллим = мұғалім",
+     "style": "yellow",
+     "at": 12.5,
+     "dur": 0.8
+    },
+    {
+     "text": "қазақша: мұғалім",
+     "style": "blue",
+     "at": 12.95,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "start": 14.4,
+   "end": 16.8,
+   "enter": "pulse",
+   "exit": "pulse",
+   "card": {
+    "lines": [
+     "مَعْلُوم"
+    ],
+    "size": 150,
+    "lineH": 280,
+    "minWidth": 500,
+    "highlights": [
+     {
+      "line": 0,
+      "color": "yellow",
+      "at": 14.85,
+      "dur": 0.65
+     }
+    ],
+    "raise": 55
+   },
+   "arrows": [
+    {
+     "x": 545,
+     "y": 575,
+     "len": 72,
+     "at": 14.45,
+     "out": 16.3
+    }
+   ],
+   "notes": [
+    {
+     "text": "мағлұм",
+     "x": 545,
+     "y": 395,
+     "size": 124,
+     "at": 14.6,
+     "perLetter": 0.12,
+     "out": 16.3
+    }
+   ],
+   "texts": [
+    {
+     "text": "ма'луум = белгілі",
+     "style": "yellow",
+     "at": 14.9,
+     "dur": 0.8
+    },
+    {
+     "text": "қазақша: мағлұм, мағлұмат",
+     "style": "blue",
+     "at": 15.35,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "start": 16.8,
+   "end": 20.6,
+   "enter": "pulse",
+   "exit": "fade",
+   "card": {
+    "lines": [
+     "عَلِيم",
+     "إِنَّهُ هُوَ السَّمِيعُ [الْعَلِيمُ]"
+    ],
+    "size": 78,
+    "lineH": 114,
+    "minWidth": 640,
+    "highlights": [
+     {
+      "line": 0,
+      "color": "yellow",
+      "at": 17.25,
+      "dur": 0.6
+     },
+     {
+      "line": 1,
+      "phrase": 0,
+      "color": "blue",
+      "at": 18.3,
+      "dur": 0.6
+     }
+    ]
+   },
+   "arrows": [
+    {
+     "x": 545,
+     "y": 600,
+     "len": 72,
+     "at": 16.85,
+     "out": 20.1
+    }
+   ],
+   "notes": [
+    {
+     "text": "бәрін білуші",
+     "x": 545,
+     "y": 420,
+     "size": 120,
+     "at": 17.0,
+     "perLetter": 0.11,
+     "out": 20.1
+    }
+   ],
+   "texts": [
+    {
+     "text": "'алиим = бәрін білуші",
+     "style": "yellow",
+     "at": 17.3,
+     "dur": 0.9
+    },
+    {
+     "text": "«Расында Ол — бәрін Естуші,\nбәрін Білуші» (26:220)",
+     "style": "blue",
+     "at": 18.4,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "start": 20.6,
+   "end": 24.0,
+   "notes": [
+    {
+     "text": "1 түбір → 6 сөз",
+     "x": 545,
+     "y": 560,
+     "size": 120,
+     "at": 20.75,
+     "perLetter": 0.1,
+     "underline": 2
+    }
+   ],
+   "texts": [
+    {
+     "text": "Сарф бөлімі түбір\nәріптерден басталады.",
+     "style": "yellow",
+     "y": 790,
+     "at": 22.1,
+     "dur": 1.0
+    },
+    {
+     "text": "2000 ереже · example.com",
+     "style": "blue",
+     "y": 940,
+     "at": 22.6,
+     "dur": 1.0
+    }
+   ]
+  }
+ ]
+}

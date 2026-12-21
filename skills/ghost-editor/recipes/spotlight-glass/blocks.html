@@ -1,0 +1,208 @@
+<!doctype html>
+<!-- Spotlight Glass: every block of the reference on one 7.4 s GSAP timeline.
+     Open in a browser to watch it; copy <style>, #ov and the timeline into a reel's index.html.
+     #plate is a placeholder: in a reel it is the speaker footage (keep the overlay ABOVE it).
+     Re-time the labels (tl.addLabel) to the word onsets of the reel. Words live in the WORDS object. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotlight Glass blocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Inter+Tight:wght@800&family=Great+Vibes&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+  :root { --acc: #FCFC3B; --ink: #fff; }
+  html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1080px; height: 1920px; transform-origin: 0 0;
+           background: #020202; overflow: hidden; font-family: Inter, sans-serif; color: var(--ink); }
+
+  /* ---- placeholder plate (replace by the footage) ---- */
+  #plate { position: absolute; inset: 0; }
+  #plate .cone { position: absolute; inset: 0;
+    background: radial-gradient(ellipse 22% 60% at 50% 0%, rgba(255,255,255,.22), rgba(255,255,255,0) 70%),
+                radial-gradient(ellipse 40% 6% at 50% 80%, rgba(255,255,255,.18), rgba(255,255,255,0) 70%); }
+  #plate .head { position: absolute; left: 487px; top: 700px; width: 106px; height: 130px; border-radius: 50%; background: #2a2a2a; }
+  #plate .body { position: absolute; left: 380px; top: 830px; width: 320px; height: 700px; border-radius: 140px 140px 30px 30px; background: #161616; }
+
+  /* ---- overlay ---- */
+  #ov { position: absolute; inset: 0; pointer-events: none; }
+  .glass { position: absolute; left: 230px; top: 215px; width: 620px; height: 960px; border-radius: 70px;
+           background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+           border: 2px solid rgba(255,255,255,.10); box-shadow: inset 0 2px 0 rgba(255,255,255,.12);
+           backdrop-filter: blur(2px); }
+  .glass .island { position: absolute; left: 50%; top: 43px; width: 136px; height: 32px; margin-left: -68px;
+           border-radius: 16px; background: #fff; }
+  .glass .check { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -10px 0 0 -23px;
+           border-radius: 50%; background: #fff; opacity: 0; display: grid; place-items: center; }
+  .loader { position: absolute; left: 50%; top: 340px; transform: translateX(-50%); display: flex; gap: 6px; }
+  .loader i { width: 36px; height: 36px; border-radius: 7px; background: var(--acc); opacity: .25; }
+  .spark { position: absolute; width: var(--s); height: var(--s); }
+  .spark::before, .spark::after { content: ""; position: absolute; left: 50%; top: 50%; background: var(--acc);
+           border-radius: 999px; transform: translate(-50%,-50%); }
+  .spark::before { width: 100%; height: var(--w); }
+  .spark::after  { width: var(--w); height: 100%; }
+  .swoosh { position: absolute; width: 220px; height: 8px; border-radius: 8px;
+           background: linear-gradient(90deg, rgba(255,255,255,0), #fff); }
+
+  .lockup { position: absolute; left: 0; right: 0; top: 420px; text-align: center; line-height: 1; }
+  .l1 { font: 500 76px/1 Inter, sans-serif; letter-spacing: -.03em; }
+  .l2 { margin-top: 4px; white-space: nowrap; }
+  .script { font: 112px/1 "Great Vibes", cursive; color: var(--acc); display: inline-block; }
+  .small { font: 500 60px/1 Inter, sans-serif; letter-spacing: -.03em; }
+  .big { position: relative; margin-top: -6px; font: 800 210px/1 "Inter Tight", sans-serif; letter-spacing: -.06em; }
+  .big .w { background: linear-gradient(180deg, #fff 30%, #b9b9b9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .big .dot { color: var(--acc); }
+  .big .b { display: inline-block; }
+  #bigB { position: absolute; left: 0; right: 0; top: 0; opacity: 0; }
+
+  .cursor { position: absolute; left: 800px; top: 150px; width: 52px; height: 52px; }
+  .scribble { position: absolute; left: 140px; top: 330px; width: 800px; height: 520px; overflow: visible; }
+
+  .card { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, #15150a, #000 70%); opacity: 0; }
+  .card .q1 { position: absolute; left: 0; right: 0; top: 820px; text-align: center; font: 500 48px/1 Inter, sans-serif; letter-spacing: -.03em; }
+  .card .q2 { position: absolute; left: 0; right: 0; top: 870px; text-align: center; font: 800 240px/1 "Inter Tight", sans-serif;
+              letter-spacing: -.06em; background: linear-gradient(90deg, #fff 25%, var(--acc)); -webkit-background-clip: text;
+              background-clip: text; color: transparent; filter: drop-shadow(0 0 30px rgba(252,252,59,.35)); }
+  .card .q3 { position: absolute; left: 640px; top: 1110px; font: 500 34px/1 Inter, sans-serif; }
+  .arc { position: absolute; left: 540px; top: 1000px; width: 0; height: 0; }
+  .arc svg { position: absolute; left: -260px; top: -260px; overflow: visible; }
+
+  .cta { position: absolute; left: 0; right: 0; top: 380px; text-align: center; opacity: 0; }
+  .cta .s { font: 500 56px/1 Inter, sans-serif; letter-spacing: -.03em; }
+  .cta .b { font: 800 200px/1 "Inter Tight", sans-serif; letter-spacing: -.06em;
+            background: linear-gradient(180deg, var(--acc), #d9e04a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cta .b .dot { color: var(--acc); -webkit-text-fill-color: var(--acc); }
+  .bub { position: absolute; border: 4px solid #fff; border-radius: 50%; opacity: 0; }
+  #replay { position: fixed; right: 16px; bottom: 16px; font: 500 14px Inter, sans-serif; padding: 8px 14px; border-radius: 8px; border: 0; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="plate"><div class="cone"></div><div class="head"></div><div class="body"></div></div>
+
+  <div id="ov">
+    <div class="glass" id="glass"><div class="island"></div>
+      <div class="check" id="check"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M6 13.5l5 5 9-11" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="loader" id="loader"><i></i><i></i><i></i><i></i><i></i></div>
+
+    <div class="spark" id="sp1" style="--s:130px;--w:24px;left:790px;top:560px"></div>
+    <div class="spark" id="sp2" style="--s:70px;--w:13px;left:200px;top:395px"></div>
+    <div class="spark" id="sp3" style="--s:40px;--w:8px;left:305px;top:822px"></div>
+    <div class="swoosh" id="sw1" style="left:-240px;top:300px;transform:rotate(14deg)"></div>
+    <div class="swoosh" id="sw2" style="left:-240px;top:470px;transform:rotate(-6deg)"></div>
+
+    <div class="lockup" id="lockup">
+      <div class="l1"><span id="l1a"></span><span id="l1b"></span></div>
+      <div class="l2"><span class="script" id="script"></span> <span class="small" id="on"></span></div>
+      <div class="big">
+        <div id="bigA"><span class="b"><span class="w" id="bigAw"></span><span class="dot">.</span></span></div>
+        <div id="bigB"><span class="b"><span class="w" id="bigBw"></span><span class="dot">.</span></span></div>
+      </div>
+    </div>
+
+    <svg class="cursor" id="cursor" viewBox="0 0 52 52"><path d="M44 6 L8 22 L24 27 L30 44 Z" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"/></svg>
+
+    <svg class="scribble" id="scribble" viewBox="0 0 800 520">
+      <path id="scrPath" d="M400 30 C640 20 790 120 770 260 C750 420 560 500 390 495 C200 490 30 420 35 260 C40 110 220 40 430 45 C560 48 640 70 690 110"
+            fill="none" stroke="#FCFC3B" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+
+    <div class="card" id="card">
+      <div class="q1" id="q1"></div><div class="q2" id="q2"></div><div class="q3" id="q3"></div>
+      <div class="arc" id="arc"><svg width="520" height="520" viewBox="-260 -260 520 520">
+        <path d="M 120 -199 A 232 232 0 0 1 199 -120" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+        <path d="M -120 199 A 232 232 0 0 1 -199 120" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+      </svg></div>
+    </div>
+
+    <div class="cta" id="cta"><div class="s" id="c1"></div><div class="b"><span id="c2"></span><span class="dot">.</span></div></div>
+    <div class="bub" id="bb1" style="left:330px;top:300px;width:40px;height:40px"></div>
+    <div class="bub" id="bb2" style="left:385px;top:290px;width:32px;height:32px"></div>
+    <div class="bub" id="bb3" style="left:432px;top:282px;width:18px;height:18px"></div>
+  </div>
+</div>
+<button id="replay">Replay</button>
+
+<script>
+// ---- the words of the reel (change these) ----
+const WORDS = { l1a: "You're", l1b: " not", script: "competing", on: "on", bigAw: "price", bigBw: "value",
+                q1: "Does your content", q2: "show", q3: "it?", c1: "Let's make it", c2: "pay" };
+for (const [id, t] of Object.entries(WORDS)) document.getElementById(id).textContent = t;
+
+function fit() {
+  const s = Math.min(innerWidth / 1080, innerHeight / 1920);
+  document.getElementById("stage").style.transform = `scale(${s}) translate(-50%,-50%)`;
+}
+addEventListener("resize", fit); fit();
+
+const blurIn = (el, at, extra = {}) => tl.fromTo(el, { opacity: 0, filter: "blur(18px)", scale: 1.15 },
+  { opacity: 1, filter: "blur(0px)", scale: 1, duration: .22, ease: "power3.out", ...extra }, at);
+
+const tl = gsap.timeline({ paused: true });
+// labels = word onsets; in a reel, set each to the onset in words.whisper.json
+tl.addLabel("open", 0).addLabel("old", .35).addLabel("verb", .85).addLabel("click", 2.9)
+  .addLabel("swap", 3.0).addLabel("out", 4.05).addLabel("cut", 4.55).addLabel("bloom", 5.85).addLabel("cta", 6.0);
+
+// whip-in (sfx: whoosh)
+tl.fromTo("#plate", { filter: "blur(22px)", x: -60 }, { filter: "blur(0px)", x: 0, duration: .18, ease: "power2.out" }, "open");
+// glass phone
+tl.fromTo("#glass", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: .2, ease: "power3.out" }, "open+=.12");
+// sparkles (sfx: pop each) + slow rotate between + and x
+["#sp1", "#sp2", "#sp3"].forEach((s, i) => {
+  tl.fromTo(s, { opacity: 0, scale: 0, rotate: -90 }, { opacity: 1, scale: 1, rotate: 0, duration: .25, ease: "back.out(2)" }, .1 + i * .06);
+  tl.to(s, { rotate: 45, duration: 1, yoyo: true, repeat: 1, ease: "sine.inOut" }, .5 + i * .1);
+});
+// swooshes
+tl.fromTo("#sw1", { x: 0, opacity: 1 }, { x: 900, opacity: 0, duration: .45, ease: "power2.in" }, .15);
+tl.fromTo("#sw2", { x: 0, opacity: 1 }, { x: 800, opacity: 0, duration: .5, ease: "power2.in" }, .3);
+// loader (sfx: tick per square)
+tl.to("#loader i", { opacity: 1, duration: .05, stagger: .09 }, .25).to("#loader", { opacity: 0, duration: .12 }, .8);
+// lockup: line 1, script verb wipes on like handwriting, big word from blur (sfx: riser into the big word)
+blurIn("#l1a", "old"); blurIn("#l1b", "old+=.08");
+tl.fromTo("#script", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .3, ease: "power1.inOut" }, "verb");
+blurIn("#on", "verb+=.2");
+blurIn("#bigA", "verb");
+// cursor drifts to the island and clicks (sfx: mouse click on "click")
+tl.fromTo("#cursor", { opacity: 0, x: 40, y: 20 }, { opacity: 1, x: 0, y: 0, duration: .2 }, 1.25)
+  .to("#cursor", { x: -250, y: 90, duration: 1.4, ease: "sine.inOut" }, 1.45)
+  .to("#cursor", { scale: .8, duration: .06, yoyo: true, repeat: 1 }, "click")
+  .to("#cursor", { opacity: 0, duration: .1 }, "swap+=.1");
+// morph: phone shrinks into an app icon with a check (sfx: ding), «not» drops, big word swaps
+tl.to("#glass", { left: 465, top: 45, width: 150, height: 150, borderRadius: 38, duration: .32, ease: "power3.inOut" }, "swap")
+  .to("#glass .island", { opacity: 0, duration: .1 }, "swap")
+  .to("#check", { opacity: 1, duration: .15 }, "swap+=.25")
+  .fromTo("#check", { scale: 0 }, { scale: 1, duration: .25, ease: "back.out(3)" }, "swap+=.25");
+tl.to("#l1b", { opacity: 0, filter: "blur(10px)", duration: .15 }, "swap");
+tl.to("#bigA", { opacity: 0, filter: "blur(16px)", duration: .14 }, "swap");
+blurIn("#bigB", "swap+=.12");
+tl.to(["#sp1", "#sp2", "#sp3"], { opacity: 0, scale: 0, duration: .15 }, "swap");
+// scribble ellipse draws around the lockup, then fades
+const len = document.getElementById("scrPath").getTotalLength();
+tl.fromTo("#scrPath", { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: .4, ease: "power2.out" }, "swap+=.2")
+  .to("#scribble", { opacity: 0, duration: .3 }, "swap+=.65");
+// streak-out: small words leave right with glow
+tl.to(["#l1a", "#script", "#on"], { x: 700, opacity: 0, filter: "blur(8px) drop-shadow(0 0 18px #FCFC3B)", duration: .35, ease: "power3.in", stagger: .04 }, "out");
+// whip-cut to the black card (sfx: whoosh; bass hit on the big word)
+tl.to("#ov > *:not(#card):not(#cta):not(.bub)", { opacity: 0, duration: .05 }, "cut")
+  .to("#plate", { opacity: 0, filter: "blur(20px)", duration: .05 }, "cut")
+  .to("#card", { opacity: 1, duration: .05 }, "cut");
+tl.fromTo("#card .q1, #card .q3", { opacity: 0, x: -120, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: .2, ease: "power3.out" }, "cut+=.05");
+tl.fromTo("#q2", { opacity: 0, x: -200, filter: "blur(16px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: .22, ease: "power3.out" }, "cut+=.05");
+tl.fromTo("#arc", { rotate: -40, opacity: 0 }, { rotate: 20, opacity: 1, duration: 1.3, ease: "sine.out" }, "cut+=.05");
+// bloom out of the card
+tl.to("#q2", { filter: "blur(14px) brightness(1.8)", duration: .15 }, "bloom").to("#card", { opacity: 0, duration: .15 }, "bloom");
+// focus-in on the plate + CTA (sfx: whoosh)
+tl.to("#plate", { opacity: 1, duration: .01 }, "cta")
+  .fromTo("#plate", { filter: "blur(25px)", scale: 1.06 }, { filter: "blur(0px)", scale: 1, duration: .3, ease: "power2.out", immediateRender: false }, "cta");
+tl.to("#cta", { opacity: 1, duration: .01 }, "cta");
+blurIn("#c1", "cta+=.05"); blurIn("#cta .b", "cta+=.12");
+tl.fromTo(".bub", { opacity: 0, y: 30, scale: .5 }, { opacity: 1, y: 0, scale: 1, duration: .3, stagger: .07, ease: "back.out(2)" }, "cta+=.1");
+tl.to({}, { duration: .1 }, 7.33);   // hold to 7.43 s
+
+document.fonts.ready.then(() => tl.play(0));
+document.getElementById("replay").onclick = () => tl.restart();
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<!-- Lime Studio: every block of variant A on one 10 s GSAP timeline.
+     Layer order (the point of the style): #plate -> #back (ribbon back half, tiles, behind-words)
+     -> #person (in a reel: the matte cut-out talk-matte.webm) -> #front (ribbon front half, cards, icons).
+     Re-time the labels (tl.addLabel) to the word onsets; words live in WORDS. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lime Studio blocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+  :root { --lime: #B8D432; --wall: #E8EDE0; --ink: #1C1C1C; }
+  html, body { margin: 0; height: 100%; background: #222; overflow: hidden; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden;
+           background: linear-gradient(180deg, #EEF1E8 0%, var(--wall) 62%, #F4F8EF 63%, #FAFCF6 100%); font-family: Inter, sans-serif; }
+  .layer { position: absolute; inset: 0; }
+  /* placeholder person (in a reel: the cut-out video) */
+  #person .head { position: absolute; left: 478px; top: 800px; width: 124px; height: 150px; border-radius: 50%; background: #3a2a22; }
+  #person .body { position: absolute; left: 390px; top: 945px; width: 300px; height: 520px; border-radius: 120px 120px 30px 30px; background: #151515; }
+  #person .chair { position: absolute; left: 330px; top: 1150px; width: 420px; height: 330px; border-radius: 60px; background: #4a2f22; z-index: -1; }
+  #ribbon, #ringBack, #ringFront { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: visible; }
+  .arc-text { font: 700 44px Inter, sans-serif; fill: var(--lime); }
+  .tiles { position: absolute; left: 70px; top: 560px; display: flex; gap: 18px;
+           -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
+  .tiles i { width: 300px; height: 260px; border-radius: 22px; background: linear-gradient(135deg, #2b3138, #0d1013); display: block; }
+  .bw { position: absolute; left: 0; right: 0; top: 700px; text-align: center; color: var(--lime); opacity: 0; }
+  .bw .s { font: 700 40px Inter, sans-serif; margin-bottom: -18px; }
+  .bw .b { font: italic 800 190px/1 "Playfair Display", serif; letter-spacing: -.02em; text-shadow: 0 8px 30px rgba(120,150,0,.25); }
+  .card { position: absolute; left: 320px; top: 1060px; padding: 18px 34px; border-radius: 18px; background: rgba(255,255,255,.82);
+          box-shadow: 0 14px 40px rgba(0,0,0,.12); transform: rotate(-6deg); opacity: 0; backdrop-filter: blur(6px); }
+  .card b { display: block; font: 700 44px Inter, sans-serif; color: var(--ink); }
+  .card span { font: 400 22px Inter, sans-serif; color: #6b6b6b; }
+  .icon { position: absolute; width: 120px; height: 120px; border-radius: 30px; display: grid; place-items: center; color: #fff;
+          font: 700 56px Inter, sans-serif; box-shadow: 0 16px 30px rgba(0,0,0,.25); opacity: 0; }
+  /* designed page */
+  #page { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 35%, #fff 0, #F2FAEE 35%, #DDEFB8 100%); }
+  #page .circle { position: absolute; left: 280px; top: 330px; width: 520px; height: 520px; border-radius: 50%; background: #fff;
+                  box-shadow: 0 0 0 14px rgba(184,212,50,.25), 0 30px 60px rgba(120,150,0,.2); overflow: hidden; }
+  #page .circle .h { position: absolute; left: 200px; top: 150px; width: 120px; height: 140px; border-radius: 50%; background: #3a2a22; }
+  #page .circle .b { position: absolute; left: 120px; top: 280px; width: 280px; height: 300px; border-radius: 120px 120px 0 0; background: #151515; }
+  #rings { position: absolute; left: 190px; top: 240px; width: 700px; height: 700px; overflow: visible; }
+  .search { position: absolute; left: 150px; top: 1010px; width: 780px; height: 110px; border-radius: 55px; background: #fff;
+            box-shadow: 0 12px 30px rgba(0,0,0,.08); display: flex; align-items: center; gap: 22px; padding: 0 30px; box-sizing: border-box;
+            font: 600 46px Inter, sans-serif; color: var(--ink); }
+  .search .dot { width: 64px; height: 64px; border-radius: 50%; background: var(--lime); flex: none; }
+  .profiles { position: absolute; left: 150px; top: 1170px; display: flex; gap: 30px; }
+  .profiles i { width: 240px; height: 280px; border-radius: 26px; background: #fff; box-shadow: 0 12px 30px rgba(0,0,0,.08); position: relative; }
+  .profiles i::before { content: ""; position: absolute; left: 80px; top: 40px; width: 80px; height: 80px; border-radius: 50%; background: var(--lime); }
+  .profiles i::after { content: ""; position: absolute; left: 40px; bottom: 50px; height: 14px; width: var(--p, 60%); border-radius: 7px; background: var(--lime); }
+  /* film strip, timeline, app row */
+  .film { position: absolute; left: 90px; top: 560px; width: 900px; height: 300px; border-radius: 20px; background: #101214; opacity: 0;
+          box-shadow: 0 20px 40px rgba(0,0,0,.3); }
+  .film::before, .film::after { content: ""; position: absolute; left: 20px; right: 20px; height: 18px;
+          background: repeating-linear-gradient(90deg, #e9e9e9 0 18px, transparent 18px 40px); }
+  .film::before { top: 14px; } .film::after { bottom: 14px; }
+  .timeline { position: absolute; left: 230px; top: 1330px; width: 620px; height: 110px; border-radius: 22px; background: #15181b; opacity: 0;
+              box-shadow: 0 16px 30px rgba(0,0,0,.3); }
+  .timeline i { position: absolute; top: 24px; height: 26px; border-radius: 6px; background: var(--lime); }
+  .timeline .ph { position: absolute; left: 330px; top: 8px; width: 4px; height: 94px; background: #fff; border-radius: 2px; }
+  #replay { position: fixed; right: 16px; bottom: 16px; font: 500 14px Inter, sans-serif; padding: 8px 14px; border-radius: 8px; border: 0; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" id="back">
+    <svg id="ribbon" viewBox="0 0 1080 1920">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#B8D432"/><stop offset="1" stop-color="#E6F2A8"/></linearGradient></defs>
+      <path id="rib" d="M600 80 C 560 200, 420 260, 470 380 C 520 500, 640 520, 600 640" fill="none" stroke="url(#lg)" stroke-width="70" stroke-linecap="round"/>
+      <path id="arcPath" d="M330 760 Q 540 600 750 760" fill="none"/>
+      <text class="arc-text" id="arcText"><textPath href="#arcPath" startOffset="50%" text-anchor="middle" id="arcTP"></textPath></text>
+    </svg>
+    <svg id="ringBack" viewBox="0 0 1080 1920"><path id="rb" d="M200 1430 A 340 90 0 0 1 880 1430" fill="none" stroke="#B8D432" stroke-width="60" stroke-linecap="round" opacity=".9"/></svg>
+    <div class="tiles" id="tiles"><i></i><i></i><i></i></div>
+    <div class="film" id="film"></div>
+    <div class="bw" id="bw1"><div class="s"></div><div class="b"></div></div>
+    <div class="bw" id="bw2"><div class="s"></div><div class="b"></div></div>
+    <div class="bw" id="bw3"><div class="s"></div><div class="b"></div></div>
+    <div class="bw" id="bw4" style="top:610px"><div class="s"></div><div class="b"></div></div>
+  </div>
+
+  <div class="layer" id="person"><div class="chair"></div><div class="body"></div><div class="head"></div></div>
+
+  <div class="layer" id="front">
+    <svg id="ringFront" viewBox="0 0 1080 1920"><path id="rf" d="M880 1430 A 340 90 0 0 1 200 1430" fill="none" stroke="url(#lg)" stroke-width="60" stroke-linecap="round"/></svg>
+    <div class="card" id="name"><b id="nameB"></b><span id="nameS"></span></div>
+    <div class="icon" id="ic1" style="left:150px;top:1050px;background:linear-gradient(135deg,#f9a33c,#d6249f 55%,#6a3bd8)">◎</div>
+    <div class="icon" id="ic2" style="left:800px;top:950px;background:#1877F2">f</div>
+    <div class="icon" id="ic3" style="left:820px;top:1180px;width:90px;height:90px;font-size:40px;background:#0A66C2">in</div>
+    <div class="timeline" id="timeline"><i style="left:30px;width:120px"></i><i style="left:165px;width:90px"></i><i style="left:270px;width:160px"></i><i style="left:445px;width:140px"></i><div class="ph"></div></div>
+    <div class="icon" id="ap1" style="left:330px;top:1300px;background:linear-gradient(135deg,#f9a33c,#d6249f,#6a3bd8)">▶</div>
+    <div class="icon" id="ap2" style="left:480px;top:1300px;background:#000">♪</div>
+    <div class="icon" id="ap3" style="left:630px;top:1300px;background:#fff;color:#ff0033">▶</div>
+  </div>
+
+  <div id="page">
+    <svg id="rings" viewBox="0 0 700 700">
+      <path id="pagePath" d="M60 350 A 290 290 0 0 1 640 350" fill="none"/>
+      <text class="arc-text" style="font-size:40px"><textPath href="#pagePath" startOffset="50%" text-anchor="middle" id="pageTP"></textPath></text>
+      <circle id="ring1" cx="350" cy="350" r="338" fill="none" stroke="#B8D432" stroke-width="10" stroke-linecap="round" stroke-dasharray="500 1511"/>
+      <circle id="ring2" cx="350" cy="350" r="322" fill="none" stroke="#B8D432" stroke-width="6" stroke-linecap="round" stroke-dasharray="260 1562" opacity=".6"/>
+    </svg>
+    <div class="circle"><div class="b"></div><div class="h"></div></div>
+    <div class="search"><div class="dot"></div><span id="typed"></span></div>
+    <div class="profiles"><i style="--p:70%"></i><i style="--p:45%"></i><i style="--p:85%"></i></div>
+  </div>
+</div>
+<button id="replay">Replay</button>
+
+<script>
+const WORDS = {
+  arc: "My name is", name: "Hera Rose", title: "CEO of Personal Brand Launch",
+  bw: [["I'm the CEO of", "Personal"], ["Launch, the", "social"], ["marketing", "agency"], ["and committed", "editors"]],
+  page: "Currently we are looking", typed: "hard-working"
+};
+document.getElementById("arcTP").textContent = WORDS.arc;
+document.getElementById("nameB").textContent = WORDS.name;
+document.getElementById("nameS").textContent = WORDS.title;
+document.getElementById("pageTP").textContent = WORDS.page;
+WORDS.bw.forEach(([s, b], i) => { const el = document.getElementById("bw" + (i + 1)); el.querySelector(".s").textContent = s; el.querySelector(".b").textContent = b; });
+
+function fit() { const s = Math.min(innerWidth / 1080, innerHeight / 1920); document.getElementById("stage").style.transform = `scale(${s}) translate(-50%,-50%)`; }
+addEventListener("resize", fit); fit();
+
+const tl = gsap.timeline({ paused: true });
+const draw = (sel, at, dur) => { const p = document.querySelector(sel), L = p.getTotalLength();
+  tl.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: dur, ease: "power2.inOut" }, at); };
+const blurIn = (sel, at, d = .2) => tl.fromTo(sel, { opacity: 0, filter: "blur(14px)", y: 30 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: d, ease: "power3.out", immediateRender: false }, at);
+const out = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: .12 }, at);
+const shake = at => tl.fromTo("#stage", { x: 0 }, { x: 6, duration: .04, repeat: 5, yoyo: true, ease: "none", immediateRender: false }, at);
+const smear = at => tl.to("#stage", { filter: "blur(18px)", x: -40, duration: .08, yoyo: true, repeat: 1, ease: "power2.in" }, at);
+
+// labels = word onsets
+tl.addLabel("open", 0).addLabel("name", .6).addLabel("w1", 2.0).addLabel("w2", 3.25).addLabel("w3", 3.75)
+  .addLabel("icons", 4.0).addLabel("page", 5.0).addLabel("type", 5.6).addLabel("film", 6.75).addLabel("tline", 7.5)
+  .addLabel("apps", 8.6).addLabel("end", 9.4);
+
+// ribbon + ring (sfx: soft riser), arc text
+draw("#rib", "open", .5); draw("#rb", "open+=.25", .35); draw("#rf", "open+=.35", .35);
+tl.fromTo("#arcText", { opacity: 0 }, { opacity: 1, duration: .2 }, "open+=.05").to("#arcText", { opacity: 0, duration: .15 }, "open+=.6");
+// tiles behind the head
+tl.fromTo("#tiles i", { opacity: 0, y: 60, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: .25, stagger: .08, ease: "power3.out" }, "open+=.4");
+// name card on the ribbon (sfx: pop)
+tl.fromTo("#name", { opacity: 0, scale: .8, rotate: -14 }, { opacity: 1, scale: 1, rotate: -6, duration: .3, ease: "back.out(2)" }, "name")
+  .to("#name", { opacity: 0, y: 20, duration: .15 }, "w2-=.15");
+// behind-head words (sfx: whoosh-in, small shake on each)
+blurIn("#bw1", "w1"); shake("w1"); out("#bw1", "w2");
+blurIn("#bw2", "w2"); out("#bw2", "w3");
+blurIn("#bw3", "w3"); shake("w3"); out("#bw3", "page");
+// 3D social icons (sfx: pop each)
+["#ic1", "#ic2", "#ic3"].forEach((s, i) => tl.fromTo(s, { opacity: 0, scale: 0, rotate: -25 }, { opacity: 1, scale: 1, rotate: i % 2 ? 10 : -8, duration: .25, ease: "back.out(2.5)" }, `icons+=${i * .1}`));
+tl.to(["#ic1", "#ic2", "#ic3", "#tiles"], { opacity: 0, duration: .1 }, "page-=.05");
+// designed page (sfx: whoosh, keyboard ticks)
+smear("page-=.08");
+tl.to("#page", { opacity: 1, duration: .05 }, "page");
+tl.fromTo("#page .circle", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .3, ease: "back.out(1.6)" }, "page");
+tl.fromTo("#rings", { opacity: 0 }, { opacity: 1, duration: .2 }, "page+=.1")
+  .fromTo(["#ring1", "#ring2"], { rotate: -60, svgOrigin: "350 350" }, { rotate: 40, svgOrigin: "350 350", duration: 1.6, ease: "sine.out" }, "page+=.1");
+tl.fromTo(".search", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .2 }, "page+=.25");
+const typeOn = (id, text, at, dur) => { const el = document.getElementById(id); el.innerHTML = [...text].map(c => `<span style="opacity:0">${c === " " ? "&nbsp;" : c}</span>`).join(""); tl.to(el.children, { opacity: 1, duration: .01, stagger: dur / text.length, ease: "none" }, at); };
+typeOn("typed", WORDS.typed, "type", .7);
+tl.fromTo(".profiles i", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .25, stagger: .08, ease: "power3.out" }, "type+=.1");
+smear("film-=.08");
+tl.to("#page", { opacity: 0, duration: .05 }, "film");
+// film strip + its word behind the head
+tl.fromTo("#film", { opacity: 0, scale: 1.1, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .25, ease: "power3.out" }, "film");
+blurIn("#bw4", "film+=.1"); shake("film+=.1");
+// editor timeline, then the app row (sfx: click, pops)
+tl.fromTo("#timeline", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .2 }, "tline")
+  .fromTo("#timeline .ph", { x: -300 }, { x: 250, duration: .9, ease: "none" }, "tline")
+  .to("#timeline", { opacity: 0, duration: .12 }, "apps-=.15");
+["#ap1", "#ap2", "#ap3"].forEach((s, i) => tl.fromTo(s, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .22, ease: "back.out(2.5)" }, `apps+=${i * .08}`));
+// end: the film strip and words blur away, the ribbon stays
+tl.to(["#film", "#bw4", "#ap1", "#ap2", "#ap3"], { opacity: 0, filter: "blur(14px)", duration: .25 }, "end");
+tl.to({}, { duration: .35 }, 9.6);
+
+document.fonts.ready.then(() => tl.play(0));
+document.getElementById("replay").onclick = () => tl.restart();
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- Block A speaker-text (Sky Cloud clone), hook moment 0-2.4 s of after_crop.mp4.
+     Plate = assets/plate.mp4 (talk.mp4 copy, speaker matted onto a near-black studio plate by prep.sh).
+     All numbers come from spec.md. Tweens only. -->
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>A speaker-text</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,500..800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #121011; }
+  #plateWrap { position: absolute; inset: 0; transform-origin: 540px 900px; }
+  #plate { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+  /* text group; transform-origin = centre of word 1 (spec: 420.8, 1160.4) */
+  #grp { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 420.8px 1160.4px; }
+  .w { position: absolute; white-space: nowrap; line-height: 1; font-family: Inter, sans-serif;
+       font-optical-sizing: none; font-variation-settings: 'opsz' 14; opacity: 0; }
+  .white { color: #fff; }
+  #w1 { font-size: 152px; font-weight: 700; letter-spacing: -0.055em; }
+  #w3 { font-size: 88px; font-weight: 700; letter-spacing: -0.025em;
+        background: linear-gradient(180deg, #dfe8f7 0%, #c0cce3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .blue { font-size: 88px; font-weight: 700; letter-spacing: -0.025em; color: #76a8f1;
+          text-shadow: 0 0 3px rgba(120,170,255,.8), 0 0 12px rgba(70,130,245,.65), 0 0 30px rgba(50,105,235,.5), 0 0 56px rgba(40,90,220,.35); }
+  #w4 { opacity: 1; }
+  #w4 span { display: inline-block; opacity: 0; }
+
+  #streak { position: absolute; top: 1373px; height: 5px; left: 0; width: 100px; transform-origin: 0 50%; border-radius: 2px; opacity: 0;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.75) 55%, #fff 100%);
+            box-shadow: 0 0 5px rgba(255,255,255,.85), 0 0 14px rgba(180,205,255,.55); }
+
+  #pill { position: absolute; left: 540px; top: 1649px; height: 97px; box-sizing: border-box; transform: translate(-50%, -50%);
+          display: flex; align-items: center; gap: 20px; padding: 0 37px 0 31px; border-radius: 49px; opacity: 0;
+          border: 2px solid rgba(255,255,255,.72);
+          background: linear-gradient(180deg, rgba(255,255,255,.68) 0%, rgba(255,255,255,.52) 28%, rgba(255,255,255,.43) 50%,
+                      rgba(255,255,255,.46) 66%, rgba(255,255,255,.57) 92%);
+          -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+          box-shadow: inset 0 0 12px rgba(255,255,255,.35), 0 10px 28px rgba(0,0,0,.45);
+          font: 700 50px/1 Inter, sans-serif; letter-spacing: -0.015em; font-variation-settings: 'opsz' 14; color: #fff; white-space: nowrap;
+          text-shadow: 0 1px 2px rgba(0,0,0,.18); }
+  #pill svg { width: 44px; height: 44px; flex: none; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="3" data-fps="30">
+  <div id="plateWrap">
+    <video id="plate" src="assets/plate.mp4" data-start="0" data-duration="3" data-media-start="0" data-track-index="0" data-has-audio="true" playsinline></video>
+  </div>
+
+  <div id="grp">
+    <div class="w white" id="w1">Неге</div>
+    <div class="w blue" id="w2">бір ғана</div>
+    <div class="w" id="w3">видео</div>
+    <div class="w blue" id="w4"><span>ж</span><span>а</span><span>р</span><span>ы</span><span>л</span><span>а</span><span>д</span><span>ы</span><span>?</span></div>
+    <div id="streak"></div>
+  </div>
+
+  <div id="pill">
+    <svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="4.8"><rect x="3" y="3" width="38" height="38" rx="11"/><circle cx="22" cy="22" r="9"/><circle cx="33" cy="11" r="1.6" fill="#fff" stroke="none"/></svg>
+    <span>@сенің_ник</span>
+  </div>
+</div>
+
+<script>
+// ---- layout (spec.md, ours px). cx = centre x, base = baseline y; Inter line-height:1 baseline sits at 0.8633em
+const BASE = 0.8633;
+const L = {
+  w1: { cx: 420.8, base: 1215.2, fs: 152 },
+  w2: { cx: 518.0, base: 1262.5, fs: 88 },
+  w3: { cx: 630.5, base: 1306.0, fs: 88 },
+  w4: { cx: 516.8, base: 1364.5, fs: 88 },
+};
+for (const id in L) { const e = document.getElementById(id), o = L[id];
+  e.style.left = o.cx + 'px'; e.style.top = (o.base - BASE * o.fs) + 'px'; }
+// word 4 extents for the streak (measured from render 1, see spec.md)
+const W4L = 274, W4W = 485;
+
+const tl = gsap.timeline({ paused: true });
+gsap.set('.w', { xPercent: -50 });
+
+// ---- plate: defocus intro (ref f00 heavy blur, f01 ~9px, f02 ~2px, f03 sharp)
+tl.fromTo('#plateWrap', { filter: 'blur(22px)', scale: 1.04 }, { filter: 'blur(0px)', scale: 1, duration: 0.32, ease: 'power2.out' }, 0);
+
+// ---- group: measured scale + float of word 1 (ref 10 fps samples, ours px)
+const S = [[0.067,1.215],[0.1,1.205],[0.2,1.155],[0.3,1.10],[0.4,1.075],[0.5,1.044],[0.6,1.033],[0.7,1.019],[0.8,1.01],[0.9,1.004],[1.0,1.0]];
+const P = [[0.067,-44,-31],[0.1,-44,-32.5],[0.2,-44,-38.5],[0.3,-34,0],[0.4,-40,10.5],[0.5,-35,3],[0.6,-31,-18],[0.7,-33.5,-34],
+           [0.8,-31.5,-30],[0.9,-23.5,-16.5],[1.0,-13,-9.5],[1.1,-8,-9.5],[1.2,-8,-9.5],[1.3,-5,-5.5],[1.4,-3,0.5],[1.5,-0.5,3],
+           [1.6,0,0],[1.7,0,-8],[2.0,-2,-18],[2.4,-4,-26],[3.0,-8,-34]];
+tl.set('#grp', { scale: S[0][1], x: P[0][1], y: P[0][2] }, 0);
+for (let i = 1; i < S.length; i++) tl.to('#grp', { scale: S[i][1], duration: S[i][0] - S[i-1][0], ease: 'none' }, S[i-1][0]);
+for (let i = 1; i < P.length; i++) tl.to('#grp', { x: P[i][1], y: P[i][2], duration: P[i][0] - P[i-1][0], ease: 'sine.inOut' }, P[i-1][0]);
+
+// ---- word 1: on at frame 2, motion-blurred -> sharp by 0.3
+tl.fromTo('#w1', { opacity: 1, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.23, ease: 'power2.out' }, 0.067);
+
+// ---- words 2, 3: rise in from below, small, blurred (ghost frame then settled next frame)
+const rise = (sel, t) => tl.fromTo(sel, { opacity: 0.2, y: 60, scale: 0.72, filter: 'blur(12px)' },
+  { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power2.out' }, t);
+rise('#w2', 0.35);
+rise('#w3', 0.65);
+
+// ---- word 4: typed letter by letter, each letter oblique + blurred -> solid
+tl.fromTo('#w4 span', { opacity: 0, x: 12, scale: 0.86, skewX: -14, filter: 'blur(5px)' },
+  { opacity: 1, x: 0, scale: 1, skewX: 0, filter: 'blur(0px)', duration: 0.1, ease: 'power2.out', stagger: 0.069 }, 0.87);
+
+// ---- streak under word 4: head/tail as fractions of word-4 width (ref f09-f16), gone at 1.7
+const H = [[0.9,-.085,-.09],[1.0,-.04,-.06],[1.1,.043,-.043],[1.2,.139,0],[1.3,.342,.118],[1.4,.513,.235],[1.5,.833,.438],[1.6,1.132,.62],[1.66,1.30,.95]];
+const sx = f => W4L + f * W4W;
+tl.set('#streak', { x: sx(H[0][2]), scaleX: (H[0][1]-H[0][2]) * W4W / 100, opacity: 1 }, H[0][0]);
+for (let i = 1; i < H.length; i++) tl.to('#streak', { x: sx(H[i][2]), scaleX: (H[i][1]-H[i][2]) * W4W / 100, duration: H[i][0]-H[i-1][0], ease: 'none' }, H[i-1][0]);
+tl.to('#streak', { opacity: 0, duration: 0.06, ease: 'none' }, 1.6);
+
+// ---- handle pill: fades in 0.55-0.72 (ref f06 half, f07 full)
+tl.fromTo('#pill', { opacity: 0, filter: 'blur(4px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.17, ease: 'power1.out' }, 0.55);
+
+tl.to({}, { duration: 3 }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

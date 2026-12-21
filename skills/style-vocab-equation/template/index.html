@@ -1,0 +1,106 @@
+<!doctype html>
+<!-- vocab-equation template (clone of DcPk6-XOLLi). All content lives in content.json (read synchronously).
+     Geometry is the reference's at layout.scale = 1 (card 336 px centred at y 440, equation 52 px, baseline 691);
+     layout.scale / layout.shiftY / layout.align place it for a faceless plate. Hard cuts only (tl.set). -->
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>vocab-equation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+  #bgv { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #grp { position: absolute; inset: 0; }
+  .item { position: absolute; inset: 0; opacity: 0; }
+  .card { position: absolute; left: 540px; overflow: hidden; }
+  .card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .row { position: absolute; display: flex; align-items: flex-start; white-space: nowrap; line-height: 1; }
+  .row.center { left: 0; width: 1080px; justify-content: center; }
+  .ph { display: inline-block; text-shadow: var(--ring); }
+  .ph .ln { display: block; height: 1em; }
+  .u { position: relative; }
+  .u::after { content: ''; position: absolute; left: 3px; right: 2px; top: 1.21em; height: 4px; background: var(--text);
+    box-shadow: 0 0 0 3.5px var(--outline), 0 0 8px 3px rgba(0,0,0,.45); }
+  .pill { height: 92px; border-radius: 46px; box-sizing: border-box; padding: 0 18px; display: flex; align-items: center;
+    letter-spacing: .04em; text-shadow: var(--ring3); visibility: hidden; flex: none; }
+  .note { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; line-height: 1.15;
+    text-shadow: var(--ring); }
+  .note.left { left: 217px; text-align: left; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="10" data-fps="30">
+  <div id="grp"></div>
+</div>
+<script>
+(function () {
+  const x = new XMLHttpRequest(); x.open('GET', 'content.json', false); x.send();
+  const C = JSON.parse(x.responseText);
+  const L = Object.assign({ scale: 1, originY: 515, shiftY: 0, align: 'left' }, C.layout);
+  const K = Object.assign({ text: '#ffffff', outline: '#000000', pill: '#79cb8e', pillText: '#ffffff' }, C.colors);
+  const F = Object.assign({ family: 'Montserrat', weight: 800, size: 52, pillSize: 41, noteSize: 34 }, C.font);
+  const D = Object.assign({ len: 2.4, pillAt: 1.6, size: 336, cardY: 440 }, C.item);
+  const stage = document.getElementById('stage'), grp = document.getElementById('grp');
+  stage.style.background = C.background || '#10240f';
+  if (C.video) {
+    const v = document.createElement('video');
+    v.id = 'bgv'; v.src = C.video; v.muted = true; v.setAttribute('playsinline', '');
+    v.setAttribute('data-start', '0'); v.setAttribute('data-duration', '9999'); v.setAttribute('data-track-index', '0');
+    stage.insertBefore(v, grp);
+  }
+  const root = document.documentElement.style;
+  function ring(r, halo) {
+    const s = [];
+    for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; s.push(`${(Math.cos(a) * r).toFixed(2)}px ${(Math.sin(a) * r).toFixed(2)}px 0 ${K.outline}`); }
+    s.push(`0 0 ${halo}px rgba(0,0,0,.55)`); return s.join(',');
+  }
+  root.setProperty('--ring', ring(3.8, 14)); root.setProperty('--ring3', ring(3.2, 7));
+  root.setProperty('--text', K.text); root.setProperty('--outline', K.outline);
+  grp.style.transformOrigin = `540px ${L.originY}px`;
+  gsap.set(grp, { scale: L.scale, y: L.shiftY });
+
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const tl = gsap.timeline({ paused: true });
+  let t = 0;
+  (C.items || []).forEach((it, i) => {
+    const len = it.len ?? D.len, pillAt = it.pillAt ?? D.pillAt, size = it.size ?? D.size, cy = it.cardY ?? D.cardY;
+    const eq = it.eq !== false;
+    const lines = String(it.phrase || '').split('\n');
+    const key = it.key ?? (eq ? lines[lines.length - 1].trim().split(/\s+/).pop() : '');
+    const last = lines.length - 1;
+    const html = lines.map((ln, j) => {
+      let h = esc(ln);
+      if (j === last && key) { const k = esc(key), p = h.lastIndexOf(k); if (p >= 0) h = h.slice(0, p) + `<span class="u">${k}</span>` + h.slice(p + k.length); }
+      if (j === last && eq) h += ' =';
+      return `<span class="ln">${h}</span>`;
+    }).join('');
+    const rowBottom = 700;                         // first line box bottom (ref baseline 691); more lines go below
+    const el = document.createElement('div');
+    el.className = 'item'; el.id = 'item' + i;
+    el.innerHTML =
+      (it.pic ? `<div class="card" style="width:${size}px;height:${size}px;top:${cy - size / 2}px;margin-left:${-size / 2}px;background:${it.cardBg || '#fff'}"><img src="${esc(it.pic)}" alt=""></div>` : '') +
+      `<div class="row ${L.align === 'center' ? 'center' : ''}" style="top:${rowBottom - F.size}px;${L.align === 'center' ? '' : 'left:217px;'}font:${F.weight} ${F.size}px/1 ${F.family},sans-serif;color:${K.text}">` +
+        `<span class="ph">${html}</span>` +
+        (it.word ? `<span class="pill" id="pill${i}" style="margin:${(lines.length - 1) * F.size + F.size / 2 - 46}px 0 0 ${21 + (it.gap || 0)}px;background:${K.pill};color:${K.pillText};font-size:${F.pillSize}px">${esc(it.word)}</span>` : '') +
+      `</div>` +
+      (it.note ? `<div class="note ${L.align === 'center' ? '' : 'left'}" style="top:${rowBottom + 44 + (lines.length - 1) * F.size}px;font:${F.weight} ${F.noteSize}px/1.15 ${F.family},sans-serif;color:${K.text}">${String(it.note).split('\n').map(esc).join('<br>')}</div>` : '');
+    grp.appendChild(el);
+    tl.set(el, { opacity: 1 }, t);
+    if (it.word) tl.set('#pill' + i, { visibility: 'visible' }, t + pillAt);
+    if (i < C.items.length - 1) tl.set(el, { opacity: 0 }, t + len);
+    t += len;
+  });
+  const dur = C.duration || t;
+  tl.set({}, {}, dur);
+  stage.setAttribute('data-duration', String(Math.round(dur * 1000) / 1000));
+  window.__timelines = window.__timelines || {};
+  window.__timelines.main = tl;
+  window.__vqTimes = (C.items || []).reduce((a, it) => { const s = a.t; a.list.push({ i: a.list.length, start: s, pill: it.word ? s + (it.pillAt ?? D.pillAt) : null, word: it.word || null, say: it.say || null }); a.t += it.len ?? D.len; return a; }, { t: 0, list: [] }).list;
+})();
+</script>
+</body>
+</html>

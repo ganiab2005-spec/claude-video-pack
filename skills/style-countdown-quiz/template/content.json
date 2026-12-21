@@ -1,0 +1,97 @@
+{
+ "handle": "@your_vocab_account",
+ "flag": "uk",
+ "voice": "Daniel",
+ "items": [
+  {
+   "instant": true,
+   "ring": false,
+   "hold": 2.6,
+   "question": "MAKE ме, DO ма?",
+   "panel": [
+    {
+     "pills": [
+      {
+       "text": "MAKE",
+       "bg": "#38a37d",
+       "fg": "#ffffff"
+      },
+      {
+       "text": "DO",
+       "bg": "#ffffff",
+       "fg": "#0d2a26",
+       "border": "#0d2a26"
+      }
+     ]
+    }
+   ],
+   "answer": "5 сұрақ",
+   "sub": "әрқайсысына 3 секунд"
+  },
+  {
+   "question": "___ tea",
+   "qsub": "шай демдеу",
+   "image": "assets/tea.svg",
+   "answer": "make tea",
+   "sub": "/meɪk tiː/",
+   "say": "make tea"
+  },
+  {
+   "question": "___ homework",
+   "qsub": "үй тапсырмасын орындау",
+   "image": "assets/homework.svg",
+   "answer": "do homework",
+   "sub": "/duː ˈhəʊmwɜːk/",
+   "say": "do homework"
+  },
+  {
+   "question": "___ a mistake",
+   "qsub": "қате жіберу",
+   "image": "assets/mistake.svg",
+   "answer": "make a mistake",
+   "sub": "/meɪk ə mɪˈsteɪk/",
+   "say": "make a mistake"
+  },
+  {
+   "question": "___ your best",
+   "qsub": "барын салу",
+   "image": "assets/best.svg",
+   "answer": "do your best",
+   "sub": "/duː jɔː best/",
+   "say": "do your best"
+  },
+  {
+   "question": "___ money",
+   "qsub": "ақша табу",
+   "image": "assets/money.svg",
+   "answer": "make money",
+   "sub": "/meɪk ˈmʌni/",
+   "say": "make money"
+  },
+  {
+   "ring": false,
+   "revealAt": 2.6,
+   "question": "Нешеуін таптың?",
+   "panel": [
+    {
+     "pill": {
+      "text": "MAKE",
+      "bg": "#38a37d",
+      "fg": "#ffffff"
+     },
+     "text": "бір нәрсе жасап шығару (шай, ақша)"
+    },
+    {
+     "pill": {
+      "text": "DO",
+      "bg": "#ffffff",
+      "fg": "#0d2a26",
+      "border": "#0d2a26"
+     },
+     "text": "іс, тапсырма орындау"
+    }
+   ],
+   "cta": "Комментке 0–5 деп жаз!"
+  }
+ ]
+}
